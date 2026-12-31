@@ -1,5 +1,6 @@
 // The host owns rendering and decides when to load a unit. Importing this module has no side effects.
 const units = {
+  responsive: () => import("./responsive/controller.mjs"),
   roc: () => import("./roc/controller.mjs"),
   plotly: () => import("./plotly/controller.mjs"),
   sqlrooms: () => import("./sqlrooms/controller.mjs"),

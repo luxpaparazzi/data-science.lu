@@ -18,6 +18,11 @@ def inline(item):
     return json.dumps(item,ensure_ascii=False).replace('<',r'\u003c')
 write('atlas-offline.js','// Generated from atlas-content.json for offline viewing.\nwindow.atlasOffline = '+source.rstrip()+';\n')
 prefix='interactions/'
+for path,content in data['standalone_sources'].items():
+    if Path(path).is_absolute() or '..' in Path(path).parts:raise ValueError(path)
+    if path.startswith('images/'):content=base64.b64decode(content.split(',',1)[1])
+    if path.endswith('.parquet'):content=base64.b64decode(content)
+    write('interactions/standalone/'+path,content)
 placements=data['interaction_placements']
 write(prefix+'placements.json',placements)
 table=io.StringIO()
@@ -38,6 +43,9 @@ for unit,record in data['interaction_units'].items():
     ref=record['reference']
     write(folder+'expected.json',data['interaction_checks'][unit])
     config=cfg.copy()
+    if unit=='responsive':
+        write(folder+'controller.mjs',ref['blocks'][2]['source'].split('\nconst payload=')[0])
+        write(folder+'simulator.css',ref['blocks'][1]['source'])
     if unit=='frameworks':
         for name,example in config.pop('examples').items():write(folder+'examples/'+name+'.json',example)
         for index,css in enumerate(config.pop('css')):write(folder+'styles/'+str(index)+'.css',css)
@@ -80,4 +88,4 @@ for unit,record in data['interaction_units'].items():
         shell=shell.replace(f'@@block-{i}@@',f'<{kind}{attrs}>{content}</{kind}>')
     if '@@block-' in shell or '__ATLAS_' in shell:raise ValueError(unit)
     write('review/'+unit+'.html',shell)
-print('Verified' if check else 'Generated',len(placements),'placements and six references')
+print('Verified' if check else 'Generated',len(placements),'placements and seven references')

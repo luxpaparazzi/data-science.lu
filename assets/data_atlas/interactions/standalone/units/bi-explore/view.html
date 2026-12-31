@@ -1,0 +1,229 @@
+<header>
+    <div class="wrap">
+      <div>
+        <small>DATA-SCIENCE.LU &nbsp; / &nbsp; DEMO</small>
+        <h1>SQL rankings and trends · DuckDB-Wasm</h1>
+      </div>
+      <div id="viewOptions" hidden="">
+        <nav id="tabs" aria-label="Population report views">
+          <button value="overview">Overview</button>
+          <button value="map">Municipality map</button>
+          <button value="detail">Drill-through</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <noscript>Enable JavaScript to run DuckDB in this browser.</noscript>
+    <div id="status" role="status" hidden=""></div>
+    <section id="firstView" aria-label="Saved national result">
+      <strong>Saved SQL result · Luxembourg · 1 January 2026</strong>
+      <div>690,959 residents &nbsp; · &nbsp; +8,986 in one year &nbsp; · &nbsp; +1.32%</div>
+      <a href="compare-js.html" target="_blank" rel="noopener">Open the separate JavaScript report</a>
+    </section>
+    <section id="engine">
+      <div class="row">
+        <div>
+          <strong id="activeMode">DuckDB SQL</strong>
+          <span id="hint">Load the engine to filter the report.</span>
+        </div>
+        <button id="activate">Start DuckDB (13.51 MB)</button>
+      </div>
+      <p id="reason">
+        DuckDB reads Parquet in your browser. The national map ranks all 100
+        municipalities. The lower report can limit rankings to one canton.
+      </p>
+      <p id="costNote">
+        The browser also downloads the SQL client, Parquet extension and data files.
+        <a href="benchmark.html" target="_blank" rel="noopener">
+          Compare speeds on larger datasets
+        </a>
+      </p>
+      <button id="winnerLink" hidden="">Compare all 12 canton leaders</button>
+      <div id="meter" hidden="">
+        <progress id="progress" aria-label="SQL engine download"></progress>
+      </div>
+      <div id="message" role="status"></div>
+    </section>
+    <div id="report" hidden="">
+      <h2>Population by canton and municipality</h2>
+      <p>
+        These rankings use the canton, measure and sort order below. The map above
+        keeps its own national ranking. Both views share the year and selected place.
+      </p>
+      <div class="filters">
+        <label>
+          Year
+          <select id="year"></select>
+        </label>
+        <label>
+          Canton
+          <select id="region"></select>
+        </label>
+        <label>
+          Municipality
+          <select id="town"></select>
+        </label>
+        <label>
+          Compare by
+          <select id="metric">
+            <option value="gain">Gains or losses</option>
+            <option value="rate">Growth rate</option>
+            <option value="pop">Residents</option>
+          </select>
+        </label>
+        <button id="reset">Reset filters</button>
+      </div>
+      <div class="row">
+        <h2 id="scope"></h2>
+        <button id="drill"></button>
+      </div>
+      <div id="kpi" aria-live="polite"></div>
+      <p id="summary" aria-live="polite"></p>
+      <details id="winners" hidden="">
+        <summary id="winnerTitle">Canton leaders</summary>
+        <p>
+          Change the year or measure to recalculate the highest value in each canton. This
+          national comparison ignores local filters and the sort direction. Ties use
+          alphabetical order. Choose a municipality to update the map and totals.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Canton</th>
+                <th>Municipality</th>
+                <th>Highest value</th>
+              </tr>
+            </thead>
+            <tbody id="winnerRows"></tbody>
+          </table>
+        </div>
+      </details>
+      <div class="grid" id="panels">
+        <section id="geography">
+          <div class="row">
+            <h3 id="maptitle"></h3>
+            <button id="zoom">Fit canton</button>
+          </div>
+          <p id="hover" aria-live="polite"></p>
+          <svg id="map" role="group" aria-label="Select a municipality" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="legend"></div>
+        </section>
+        <div id="side">
+          <section id="history">
+            <h3>Residents on 1 January</h3>
+            <p id="caption"></p>
+            <div id="trend"></div>
+          </section>
+          <section id="leaders">
+            <div class="row">
+              <h3 id="rankTitle"></h3>
+              <button id="direction">Show lowest</button>
+            </div>
+            <p id="rankingNote">Choose a bar to filter the report.</p>
+            <div id="bars"></div>
+          </section>
+        </div>
+      </div>
+      <section id="details">
+        <div class="row">
+          <h3 id="tableTitle"></h3>
+          
+        </div>
+        <p id="note"></p>
+        <div class="scroll">
+          <table>
+            <thead id="head"></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <details>
+        <summary id="sqlHeading">Active SQL and measure definitions</summary>
+        <p>
+          Growth equals the net change divided by the previous population. Totals use summed
+          populations. The map and ranking retain the comparison group. A municipality
+          selection filters the other visuals.
+        </p>
+        <pre id="sql"></pre>
+      </details>
+    </div>
+    <footer>
+      DuckDB-Wasm · Public snapshot ·
+      <a href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile">
+        STATEC DF_X021
+      </a>
+      ·
+      <a href="https://data.public.lu/fr/datasets/limites-administratives-du-grand-duche-de-luxembourg/">
+        ACT municipal boundaries, CC0
+      </a>
+      . All years use the same boundaries. 2011 is the baseline.
+      <span id="links">
+        <span class="related-title">Apply the Data Atlas to this example</span>
+        <span class="related-lesson">
+          Follow the
+          <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/">
+            analysis workflow
+          </a>
+          to see how a planning question becomes a service recommendation.
+        </span>
+        <span class="related-lesson">
+          Use
+          <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/open_data_sdmx/">
+            SDMX area codes
+          </a>
+          to separate municipalities from canton totals before adding residents.
+        </span>
+        <span class="related-lesson">
+          See how
+          <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/sql_advanced/">
+            SQL window functions
+          </a>
+          find last year’s population for each municipality before filtering to one year.
+        </span>
+        <span class="related-lesson">
+          Read the
+          <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/geographical_visualization/">
+            map guide
+          </a>
+          to decide when to colour by growth rate and when to show resident counts.
+        </span>
+        <span class="related-lesson">
+          Compare
+          <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/browser_analytics/">
+            JavaScript and browser SQL
+          </a>
+          to decide whether an extra engine download is worthwhile.
+        </span>
+        <span class="related-lesson">
+          Check
+          <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/parquet_dashboard_performance/">
+            Parquet performance
+          </a>
+          to distinguish file size, decoding time and repeated filter speed.
+        </span>
+        <span class="related-lesson">
+          Use the
+          <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/cms_architectures/">
+            CMS publishing guide
+          </a>
+          to decide which data can go into a public page and which need controlled access.
+        </span>
+      </span>
+    </footer>
+    <div class="atlasNav atlas-links">
+      <a class="atlas-link" href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/" target="_blank" rel="noopener">
+        Trace the eight steps from question to decision
+      </a>
+      <a class="atlas-link" href="https://www.data-science.lu/data-atlas/geographical_visualization/" target="_blank" rel="noopener">
+        Choose a measure for the map
+      </a>
+    </div>
+  </main>
+  
+  
+  
+    
+<!-- density:start -->
+<!-- density:end -->

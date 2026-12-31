@@ -1,0 +1,114 @@
+<header>
+    <div>
+      <div>
+        <b>DATA-SCIENCE.LU &nbsp; / &nbsp; LUXEMBOURG</b>
+        <h1>Filtering and aggregation · Parquet · Hyparquet</h1>
+        <small>Residents on 1 January · 2011–2026</small>
+      </div>
+      <div><small id="status">Reading Parquet…</small></div>
+    </div>
+  </header>
+  <main hidden="">
+    <div class="filters">
+      <label>
+        Reporting year
+        <select id="year"></select>
+      </label>
+      <label>
+        Canton
+        <select id="cant"></select>
+      </label>
+      <label>
+        Municipality
+        <select id="place"></select>
+      </label>
+      <button id="reset">Reset filters</button>
+    </div>
+    <div id="path"></div>
+    <div id="kpis" aria-live="polite"></div>
+    <div class="grid">
+      <section>
+        <h2>Resident population</h2>
+        <p>Choose a bar to change the reporting year. The scale starts at zero.</p>
+        <div id="readout"></div>
+        <div id="trend"></div>
+        <div class="row">
+          <small>2011 · baseline</small>
+          <small>2016</small>
+          <small>2021</small>
+          <small>2026</small>
+        </div>
+        <div id="summary"></div>
+      </section>
+      <section>
+        <div class="row">
+          <h2 id="rankTitle"></h2>
+          <select aria-label="Rank by" id="rank">
+            <option value="change">Largest gains</option>
+            <option value="growth">Fastest growth</option>
+            <option value="loss">Largest losses</option>
+            <option value="pop">Population</option>
+          </select>
+        </div>
+        <p id="hint"></p>
+        <div id="ranking"></div>
+      </section>
+    </div>
+    <section>
+      <div class="row">
+        <h2 id="detail"></h2>
+        
+      </div>
+      <p>Select a column heading to sort, or a municipality to see its history.</p>
+      <div class="scroll">
+        <table>
+          <thead id="head"></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>
+      Source ·
+      <a href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile">
+        STATEC / LUSTAT DF_X021
+      </a>
+      · Saved 2026 edition. Annual change compares consecutive 1 January counts. Growth uses
+      the prior year's population. All data and calculations are local to this tab. The URL
+      records your filters.
+      <br>
+      <br>
+      <span class="related-title">Apply the Data Atlas to this example</span>
+      <span class="related-lesson">
+        Use
+        <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/open_data_sdmx/">
+          SDMX area codes
+        </a>
+        to separate municipalities from canton totals before adding residents.
+      </span>
+      <span class="related-lesson">
+        Compare
+        <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/browser_analytics/">
+          JS and browser SQL
+        </a>
+        to decide whether an extra engine download is worthwhile.
+      </span>
+      <span class="related-lesson">
+        Check
+        <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/parquet_dashboard_performance/">
+          Parquet performance
+        </a>
+        to distinguish file size, decoding time and repeated filter speed.
+      </span>
+      <span class="related-lesson">
+        Use
+        <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/data_visualization_principles/">
+          chart design principles
+        </a>
+        to check the baseline and units before comparing the bars.
+      </span>
+    </footer>
+    <p class="crossNote">The <a href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/" target="_blank" rel="noopener">eight-stage workflow</a> explains how population records become indicators. The <a href="https://www.data-science.lu/data-atlas/browser_analytics/" target="_blank" rel="noopener">browser calculations</a> update those indicators when a filter changes.</p>
+  </main>
+  
+<!-- density:start -->
+<!-- density:end -->

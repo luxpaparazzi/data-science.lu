@@ -1,0 +1,9 @@
+.headline {
+  container-type: inline-size;
+}
+.fluid {
+  font-size: 7cqw;
+}
+.bounded {
+  font-size: clamp(1rem, 7cqw, 2rem);
+}

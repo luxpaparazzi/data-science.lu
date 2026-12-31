@@ -1,0 +1,114 @@
+{
+  "sensor_iot_data": {
+    "module": "sensors.mjs",
+    "functions": [
+      "energy"
+    ],
+    "fields": [
+      "implementation_sections"
+    ]
+  },
+  "interactive_visualization": {
+    "module": "clinic.mjs",
+    "functions": [
+      "mount"
+    ],
+    "fields": [
+      "clinic_actions"
+    ]
+  },
+  "density_based_clustering": {
+    "module": "clustering.mjs",
+    "functions": [
+      "mount"
+    ],
+    "fields": [
+      "experiment"
+    ]
+  },
+  "hierarchical_clustering": {
+    "module": "clustering.mjs",
+    "functions": [
+      "mount"
+    ],
+    "fields": [
+      "experiment"
+    ]
+  },
+  "nonlinear_dimensionality_reduction": {
+    "module": "clustering.mjs",
+    "functions": [
+      "mount"
+    ],
+    "fields": [
+      "experiment"
+    ]
+  },
+  "temporal_dependence": {
+    "module": "series.mjs",
+    "functions": [
+      "mount"
+    ],
+    "fields": [
+      "ar_explorer"
+    ]
+  },
+  "autocorrelation_pacf": {
+    "module": "series.mjs",
+    "functions": [
+      "mount"
+    ],
+    "fields": [
+      "acf_explorer"
+    ]
+  },
+  "web_api_data_import": {
+    "module": "sensors.mjs",
+    "functions": [
+      "transport"
+    ],
+    "fields": [
+      "transport_comparison",
+      "implementation_sections"
+    ]
+  },
+  "smart_home_platforms": {
+    "module": "sensors.mjs",
+    "functions": [
+      "compatibility"
+    ],
+    "fields": [
+      "compatibility_matrix",
+      "implementation_sections"
+    ]
+  },
+  "device_cloud_apis": {
+    "module": "sensors.mjs",
+    "functions": [
+      "apiFilter"
+    ],
+    "fields": [
+      "implementation_sections"
+    ]
+  },
+  "raspberry_pi": {
+    "module": "sensors.mjs",
+    "functions": [
+      "temperature",
+      "routes"
+    ],
+    "fields": [
+      "temperature_series",
+      "implementation_sections"
+    ]
+  },
+  "home_assistant": {
+    "module": "sensors.mjs",
+    "functions": [
+      "cost"
+    ],
+    "fields": [
+      "implementation_sections"
+    ]
+  }
+}

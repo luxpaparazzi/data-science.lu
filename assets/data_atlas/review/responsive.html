@@ -1,0 +1,2856 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Responsive design · The Data Atlas</title></head><body style="margin:0"><div id="atlas"></div><script id="config" type="application/json">{"sizes": [32, 20, 14, 10, 10, 6, 6], "names": ["32″", "20″", "14″", "10″ portrait", "10″ landscape", "6″ portrait", "6″ landscape"], "tablet": [[768, 1024], [960, 1280], [1200, 1600], [1536, 2048], [1800, 2400], [2048, 2732]], "colors": ["#126694", "#00776e", "#7956a3", "#9a4f09", "#9a4f09", "#ae355c", "#ae355c"], "res": [[1280, 720], [1600, 900], [1920, 1080], [2560, 1440], [3200, 1800], [3840, 2160], [5120, 2880], [7680, 4320]], "phones": [[720, 1600], [900, 2000], [1080, 2400], [1170, 2600], [1260, 2800], [1440, 3200]], "levels": [0, 2, 3, 4, 5, 7], "controls": [["zoom", "Page zoom", 50, 250, 10, 100], ["root", "Root font", 12, 32, 1, 16], ["local", "Local font", 75, 200, 5, 100], ["width", "Dashboard width", 30, 100, 5, 90]], "units": [["1px", "One CSS pixel"], ["100px", "Fixed CSS length"], ["1rem", "Root font size"], ["1em", "Local font size for a box width"], ["1ch", "Width of the digit 0 in a local monospace font"], ["1vw", "1% of viewport width"], ["10vw", "10% of viewport width"], ["1vh", "1% of viewport height"], ["1dvh", "1% of dynamic viewport height"], ["1vmin", "1% of the shorter viewport side"], ["1vmax", "1% of the longer viewport side"], ["10%", "Child width relative to the dashboard"], ["1cqw", "1% of dashboard query container width"], ["1cqh", "1% of the dashboard panel height"], ["1fr", "One of three equal tracks after two 1rem gaps"], ["1cm", "CSS centimetre"], ["1mm", "CSS millimetre"], ["1in", "CSS inch"], ["1pt", "1/72 of a CSS inch"], ["clamp()", "Fluid heading, bounded by 1.5rem and 3rem"]], "modes": [["px", "16px", "Try page zoom. The font stays at 16 CSS px, but takes up more of the screen and fewer cards fit. Root and local font settings have no effect."], ["rem", "1rem", "Raise the root font. Text, gaps and minimum card widths grow together. The local font has no effect."], ["em", "1em", "Change the local font. The dashboard inherits its parent’s size, which is the root font multiplied by the local percentage."], ["vw", "1.25vw", "Try page zoom. Text stays at 1.25% of the viewport width, so it barely grows physically and may be tiny on phones."], ["cqw", "1.4cqw", "Reduce dashboard width. Text and cards shrink with their container, even though the screen width stays the same."], ["clamp()", "clamp(1rem, 1.4cqw, 1.5rem)", "Change dashboard width. Text follows the panel width until it reaches the root-relative lower or upper limit."]], "choices": {"layout": ["Grid", "Flexbox", "Fixed row"], "card": ["300px", "18.75rem", "18.75em", "23%", "22vw", "23cqw", "1fr · flexible"], "tall": ["auto", "170px", "10.625rem", "10.625em", "22vh", "22cqh"], "gap": ["16px", "1rem", "1em", "1%"], "font": ["16px", "1rem", "1em", "1.25vw", "1.4cqw", "clamp(1rem, 1.4cqw, 1.5rem)"], "preset": ["Responsive", "Fixed", "Root relative", "Local relative", "Fluid", "Viewport", "Container", "Custom"]}, "presets": [[0, 6, 0, 1, 5], [2, 0, 1, 0, 0], [0, 1, 2, 1, 1], [1, 2, 3, 2, 2], [1, 3, 0, 3, 0], [0, 4, 4, 0, 3], [0, 5, 5, 3, 4]], "keys": ["layout", "card", "tall", "gap", "font"], "demos": [["Let cards wrap automatically", "A card requests 12rem. The grid fits as many as it can, then shares the remaining space. A single card can shrink below 12rem.", ".report {\n  display: grid;\n  gap: 1rem;\n  grid-template-columns: repeat(\n    auto-fit, minmax(min(100%, 12rem), 1fr)\n  );\n}", "\u003cdiv class=\"report\">\u003cdiv>Visits\u003cb>12,800\u003c/b>\u003c/div>\u003cdiv>Sign-ups\u003cb>640\u003c/b>\u003c/div>\u003cdiv>Conversion\u003cb>5%\u003c/b>\u003c/div>\u003cdiv>Returning visitors\u003cb>3,200\u003c/b>\u003c/div>\u003c/div>"], ["Move a chart legend with a container query", "A chart inside a narrow panel needs more room for its labels. Drag the slider below 24rem to move the legend under the chart while the browser width stays the same.", ".panel {\n  container-type: inline-size;\n}\n.chart {\n  display: grid;\n  gap: 1rem;\n}\n@container (min-width: 24rem) {\n  .chart {\n    grid-template-columns: 1fr auto;\n    align-items: center;\n  }\n}", "\u003cdiv class=\"panel\">\u003cdiv class=\"chart\">\u003csvg role=\"img\" aria-label=\"Illustrative monthly visits, January to June. Returning visits rise from 20 to 60 and new visits from 50 to 90.\" viewBox=\"0 0 220 124\">\u003cpath stroke=\"#cadae2\" fill=\"none\" d=\"M10 10H210M10 55H210M10 100H210\"/>\u003cpolyline fill=\"none\" stroke=\"#00776e\" stroke-width=\"4\" points=\"10,50 50,36 90,47 130,27 170,35 210,10\"/>\u003cpolyline fill=\"none\" stroke=\"#7956a3\" stroke-width=\"4\" points=\"10,80 50,74 90,69 130,56 170,63 210,40\"/>\u003cg font-size=\"12\" fill=\"#35546a\">\u003ctext x=\"10\" y=\"119\">Jan\u003c/text>\u003ctext x=\"188\" y=\"119\">Jun\u003c/text>\u003c/g>\u003c/svg>\u003cdiv class=\"legend\">\u003cb>Visits\u003c/b>\u003cdiv style=\"color:#00776e\">● New\u003c/div>\u003cdiv style=\"color:#7956a3\">● Returning\u003c/div>\u003c/div>\u003c/div>\u003c/div>"], ["Keep a headline readable with clamp()", "The first headline follows the panel width. The second uses the same rate of growth with a lower and upper limit. Try both ends of the slider.", ".headline {\n  container-type: inline-size;\n}\n.fluid {\n  font-size: 7cqw;\n}\n.bounded {\n  font-size: clamp(1rem, 7cqw, 2rem);\n}", "\u003cdiv class=\"headline\">\u003csmall>Fluid\u003c/small>\u003cdiv class=\"fluid\">Site activity\u003c/div>\u003csmall>With limits\u003c/small>\u003cdiv class=\"bounded\">Site activity\u003c/div>\u003c/div>"]], "measures": [{"group": "Text and boxes", "key": "px", "title": "CSS pixel", "definition": "A px is a logical length. A 200px card keeps its CSS width when the viewport changes. Its share of the row changes.", "use": "Use px for a precise length. Leave room for zoom and long labels.", "variable": "Viewport width", "range": [240, 1200, 20, 600, 900], "css": ".card { width: 200px }", "formula": "200 ÷ 900 × 100 = 22.22% of the viewport.", "question": "A 200px card sits in an 800px viewport. How much width does it occupy?", "options": ["20%", "25%", "50%"], "correct": 1, "why": "200 ÷ 800 = 0.25. Doubling the viewport halves the share."}, {"group": "Text and boxes", "key": "rem", "title": "Root-relative length", "definition": "One rem equals the font size of the root element, usually html. The card below is ten times that size.", "use": "Use rem for spacing and sizes that should follow the page’s base text.", "variable": "Root font size", "range": [12, 32, 1, 16, 24], "css": "html { font-size: 24px }\n.card { width: 10rem }", "formula": "10 × 24 = 240 CSS px.", "question": "With a 20px root font, how wide is 10rem?", "options": ["100px", "160px", "200px"], "correct": 2, "why": "10 × 20px = 200px, even if the parent uses a different font size."}, {"group": "Text and boxes", "key": "em", "title": "Element-relative length", "definition": "For width, 1em equals the element’s own computed font size. In a font-size declaration, em uses the parent’s font size.", "use": "Use em for padding or controls that should grow with their own text.", "variable": "Local font size", "range": [12, 32, 1, 16, 24], "css": "html { font-size: 16px }\n.card {\n  font-size: 24px;\n  width: 10em;\n}", "formula": "10 × 24 = 240 CSS px. The root stays at 16px.", "question": "Root 16px, card font 24px. Which width is larger?", "options": ["10rem", "10em", "Equal"], "correct": 1, "why": "10em is 240px on this card. 10rem is 160px."}, {"group": "Text and boxes", "key": "ch", "title": "Width of the zero glyph", "definition": "One ch uses the advance width of the digit 0 in the selected font. This sample uses a monospace font.", "use": "Use ch to limit line length. Proportional fonts fit a variable number of characters.", "variable": "Monospace font size", "range": [12, 32, 1, 16, 24], "css": ".card {\n  font: 24px monospace;\n  width: 20ch;\n}", "formula": "20 × approximately 14.449 CSS px per zero.", "question": "Does 20ch always fit 20 letters in a proportional font?", "options": ["Yes", "No"], "correct": 1, "why": "A row of wide letters can take more space than 20 zeros."}, {"group": "Containers", "key": "%", "title": "Percentage width", "definition": "A percentage needs a reference. For this card, 50% means half the content width of its parent.", "use": "Use percentages to split a report area. Allow space for gaps and padding.", "variable": "Parent width", "range": [240, 1200, 20, 600, 900], "css": ".panel { width: 900px }\n.card { width: 50% }", "formula": "900 × 0.5 = 450 CSS px.", "question": "A sidebar reduces the parent to 640px. How wide is the card?", "options": ["320px", "500px", "640px"], "correct": 0, "why": "Half of 640px is 320px. The browser window can stay unchanged."}, {"group": "Containers", "key": "cqw", "title": "Query container width", "definition": "One cqw is 1% of the width of the nearest eligible query container. This panel has explicit dimensions.", "use": "Use container units when a chart can appear in different panels on the same page.", "variable": "Container width", "range": [240, 1200, 20, 600, 900], "css": ".panel {\n  container-type: size;\n  width: 900px;\n  height: 400px;\n}\n.card { width: 25cqw }", "formula": "900 ÷ 4 = 225 CSS px.", "question": "The panel is 800px wide and 400px tall. What is 25cqw?", "options": ["100px", "200px", "400px"], "correct": 1, "why": "Use the width of the panel and divide by four."}, {"group": "Containers", "key": "cqh", "title": "Query container height", "definition": "One cqh is 1% of the height of the nearest eligible query container. This panel has explicit dimensions.", "use": "Use container units when a chart can appear in different panels on the same page.", "variable": "Container height", "range": [200, 900, 20, 400, 700], "css": ".panel {\n  container-type: size;\n  width: 600px;\n  height: 700px;\n}\n.card { height: 25cqh }", "formula": "700 ÷ 4 = 175 CSS px.", "question": "The panel is 800px wide and 400px tall. What is 25cqh?", "options": ["100px", "200px", "400px"], "correct": 0, "why": "Use the height of the panel and divide by four."}, {"group": "Viewport", "key": "vw", "title": "Viewport width", "definition": "One vw equals 1% of the full viewport width. The test viewport has a fixed height of 500px.", "use": "Check text at high zoom. Pure vw text can shrink in CSS pixels as zoom increases.", "variable": "Viewport width", "range": [240, 1200, 20, 300, 800], "css": ".card { width: 20vw }", "formula": "800 × 0.2 = 160 CSS px.", "question": "With an 800 × 500 CSS px viewport and no browser bars, what is 20vw?", "options": ["20px", "100px", "160px"], "correct": 2, "why": "Use 20% of the full viewport width."}, {"group": "Viewport", "key": "vh", "title": "Viewport height", "definition": "One vh equals 1% of the large viewport height. On mobile, visible browser controls may cover part of that height.", "use": "Try both portrait and landscape proportions.", "variable": "Viewport height", "range": [200, 900, 20, 400, 700], "css": ".card { height: 20vh }", "formula": "700 × 0.2 = 140 CSS px.", "question": "With an 800 × 500 CSS px viewport and no browser bars, what is 20vh?", "options": ["20px", "100px", "160px"], "correct": 1, "why": "Use 20% of the large viewport height."}, {"group": "Viewport", "key": "dvh", "title": "Dynamic viewport height", "definition": "One dvh equals 1% of the current dynamic viewport height. Mobile browser controls can change this height. The test resizes a frame to model that change.", "use": "In a frame without browser toolbars, vh and dvh match.", "variable": "Viewport height", "range": [200, 900, 20, 400, 700], "css": ".card { height: 20dvh }", "formula": "700 × 0.2 = 140 CSS px.", "question": "With an 800 × 500 CSS px viewport and no browser bars, what is 20dvh?", "options": ["20px", "100px", "160px"], "correct": 1, "why": "Use 20% of the current dynamic viewport height."}, {"group": "Viewport", "key": "vmin", "title": "Shorter viewport side", "definition": "One vmin equals 1% of the shorter of the viewport dimensions. The test viewport has a fixed height of 500px.", "use": "Try both portrait and landscape proportions.", "variable": "Viewport width", "range": [240, 1200, 20, 300, 800], "css": ".card { width: 20vmin }", "formula": "500 × 0.2 = 100 CSS px.", "question": "With an 800 × 500 CSS px viewport and no browser bars, what is 20vmin?", "options": ["20px", "100px", "160px"], "correct": 1, "why": "Use 20% of the shorter of the viewport dimensions."}, {"group": "Viewport", "key": "vmax", "title": "Longer viewport side", "definition": "One vmax equals 1% of the longer of the viewport dimensions. The test viewport has a fixed height of 500px.", "use": "Try both portrait and landscape proportions.", "variable": "Viewport width", "range": [240, 1200, 20, 300, 800], "css": ".card { width: 20vmax }", "formula": "800 × 0.2 = 160 CSS px.", "question": "With an 800 × 500 CSS px viewport and no browser bars, what is 20vmax?", "options": ["20px", "100px", "160px"], "correct": 2, "why": "Use 20% of the longer of the viewport dimensions."}, {"group": "Layout", "key": "fr", "title": "Fraction of free grid space", "definition": "Grid divides remaining space among flexible tracks. The first column gets one share, the second gets two.", "use": "Use fr for columns that share the space left after gaps and fixed tracks.", "variable": "Grid width", "range": [240, 1200, 20, 600, 900], "css": ".panel {\n  width: 900px;\n  display: grid;\n  gap: 20px;\n  grid-template-columns: 1fr 2fr;\n}", "formula": "First track = (900 − 20) ÷ 3 = 293.33 CSS px.", "question": "Grid width 620px, gap 20px. What is the first track?", "options": ["200px", "300px", "400px"], "correct": 0, "why": "600px remains for three shares. The first track gets one share."}, {"group": "Layout", "key": "clamp()", "title": "Bounded fluid width", "definition": "clamp() is a function. It keeps a preferred value between a minimum and a maximum.", "use": "Try both ends of the slider. The width stops growing at 320px.", "variable": "Viewport width", "range": [240, 1200, 20, 600, 900], "css": ".card {\n  width: clamp(160px, 40vw, 320px);\n}", "formula": "Preferred width = 360px. The maximum applies.", "question": "At a viewport width of 1000px, what width wins?", "options": ["160px", "320px", "400px"], "correct": 1, "why": "40vw is 400px. The upper limit is 320px."}, {"group": "Absolute lengths", "key": "in", "title": "CSS inch", "definition": "CSS fixes the conversion at 1in = 96 CSS px. Physical length on a monitor depends on pixel density and scaling.", "use": "The simulated display is 1200 device pixels wide at 150 pixels per inch and 100% page zoom. Scaling changes how much of the display the box fills.", "variable": "Display scale", "range": [100, 300, 25, 100, 200], "css": ".card { width: 2in }", "formula": "192 CSS px × 2 × 25.4 ÷ 150 = 65.02 physical mm.", "question": "When scaling doubles, what happens to the CSS width of 2in?", "options": ["It doubles", "It stays the same", "It halves"], "correct": 1, "why": "The CSS conversion stays fixed. The model uses twice as many device pixels."}, {"group": "Absolute lengths", "key": "cm", "title": "CSS centimetre", "definition": "CSS fixes the conversion at 1cm = 37.7953 CSS px. Physical length on a monitor depends on pixel density and scaling.", "use": "The simulated display is 1200 device pixels wide at 150 pixels per inch and 100% page zoom. Scaling changes how much of the display the box fills.", "variable": "Display scale", "range": [100, 300, 25, 100, 200], "css": ".card { width: 5cm }", "formula": "188.97 CSS px × 2 × 25.4 ÷ 150 = 64 physical mm.", "question": "When scaling doubles, what happens to the CSS width of 5cm?", "options": ["It doubles", "It stays the same", "It halves"], "correct": 1, "why": "The CSS conversion stays fixed. The model uses twice as many device pixels."}, {"group": "Absolute lengths", "key": "mm", "title": "CSS millimetre", "definition": "CSS fixes the conversion at 1mm = 3.7795 CSS px. Physical length on a monitor depends on pixel density and scaling.", "use": "The simulated display is 1200 device pixels wide at 150 pixels per inch and 100% page zoom. Scaling changes how much of the display the box fills.", "variable": "Display scale", "range": [100, 300, 25, 100, 200], "css": ".card { width: 50mm }", "formula": "188.97 CSS px × 2 × 25.4 ÷ 150 = 64 physical mm.", "question": "When scaling doubles, what happens to the CSS width of 50mm?", "options": ["It doubles", "It stays the same", "It halves"], "correct": 1, "why": "The CSS conversion stays fixed. The model uses twice as many device pixels."}, {"group": "Absolute lengths", "key": "pt", "title": "CSS point", "definition": "CSS fixes the conversion at 1pt = 1.3333 CSS px. Physical length on a monitor depends on pixel density and scaling.", "use": "The simulated display is 1200 device pixels wide at 150 pixels per inch and 100% page zoom. Scaling changes how much of the display the box fills.", "variable": "Display scale", "range": [100, 300, 25, 100, 200], "css": ".card { width: 72pt }", "formula": "96 CSS px × 2 × 25.4 ÷ 150 = 32.51 physical mm.", "question": "When scaling doubles, what happens to the CSS width of 72pt?", "options": ["It doubles", "It stays the same", "It halves"], "correct": 1, "why": "The CSS conversion stays fixed. The model uses twice as many device pixels."}], "defaults": [["knob", "900"], ["room", "400"], ["demo0", "100"], ["demo1", "100"], ["demo2", "100"], ["target", "7"], ["r0", "3"], ["s0", "150"], ["r1", "3"], ["s1", "150"], ["r2", "3"], ["s2", "150"], ["r3", "2"], ["s3", "150"], ["r4", "2"], ["s4", "150"], ["level", "3"], ["scale", "150"], ["zoom", "100"], ["root", "16"], ["local", "100"], ["width", "90"], ["preset", "0"], ["layout", "0"], ["card", "6"], ["tall", "0"], ["gap", "1"], ["font", "5"], ["device", "0"], ["left", "0"], ["right", "3"], ["mirror", "100"], ["unit", "1"], ["metric", "Physical mm"]], "assets": ["responsive-wide", "responsive-medium", "responsive-narrow"], "markup": "\u003csection class=\"opening\" id=\"start\">\n\u003cdiv class=\"eyebrow\">Dashboard design\u003c/div>\u003ch1>Responsive design\u003c/h1>\n\u003cfigure class=\"inf11\" aria-label=\"Responsive dashboard layouts\">\u003cfigcaption>Responsive design adapts a page to the space available. The same four indicators can fit in one row, wrap into two rows or stack above the chart.\u003c/figcaption>\u003cdiv class=\"trip11\">\u003csvg viewBox=\"0 0 734 436\" role=\"img\" aria-label=\"Wide panel · four columns. The same four indicators and weekly visits chart.\">\u003ctitle>Wide panel · four columns\u003c/title>\u003crect x=\"0\" y=\"0\" width=\"734\" height=\"436\" rx=\"10\" fill=\"#edf4f9\"/>\u003crect x=\"0\" y=\"0\" width=\"734\" height=\"51\" rx=\"6\" fill=\"#143850\"/>\u003ctext x=\"18\" y=\"34\" fill=\"white\" font-size=\"25\" font-weight=\"700\">Wide panel · four columns\u003c/text>\u003crect x=\"16.0\" y=\"66\" width=\"168.0\" height=\"95\" rx=\"6\" fill=\"#e7f1fb\"/>\u003crect x=\"16.0\" y=\"66\" width=\"5\" height=\"95\" rx=\"2\" fill=\"#205f99\"/>\u003ctext x=\"29.0\" y=\"93\" fill=\"#205f99\" font-size=\"20\" font-weight=\"400\">Visits\u003c/text>\u003ctext x=\"29.0\" y=\"148\" fill=\"#205f99\" font-size=\"29\" font-weight=\"700\">12,800\u003c/text>\u003crect x=\"194.0\" y=\"66\" width=\"168.0\" height=\"95\" rx=\"6\" fill=\"#def3ef\"/>\u003crect x=\"194.0\" y=\"66\" width=\"5\" height=\"95\" rx=\"2\" fill=\"#04736f\"/>\u003ctext x=\"207.0\" y=\"93\" fill=\"#04736f\" font-size=\"20\" font-weight=\"400\">Sign-ups\u003c/text>\u003ctext x=\"207.0\" y=\"148\" fill=\"#04736f\" font-size=\"29\" font-weight=\"700\">640\u003c/text>\u003crect x=\"372.0\" y=\"66\" width=\"168.0\" height=\"95\" rx=\"6\" fill=\"#f0eafa\"/>\u003crect x=\"372.0\" y=\"66\" width=\"5\" height=\"95\" rx=\"2\" fill=\"#75509a\"/>\u003ctext x=\"385.0\" y=\"93\" fill=\"#75509a\" font-size=\"20\" font-weight=\"400\">Conversion\u003c/text>\u003ctext x=\"385.0\" y=\"148\" fill=\"#75509a\" font-size=\"29\" font-weight=\"700\">5%\u003c/text>\u003crect x=\"550.0\" y=\"66\" width=\"168.0\" height=\"95\" rx=\"6\" fill=\"#fff0df\"/>\u003crect x=\"550.0\" y=\"66\" width=\"5\" height=\"95\" rx=\"2\" fill=\"#a54e12\"/>\u003ctext x=\"563.0\" y=\"93\" fill=\"#a54e12\" font-size=\"20\" font-weight=\"400\">Returning\u003c/text>\u003ctext x=\"563.0\" y=\"148\" fill=\"#a54e12\" font-size=\"29\" font-weight=\"700\">3,200\u003c/text>\u003crect x=\"16\" y=\"173\" width=\"702\" height=\"247\" rx=\"6\" fill=\"white\"/>\u003ctext x=\"33\" y=\"205\" fill=\"#143850\" font-size=\"21\" font-weight=\"700\">Weekly visits\u003c/text>\u003cpolygon points=\"33,396 33.00,371.99 128.43,329.51 223.86,356.06 319.29,290.57 414.71,313.58 510.14,264.02 605.57,299.42 701.00,235.70 701,396\" fill=\"#e1effc\"/>\u003cpolyline points=\"33.00,371.99 128.43,329.51 223.86,356.06 319.29,290.57 414.71,313.58 510.14,264.02 605.57,299.42 701.00,235.70\" fill=\"none\" stroke=\"#205f99\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\u003ccircle cx=\"33.0\" cy=\"371.99\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"128.42857142857144\" cy=\"329.51\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"223.85714285714286\" cy=\"356.06\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"319.2857142857143\" cy=\"290.57\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"414.7142857142857\" cy=\"313.58\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"510.14285714285717\" cy=\"264.02\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"605.5714285714286\" cy=\"299.41999999999996\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"701.0\" cy=\"235.7\" r=\"5\" fill=\"#205f99\"/>\u003c/svg>\u003csvg viewBox=\"0 0 476 436\" role=\"img\" aria-label=\"Medium panel · two columns. The same four indicators and weekly visits chart.\">\u003ctitle>Medium panel · two columns\u003c/title>\u003crect x=\"0\" y=\"0\" width=\"476\" height=\"436\" rx=\"10\" fill=\"#edf4f9\"/>\u003crect x=\"0\" y=\"0\" width=\"476\" height=\"51\" rx=\"6\" fill=\"#205f99\"/>\u003ctext x=\"18\" y=\"34\" fill=\"white\" font-size=\"25\" font-weight=\"700\">Medium panel · two columns\u003c/text>\u003crect x=\"16.0\" y=\"66\" width=\"217.0\" height=\"76\" rx=\"6\" fill=\"#e7f1fb\"/>\u003crect x=\"16.0\" y=\"66\" width=\"5\" height=\"76\" rx=\"2\" fill=\"#205f99\"/>\u003ctext x=\"29.0\" y=\"93\" fill=\"#205f99\" font-size=\"20\" font-weight=\"400\">Visits\u003c/text>\u003ctext x=\"29.0\" y=\"129\" fill=\"#205f99\" font-size=\"29\" font-weight=\"700\">12,800\u003c/text>\u003crect x=\"243.0\" y=\"66\" width=\"217.0\" height=\"76\" rx=\"6\" fill=\"#def3ef\"/>\u003crect x=\"243.0\" y=\"66\" width=\"5\" height=\"76\" rx=\"2\" fill=\"#04736f\"/>\u003ctext x=\"256.0\" y=\"93\" fill=\"#04736f\" font-size=\"20\" font-weight=\"400\">Sign-ups\u003c/text>\u003ctext x=\"256.0\" y=\"129\" fill=\"#04736f\" font-size=\"29\" font-weight=\"700\">640\u003c/text>\u003crect x=\"16.0\" y=\"152\" width=\"217.0\" height=\"76\" rx=\"6\" fill=\"#f0eafa\"/>\u003crect x=\"16.0\" y=\"152\" width=\"5\" height=\"76\" rx=\"2\" fill=\"#75509a\"/>\u003ctext x=\"29.0\" y=\"179\" fill=\"#75509a\" font-size=\"20\" font-weight=\"400\">Conversion\u003c/text>\u003ctext x=\"29.0\" y=\"215\" fill=\"#75509a\" font-size=\"29\" font-weight=\"700\">5%\u003c/text>\u003crect x=\"243.0\" y=\"152\" width=\"217.0\" height=\"76\" rx=\"6\" fill=\"#fff0df\"/>\u003crect x=\"243.0\" y=\"152\" width=\"5\" height=\"76\" rx=\"2\" fill=\"#a54e12\"/>\u003ctext x=\"256.0\" y=\"179\" fill=\"#a54e12\" font-size=\"20\" font-weight=\"400\">Returning\u003c/text>\u003ctext x=\"256.0\" y=\"215\" fill=\"#a54e12\" font-size=\"29\" font-weight=\"700\">3,200\u003c/text>\u003crect x=\"16\" y=\"240\" width=\"444\" height=\"180\" rx=\"6\" fill=\"white\"/>\u003ctext x=\"33\" y=\"272\" fill=\"#143850\" font-size=\"21\" font-weight=\"700\">Weekly visits\u003c/text>\u003cpolygon points=\"33,396 33.00,380.70 91.57,354.30 150.14,370.80 208.71,330.10 267.29,344.40 325.86,313.60 384.43,335.60 443.00,296.00 443,396\" fill=\"#e1effc\"/>\u003cpolyline points=\"33.00,380.70 91.57,354.30 150.14,370.80 208.71,330.10 267.29,344.40 325.86,313.60 384.43,335.60 443.00,296.00\" fill=\"none\" stroke=\"#205f99\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\u003ccircle cx=\"33.0\" cy=\"380.7\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"91.57142857142857\" cy=\"354.3\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"150.14285714285714\" cy=\"370.8\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"208.71428571428572\" cy=\"330.1\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"267.2857142857143\" cy=\"344.4\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"325.85714285714283\" cy=\"313.6\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"384.42857142857144\" cy=\"335.6\" r=\"5\" fill=\"#205f99\"/>\u003ccircle cx=\"443.0\" cy=\"296.0\" r=\"5\" fill=\"#205f99\"/>\u003c/svg>\u003csvg viewBox=\"0 0 310 436\" role=\"img\" aria-label=\"Narrow · one column. The same four indicators and weekly visits chart.\">\u003ctitle>Narrow · one column\u003c/title>\u003crect x=\"0\" y=\"0\" width=\"310\" height=\"436\" rx=\"10\" fill=\"#edf4f9\"/>\u003crect x=\"0\" y=\"0\" width=\"310\" height=\"51\" rx=\"6\" fill=\"#04736f\"/>\u003ctext x=\"18\" y=\"34\" fill=\"white\" font-size=\"25\" font-weight=\"700\">Narrow · one column\u003c/text>\u003crect x=\"16.0\" y=\"66\" width=\"278.0\" height=\"58\" rx=\"6\" fill=\"#e7f1fb\"/>\u003crect x=\"16.0\" y=\"66\" width=\"5\" height=\"58\" rx=\"2\" fill=\"#205f99\"/>\u003ctext x=\"30.0\" y=\"102\" fill=\"#205f99\" font-size=\"20\" font-weight=\"400\">Visits\u003c/text>\u003ctext x=\"168.0\" y=\"103\" fill=\"#205f99\" font-size=\"23\" font-weight=\"700\">12,800\u003c/text>\u003crect x=\"16.0\" y=\"134\" width=\"278.0\" height=\"58\" rx=\"6\" fill=\"#def3ef\"/>\u003crect x=\"16.0\" y=\"134\" width=\"5\" height=\"58\" rx=\"2\" fill=\"#04736f\"/>\u003ctext x=\"30.0\" y=\"170\" fill=\"#04736f\" font-size=\"20\" font-weight=\"400\">Sign-ups\u003c/text>\u003ctext x=\"168.0\" y=\"171\" fill=\"#04736f\" font-size=\"23\" font-weight=\"700\">640\u003c/text>\u003crect x=\"16.0\" y=\"202\" width=\"278.0\" height=\"58\" rx=\"6\" fill=\"#f0eafa\"/>\u003crect x=\"16.0\" y=\"202\" width=\"5\" height=\"58\" rx=\"2\" fill=\"#75509a\"/>\u003ctext x=\"30.0\" y=\"238\" fill=\"#75509a\" font-size=\"20\" font-weight=\"400\">Conversion\u003c/text>\u003ctext x=\"168.0\" y=\"239\" fill=\"#75509a\" font-size=\"23\" font-weight=\"700\">5%\u003c/text>\u003crect x=\"16.0\" y=\"270\" width=\"278.0\" height=\"58\" rx=\"6\" fill=\"#fff0df\"/>\u003crect x=\"16.0\" y=\"270\" width=\"5\" height=\"58\" rx=\"2\" fill=\"#a54e12\"/>\u003ctext x=\"30.0\" y=\"306\" fill=\"#a54e12\" font-size=\"20\" font-weight=\"400\">Returning\u003c/text>\u003ctext x=\"168.0\" y=\"307\" fill=\"#a54e12\" font-size=\"23\" font-weight=\"700\">3,200\u003c/text>\u003crect x=\"16\" y=\"340\" width=\"278\" height=\"80\" rx=\"6\" fill=\"white\"/>\u003ctext x=\"30\" y=\"367\" fill=\"#143850\" font-size=\"20\" font-weight=\"700\">Weekly visits\u003c/text>\u003cpolyline points=\"30,405 66,396 102,402 138,388 174,393 210,382 246,389 277,376\" fill=\"none\" stroke=\"#205f99\" stroke-width=\"4\"/>\u003c/svg>\u003c/div>\u003cdiv class=\"links11\">\u003ca href=\"#strategy\">\u003cb>Layout\u003c/b> Let cards wrap\u003c/a>\u003ca href=\"#learn\">\u003cb>Size\u003c/b> Choose a CSS unit\u003c/a>\u003ca href=\"#patterns\">\u003cb>Charts\u003c/b> Adapt the legend\u003c/a>\u003ca href=\"#simulator\">\u003cb>Test\u003c/b> Compare seven views\u003c/a>\u003c/div>\u003c/figure>\n\u003ch2>How much space does a chart have?\u003c/h2>\n\u003cp>A 14″ laptop and a 32″ monitor can fit exactly the same layout. If both browsers have the same viewport width in CSS pixels, the cards can occupy the same number of columns while measuring very different widths in centimetres.\u003c/p>\n\u003cdiv class=\"basics\">\n\u003cdiv>\u003ch3>Screen and resolution\u003c/h3>\u003cp>Inches measure the diagonal. Resolution counts device pixels across and down. Pixel density, measured in pixels per inch (ppi), connects the two.\u003c/p>\u003c/div>\n\u003cdiv>\u003ch3>Viewport and zoom\u003c/h3>\u003cp>The viewport is the area available to the page. CSS measures it in logical pixels. At 200% display scaling and 100% page zoom, a full-width 3840-pixel display gives about 1920 CSS px. At 200% page zoom that falls to about 960.\u003c/p>\u003c/div>\n\u003cdiv>\u003ch3>Card and container\u003c/h3>\u003cp>A container holds the cards. Three 300px cards with two 16px gaps need 932px. At 900px, a wrapping layout moves the third card down. A fixed row can overflow.\u003c/p>\u003c/div>\n\u003c/div>\n\u003ch2 id=\"strategy\">Choosing a layout strategy\u003c/h2>\n\u003cp>\u003cb>Start with the narrowest useful version.\u003c/b> Keep the selected period, key figure and unit visible. Widen the panel until another card fits without crowding the longest label. That width gives you a breakpoint, the point where the layout should change.\u003c/p>\n\u003cdiv class=\"guide10\">\n\u003cdiv class=\"guideHead\">\u003cspan>Design task\u003c/span>\u003cspan>What to use and why\u003c/span>\u003cspan>Try it\u003c/span>\u003c/div>\n\u003cdiv>\u003cstrong>Arrange KPI cards\u003c/strong>\u003cspan>Use \u003cb>CSS Grid\u003c/b> with \u003ccode>minmax()\u003c/code> and \u003ccode>fr\u003c/code> to give cards a readable minimum width and share spare space. Use \u003ccode>auto\u003c/code> height when labels can wrap.\u003c/span>\u003ca href=\"#pattern0\">Wrap cards\u003c/a>\u003c/div>\n\u003cdiv>\u003cstrong>Fit filters and buttons\u003c/strong>\u003cspan>Use \u003cb>Flexbox\u003c/b> with wrapping for a row of controls of different widths. Use \u003ccode>em\u003c/code> padding when a button should grow with its text.\u003c/span>\u003ca href=\"#unitLab\" data-open=\"em\">Test em\u003c/a>\u003c/div>\n\u003cdiv>\u003cstrong>Resize a chart\u003c/strong>\u003cspan>Use \u003ccode>width: 100%\u003c/code> to fill a panel. Use a \u003cb>container query\u003c/b> to move the legend below the chart when that panel gets narrow, even on a large monitor.\u003c/span>\u003ca href=\"#pattern1\">Move the legend\u003c/a>\u003c/div>\n\u003cdiv>\u003cstrong>Adapt the whole page\u003c/strong>\u003cspan>Use a \u003cb>media query\u003c/b> to collapse a sidebar when the viewport gets narrow. Reserve \u003ccode>vw\u003c/code> and \u003ccode>dvh\u003c/code> for dimensions tied to the browser window.\u003c/span>\u003ca href=\"#unitLab\" data-open=\"vw\">Test vw\u003c/a>\u003c/div>\n\u003cdiv>\u003cstrong>Keep labels readable\u003c/strong>\u003cspan>Use \u003ccode>rem\u003c/code> for text that follows the root font. For headings, combine fluid sizing with \u003ccode>clamp()\u003c/code> and font-relative limits. Check that zoom still enlarges the text.\u003c/span>\u003ca href=\"#pattern2\">Resize a heading\u003c/a>\u003c/div>\n\u003cdiv>\u003cstrong>Keep a detail fixed\u003c/strong>\u003cspan>Use \u003ccode>px\u003c/code> for a thin border or a precise offset. A fixed card width works when the row can wrap. Check for overflow in a narrow panel.\u003c/span>\u003ca href=\"#unitLab\" data-open=\"px\">Test px\u003c/a>\u003c/div>\n\u003c/div>\n\u003cp class=\"note\">\u003cb>For a first dashboard,\u003c/b> try a wrapping grid, cards with automatic height, chart widths of 100% and text in rem. Check the result with a long label, an open sidebar and 200% page zoom. Keep exact values accessible if the chart shows fewer labels.\u003c/p>\n\u003c/section>\n\u003csection id=\"learn\" class=\"examples\">\u003cdiv class=\"eyebrow\">CSS measurement guide\u003c/div>\n\u003ch2>Explore one measurement at a time\u003c/h2>\n\u003cp>Choose a unit, then drag the slider. The outline shows the available space. The coloured area shows how much the element uses. Each test has a short question you can answer independently of the simulator.\u003c/p>\n\u003cdiv class=\"box\" id=\"unitLab\">\n\u003cdiv id=\"families\">\u003c/div>\n\u003cdiv class=\"row\">\u003ch3 id=\"testTitle\">\u003c/h3>\u003cbutton id=\"restart\">Reset measurement\u003c/button>\u003c/div>\n\u003cp id=\"definition\">\u003c/p>\n\u003cdiv class=\"trial\">\u003cdiv>\u003cb>CSS\u003c/b>\u003cpre id=\"snippet\">\u003c/pre>\u003cp id=\"use\">\u003c/p>\u003c/div>\n\u003cdiv>\u003cb>Live measurement\u003c/b>\u003clabel for=\"knob\" class=\"row\">\u003cspan id=\"variable\">\u003c/span>\u003coutput id=\"reading\">\u003c/output>\u003c/label>\u003cinput id=\"knob\" type=\"range\">\u003cdiv id=\"extra9\" hidden>\u003clabel class=\"row\" for=\"room\">Parent width \u003coutput id=\"roomOut\">\u003c/output>\u003c/label>\u003cinput id=\"room\" type=\"range\" min=\"160\" max=\"800\" step=\"10\" value=\"400\">\u003c/div>\u003cdiv id=\"pair8\" aria-live=\"polite\">\u003c/div>\u003cp id=\"math8\">\u003c/p>\u003c/div>\u003c/div>\n\u003cdiv class=\"question\">\u003cb id=\"question\">\u003c/b>\u003cdiv class=\"buttons\" id=\"answers\">\u003c/div>\u003cdiv id=\"explain\" role=\"status\">\u003c/div>\u003c/div>\n\u003cdiv class=\"row bottom8\">\u003cbutton id=\"back8\">← Previous\u003c/button>\u003csmall id=\"counter\">\u003c/small>\u003cbutton id=\"next8\">Next →\u003c/button>\u003c/div>\n\u003c/div>\u003c/section>\n\u003csection class=\"examples\" id=\"patterns\">\u003cdiv class=\"eyebrow\">Live CSS examples\u003c/div>\u003ch2>How layouts respond to width\u003c/h2>\n\u003cp>Each slider changes the width of the result beside its code. These examples run in your browser independently of the simulator below.\u003c/p>\n\u003cdiv id=\"demos\">\u003c/div>\u003c/section>\n\u003csection class=\"lab\" id=\"simulator\">\u003cdiv class=\"row heading10\">\u003ch2>One dashboard on seven screens\u003c/h2>\u003cdiv class=\"buttons\">\u003cbutton id=\"same\">Individual device defaults\u003c/button>\u003cbutton id=\"reset\">Reset simulator\u003c/button>\u003c/div>\u003c/div>\n\u003cp class=\"try10\">Raise \u003cb>Page zoom\u003c/b> to 200% and compare the \u003cb>Responsive\u003c/b> and \u003cb>Fixed\u003c/b> presets. Look for clipped labels, horizontal scrolling and changes in column count.\u003c/p>\u003cdiv class=\"box shared\">\n\u003cdiv class=\"tools\">\u003clabel>Apply to \u003cselect id=\"target\">\u003c/select>\u003c/label>\u003cdiv id=\"sliders\">\u003c/div>\u003cdiv class=\"controls\" id=\"shared\">\u003c/div>\u003c/div>\n\u003cdiv class=\"styleline\">\u003clabel>Preset \u003cselect id=\"preset\">\u003c/select>\u003c/label>\u003clabel>Layout \u003cselect id=\"layout\">\u003c/select>\u003c/label>\u003clabel>Card width \u003cselect id=\"card\">\u003c/select>\u003c/label>\u003clabel>Height \u003cselect id=\"tall\">\u003c/select>\u003c/label>\u003clabel>Gap \u003cselect id=\"gap\">\u003c/select>\u003c/label>\u003clabel>Font \u003cselect id=\"font\">\u003c/select>\u003c/label>\u003cbutton id=\"enlarge\">Enlarge selected\u003c/button>\u003c/div>\u003c/div>\n\u003cdiv id=\"caption\">Select a screen to adjust its resolution and scale. The remaining controls apply to all screens. Card dimensions are in CSS pixels.\u003c/div>\n\u003cdiv class=\"grid\" id=\"screens\">\u003c/div>\n\u003cdetails>\u003csummary>How does “All screens” work?\u003c/summary>\u003cp>Resolution levels move all devices together through six presets. The three desktop and laptop views use the same resolution. The tablet and phone use their own resolution ranges. Each heading shows the exact dimensions. Display scale applies the same percentage everywhere.\u003c/p>\n\u003cp>Select a preview to inspect its measurements without breaking the link. To adjust just one device, choose it under Apply to. Returning to All screens reapplies the last shared level and scale. The Individual device defaults button restores separate display settings while keeping your design.\u003c/p>\u003c/details>\n\u003cdetails>\u003csummary>How do the box and font settings interact?\u003c/summary>\n\u003cp>Try a 300px card with a 16px font. Change the font to 1rem and raise Root font. The text grows inside the fixed width. Now choose 18.75rem for the card width and the box grows too. With em, the width follows the card’s own font.\u003c/p>\n\u003cp>In Grid and Flexbox, explicit widths wrap as space allows. Fixed row puts all four cards on a single line. The flexible grid uses a minimum of 18rem and shares spare space between columns. Choosing flexible tracks switches to Grid.\u003c/p>\n\u003cp>Percentages and cqw follow the dashboard width. The cqh height uses the dashboard panel’s height, set to the viewport height. With a fixed height, content can be clipped. The preview flags clipped cards and horizontal or vertical scrolling.\u003c/p>\n\u003cp>Physical dimensions are estimates for the selected screen. Previews fit their frames independently. The tablet and phone share settings between their two orientations.\u003c/p>\u003c/details>\u003c/section>\n\u003csection id=\"compare\" class=\"box compare\">\u003cdiv class=\"row\">\u003ch2>Compare two versions of the same page\u003c/h2>\u003cselect id=\"device\" aria-label=\"Simulated screen\">\u003c/select>\u003c/div>\n\u003cp>Both pages use the same card and layout settings. Compare two font rules. Drag the zoom slider to see whether the text grows or the cards wrap. Scroll inside a preview to see more of the report.\u003c/p>\n\u003cdiv class=\"row compctrl\">\u003clabel>Reference \u003cselect id=\"left\">\u003c/select>\u003c/label>\u003clabel>Compare with \u003cselect id=\"right\">\u003c/select>\u003c/label>\u003cdiv id=\"zcontrol\">\u003c/div>\u003c/div>\n\u003cdiv id=\"twins\">\u003c/div>\u003c/section>\n\u003cdetails class=\"box reference\">\u003csummary>Unit reference and physical measurements\u003c/summary>\n\u003csection class=\"box\">\u003cdiv class=\"row\">\u003ch2>How long is a CSS unit?\u003c/h2>\u003cdiv class=\"buttons\">\u003cselect id=\"unit\" aria-label=\"Length to compare\">\u003c/select>\u003cselect id=\"metric\" aria-label=\"Measurement\">\u003coption>Physical mm\u003c/option>\u003coption>CSS px\u003c/option>\u003coption>Device pixels\u003c/option>\u003c/select>\u003c/div>\u003c/div>\n\u003cp id=\"meaning\">\u003c/p>\u003cdiv id=\"bars\" class=\"bars\">\u003c/div>\n\u003cdetails id=\"all\">\u003csummary>All measurements · 20 CSS lengths across seven views\u003c/summary>\u003cdiv class=\"row\">\u003csmall>CSS pixels above · physical millimetres below\u003c/small>\u003c/div>\n\u003cdiv class=\"scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Comparison of CSS lengths\">\u003ctable>\u003cthead id=\"head\">\u003c/thead>\u003ctbody id=\"body\">\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp class=\"small\">The bars share a scale within each comparison. They are not a physical ruler. Lengths describe CSS boxes or font sizes. Visible letters are usually shorter than their font size.\u003c/p>\n\u003c/details>\u003cdetails>\u003csummary>How the simulator calculates physical size\u003c/summary>\n\u003cp>The simulated browser viewport is rounded to whole CSS pixels. The reference table uses the local parent font for em and ch. We assume square pixels, a full-screen viewport, no browser bars, and a display running at the selected native resolution. Changing resolution here swaps the simulated panel. A real operating system can also resample a lower resolution on the same panel.\u003c/p>\n\u003cpre>Pixels per inch = hypot(width, height) / diagonal in inches\nEffective ratio = display scale × page zoom\nViewport width = device pixel width / effective ratio\nPhysical mm = CSS px × effective ratio × 25.4 / pixels per inch\u003c/pre>\n\u003cp>Use 1.5 for 150%. The scale slider models Windows display scaling or an equivalent mobile pixel ratio. The tablet and phone assume a device-width viewport. Page zoom reflows the layout. Pinch zoom magnifies the view separately. Real browsers can round values or apply additional settings.\u003c/p>\n\u003cp>The simulator knows each diagonal because we supplied it. A browser cannot reliably infer it from the resolution and pixel ratio alone. On typical screens CSS defines 1in as 96px and 1cm as 96/2.54px.\u003c/p>\n\u003c/details>\u003c/section>\u003c/details>\n\u003cdetails>\u003csummary>External resources\u003c/summary>\u003cfooter>\u003cb>Readings\u003c/b> &nbsp; Free · \u003ca href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length\">CSS lengths\u003c/a> · Free · \u003ca href=\"https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio\">Device pixel ratio\u003c/a> · Free · \u003ca href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries\">Container queries\u003c/a> · Free · \u003ca href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts\">CSS Grid\u003c/a>\u003c/footer>\u003c/details>\n"}</script><style id="style" media="not all">:host {
+  display: block;
+  min-width: 0;
+}
+* {
+  box-sizing: border-box;
+}
+:host {
+  margin: 0;
+  background: #f3f7fa;
+  color: #17364e;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main,
+nav {
+  max-width: 1280px;
+  width: 94%;
+  margin: auto;
+}
+nav,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  background: #102f47;
+  color: white;
+}
+nav {
+  padding: 14px 0;
+  font-size: 0.88rem;
+}
+nav b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+nav i {
+  display: block;
+  width: 24px;
+  height: 20px;
+  background: linear-gradient(
+    to right,
+    #68daca 25%,
+    transparent 25% 37%,
+    #68daca 37% 62%,
+    transparent 62% 74%,
+    #68daca 74%
+  );
+  clip-path: polygon(
+    0 60%,
+    33% 60%,
+    33% 25%,
+    70% 25%,
+    70% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.025em;
+}
+h3 {
+  font-size: 1.06rem;
+}
+p {
+  color: #405e73;
+  max-width: 84ch;
+  margin: 0.5rem 0;
+}
+section {
+  margin: 28px 0;
+}
+.eyebrow {
+  font-size: 0.73rem;
+  font-weight: 750;
+  color: #006e69;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  margin-bottom: 6px;
+}
+button,
+select {
+  background: white;
+  border: 1px solid #b9ccd7;
+  color: #193e57;
+  font: 600 0.85rem system-ui;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  max-width: 100%;
+}
+button:hover,
+button[aria-pressed="true"] {
+  background: #135970;
+  color: white;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #da7c15;
+  outline-offset: 3px;
+}
+.buttons {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.box,
+article {
+  background: white;
+  border: 1px solid #d5e1e9;
+  border-radius: 15px;
+  padding: 20px;
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin: 15px 0;
+}
+article {
+  padding: 15px;
+  border-top: 4px solid var(--ink);
+}
+article strong {
+  font-size: 1.6rem;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+small,
+.small {
+  font-size: 0.83rem;
+  color: #486378;
+}
+.stage {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(#dce7ed 0.8px, transparent 1px) 0 0/10px 10px,
+    #f5f9fb;
+  border-radius: 10px;
+  margin: 9px 0;
+}
+.shell {
+  background: #173449;
+  padding: 5px;
+  border-radius: 7px;
+  box-shadow: 0 6px 9px #0e30452b;
+  position: relative;
+}
+.shell.monitor:after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  height: 10px;
+  width: 32%;
+  left: 34%;
+  background: #688192;
+  clip-path: polygon(
+    36% 0,
+    64% 0,
+    64% 75%,
+    100% 75%,
+    100% 100%,
+    0 100%,
+    0 75%,
+    36% 75%
+  );
+}
+.clip {
+  overflow: hidden;
+}
+.canvas {
+  position: relative;
+  transform-origin: top left;
+  background: #e6eef4;
+  overflow: auto;
+  scrollbar-width: none;
+  pointer-events: none;
+}
+.mini {
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18em), 1fr));
+  margin: auto;
+  padding-block: 1em;
+}
+.plots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26em), 1fr));
+  gap: 1em;
+  margin: auto;
+}
+.plots svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.plot {
+  background: white;
+  border-radius: 0.6em;
+  padding: 1em;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+.tile {
+  background: white;
+  border-radius: 0.5em;
+  padding: 1em;
+  min-width: 0;
+  font-size: inherit;
+  overflow: hidden;
+}
+.tile b {
+  font-size: 1.55em;
+  display: block;
+}
+.tile svg {
+  display: block;
+  width: 100%;
+  height: 4em;
+}
+.band {
+  background: var(--ink);
+  color: white;
+  padding: 0.7em 5%;
+  font-weight: 700;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.84rem;
+  margin-top: 12px;
+}
+output {
+  color: var(--ink, #006c68);
+  font-weight: 700;
+}
+input[type="range"] {
+  width: 100%;
+  margin: 5px 0 0;
+  accent-color: var(--ink, #037c78);
+  cursor: pointer;
+  height: 21px;
+}
+.stats {
+  border-top: 1px solid #dfebef;
+  margin-top: 10px;
+  padding-top: 8px;
+  font-size: 0.83rem;
+}
+.stats .row {
+  margin: 4px 0;
+  gap: 4px;
+}
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.controls label {
+  margin: 0;
+}
+.note {
+  padding: 13px 16px;
+  background: #dff3ef;
+  border-radius: 9px;
+  color: #164e51;
+  margin: 14px 0;
+  font-size: 0.92rem;
+}
+.bars {
+  margin: 18px 0;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 3em 1fr 7em;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.88rem;
+  margin: 9px 0;
+}
+.bar div {
+  background: #edf3f7;
+  border-radius: 4px;
+}
+.bar i {
+  display: block;
+  background: var(--ink);
+  height: 15px;
+  border-radius: 4px;
+}
+.bar b:last-child {
+  text-align: right;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+td,
+th {
+  padding: 10px;
+  text-align: right;
+  border-bottom: 1px solid #dfe9ef;
+}
+th {
+  background: #eef4f7;
+}
+th:first-child,
+td:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  background: #f1f6f9;
+}
+td:nth-child(2),
+th:nth-child(2) {
+  text-align: left;
+}
+td small {
+  display: block;
+}
+tr.active td {
+  background: #e2f5f1;
+}
+code {
+  font:
+    600 0.92em ui-monospace,
+    monospace;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+details {
+  margin-top: 14px;
+}
+pre {
+  padding: 17px;
+  background: #122f45;
+  color: #d4fcf6;
+  overflow: auto;
+  border-radius: 9px;
+  font-size: 0.88rem;
+}
+a {
+  color: #006875;
+}
+footer {
+  margin: 22px 0 42px;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.live {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  margin: 12px auto;
+  background: #eef4f7;
+  outline: 1px dashed #7c9ead;
+}
+.live div {
+  background: #d9eeeb;
+  padding: 12px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+.live b {
+  display: block;
+  font-size: 1.35rem;
+}
+@media (max-width: 1050px) {
+  .grid,
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .grid,
+  .controls,
+  .two {
+    grid-template-columns: 1fr;
+  }
+  .box {
+    padding: 14px;
+  }
+  .controls {
+    gap: 9px;
+  }
+  nav {
+    gap: 4px;
+  }
+  .stage {
+    height: 165px;
+  }
+  .bar {
+    grid-template-columns: 2em 1fr 6em;
+  }
+  section {
+    margin: 20px 0;
+  }
+}
+
+.grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+article {
+  grid-column: span 2;
+}
+article.dual {
+  grid-column: span 3;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.view {
+  min-width: 0;
+}
+.tag {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.83rem;
+  margin-top: 8px;
+}
+.shared {
+  margin-top: 14px;
+  padding: 14px 18px;
+}
+.shared label {
+  margin: 0;
+}
+.shared > .row {
+  margin-top: 6px;
+  border-top: 1px solid #e4ecf1;
+  padding-top: 8px;
+}
+#equation {
+  font-size: 0.92rem;
+}
+#lesson {
+  font-size: 0.87rem;
+  color: #35546a;
+  margin-top: 5px;
+}
+.measure {
+  display: grid;
+  grid-template-columns: 5em 1fr 4.7em;
+  align-items: center;
+  font-size: 0.8rem;
+  margin: 5px 0;
+  gap: 4px;
+}
+.measure span {
+  background: #edf2f6;
+  border-radius: 4px;
+}
+.measure i {
+  display: block;
+  height: 9px;
+  border-radius: 4px;
+  background: var(--c);
+}
+.measure b {
+  text-align: right;
+  font-weight: 600;
+}
+.measure code {
+  color: var(--c);
+}
+.stats {
+  font-size: 0.78rem;
+}
+.bar {
+  grid-template-columns: 8em 1fr 7em;
+}
+.mini,
+.plots,
+.band {
+  overflow-wrap: anywhere;
+}
+.tile {
+  padding: min(1em, 8%);
+}
+.stage {
+  height: 150px;
+}
+.rulers {
+  margin: 10px 0;
+}
+.ctrl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 16px;
+}
+.ctrl label {
+  grid-row: 1;
+}
+.ctrl input {
+  grid-row: 2;
+}
+.ctrl label {
+  font-size: 0.78rem;
+  gap: 3px;
+}
+.ctrl label output {
+  width: 100%;
+}
+.stats .row {
+  align-items: baseline;
+}
+.stats b {
+  text-align: right;
+}
+.dual .ctrl {
+  margin-bottom: 3px;
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  article {
+    grid-column: span 1;
+  }
+  article.dual {
+    grid-column: span 2;
+  }
+  article:nth-child(3) {
+    grid-column: span 2;
+  }
+  .grid article:nth-child(3) .view {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .grid article:nth-child(3) .stats {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 620px) {
+  .grid {
+    display: block;
+  }
+  article {
+    margin: 12px 0;
+  }
+  .grid article:nth-child(3) .view {
+    display: block;
+  }
+  .pair {
+    gap: 7px;
+  }
+  .dual {
+    padding: 10px;
+  }
+  .pair .measure {
+    grid-template-columns: 1fr 1fr;
+    font-size: 0.74rem;
+    gap: 1px;
+  }
+  .pair .measure span {
+    grid-row: 2;
+    grid-column: span 2;
+  }
+  .pair .measure i {
+    height: 6px;
+  }
+  .pair .stats {
+    font-size: 0.72rem;
+  }
+  .pair .stats .row {
+    display: grid;
+    gap: 0;
+  }
+  .pair .stats b {
+    text-align: left;
+  }
+  .bar {
+    grid-template-columns: 7em 1fr 6em;
+    font-size: 0.8rem;
+  }
+  .shared {
+    padding: 12px;
+  }
+}
+@media (min-height: 780px) and (min-width: 1001px) {
+  .shared {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    box-shadow: 0 4px 10px #123c5510;
+  }
+}
+main,
+nav {
+  max-width: 1640px;
+  width: 96%;
+}
+nav {
+  padding: 7px 0;
+}
+.intro,
+.lab {
+  margin: 10px 0;
+}
+.intro h1 {
+  font-size: 1.9rem;
+}
+.intro p,
+.lab p,
+.examples > p,
+.examples .box > p {
+  max-width: none;
+}
+.intro p {
+  font-size: 0.92rem;
+  margin: 4px 0;
+}
+.shared {
+  position: static;
+  margin: 0;
+  padding: 9px 14px;
+}
+.shared > .row {
+  padding-top: 4px;
+  margin-top: 1px;
+}
+.shared select {
+  padding: 4px 8px;
+}
+#lesson {
+  font-size: 0.79rem;
+  margin-top: 1px;
+}
+.lab details {
+  margin: 7px 0;
+}
+.lab .note {
+  margin: 7px 0;
+  padding: 7px 12px;
+}
+.measure i,
+.bar i {
+  max-width: 100%;
+}
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 22px;
+  margin-top: 16px;
+}
+.example > div {
+  min-width: 0;
+}
+.example pre {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.result {
+  margin: 10px auto 0;
+  background: #f1f6fa;
+  outline: 1px dashed #adc5d3;
+  overflow-wrap: anywhere;
+}
+.report > div {
+  padding: 0.75rem;
+  background: #d9eeeb;
+  border-radius: 6px;
+  min-width: 0;
+}
+.report b {
+  display: block;
+  font-size: 1.22rem;
+}
+.chart {
+  padding: 0.65rem;
+}
+.chart svg {
+  width: 100%;
+  display: block;
+}
+.headline > div {
+  font-weight: 700;
+  color: #126694;
+}
+.headline > * {
+  display: block;
+  padding: 5px 8px;
+}
+.feedback {
+  font-size: 0.88rem;
+  color: #006e69;
+}
+.examples .box {
+  max-width: 1280px;
+  margin: 18px auto;
+}
+.examples {
+  max-width: 1280px;
+  margin: auto;
+}
+.example label {
+  margin: 6px 0;
+}
+@media (min-width: 1180px) {
+  .grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .grid article {
+    grid-column: span 1;
+    padding: 8px;
+    border-radius: 10px;
+  }
+  .grid .dual {
+    grid-column: span 2;
+  }
+  .pair {
+    gap: 12px;
+  }
+  .grid article strong {
+    font-size: 1.18rem;
+    line-height: 1.2;
+  }
+  .ctrl {
+    display: block;
+  }
+  .ctrl label {
+    font-size: 0.73rem;
+    margin: 4px 0 0;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .ctrl label output {
+    width: auto;
+  }
+  .ctrl input {
+    height: 16px;
+    display: block;
+    margin: 0;
+  }
+  .tag {
+    margin: 3px 0;
+    font-size: 0.73rem;
+  }
+  .stage {
+    height: clamp(90px, 14vh, 149px);
+    margin: 2px 0;
+  }
+  .measure {
+    grid-template-columns: 4.7em 1fr 4.1em;
+    font-size: clamp(0.7rem, 0.83vw, 0.86rem);
+    gap: 2px;
+    line-height: 1.28;
+    margin: 3px 0;
+  }
+  .rulers {
+    margin: 4px 0;
+  }
+  .rulers .small {
+    font-size: 0.71rem;
+  }
+  .stats {
+    padding-top: 4px;
+    margin-top: 6px;
+    font-size: clamp(0.67rem, 0.8vw, 0.84rem);
+  }
+  .stats .row {
+    margin: 2px 0;
+    line-height: 1.32;
+    gap: 1px;
+  }
+  .measure i {
+    height: 7px;
+  }
+  .stats b {
+    font-weight: 600;
+  }
+  .controls label,
+  #equation {
+    font-size: 0.82rem;
+  }
+  .controls input {
+    height: 16px;
+    margin: 2px 0 0;
+  }
+  .shared .row {
+    gap: 2px;
+  }
+  .dual .ctrl {
+    margin-bottom: 0;
+  }
+}
+@media (min-width: 1180px) and (max-height: 800px) {
+  nav {
+    padding: 4px 0;
+  }
+  .intro,
+  .lab {
+    margin: 6px 0;
+  }
+  .stage {
+    height: 89px;
+  }
+  .intro h1 {
+    font-size: 1.6rem;
+  }
+  .measure {
+    margin: 2px 0;
+  }
+  .stats .row {
+    margin: 1px 0;
+  }
+  .intro p {
+    font-size: 0.84rem;
+  }
+  .shared {
+    padding: 5px 12px;
+  }
+  .grid {
+    margin: 6px 0;
+  }
+  .shared > .row {
+    border: 0;
+    padding: 0;
+  }
+  .shared select {
+    padding: 2px;
+  }
+  .rulers {
+    margin: 1px 0;
+  }
+}
+@media (max-width: 850px) {
+  .example {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .example pre {
+    font-size: 0.79rem;
+  }
+  .shared > .row {
+    gap: 5px;
+  }
+}
+
+.clip {
+  position: relative;
+}
+.tracks {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  background: #fff;
+  z-index: 1;
+}
+.tracks div {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(to right, #cddbe5 1px, transparent 1px) 0 0/10%
+    100%;
+}
+.tracks div:nth-child(even) {
+  background-color: #edf3f7;
+}
+.tracks i {
+  height: 65%;
+  display: block;
+}
+.tracks .over {
+  background-image: repeating-linear-gradient(
+    120deg,
+    transparent 0 3px,
+    #ffffffb3 3px 5px
+  );
+}
+.showDash .tracks {
+  display: none;
+}
+.numbers {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.65rem, 0.855vw, 0.87rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+.numbers :is(td, th) {
+  padding: 1px 0;
+  text-align: right;
+  background: white;
+  position: static;
+  border-bottom: 1px solid #eef2f5;
+}
+.numbers th:first-child {
+  text-align: left;
+}
+.numbers thead th {
+  background: #eff4f7;
+  color: #335367;
+  font-weight: 650;
+}
+.numbers tr:last-child > * {
+  border-bottom: 0;
+}
+.stats {
+  margin-top: 4px;
+  padding-top: 3px;
+}
+.rulers {
+  margin: 5px 0;
+}
+.tracks {
+  pointer-events: none;
+}
+@media (max-width: 1179px) {
+  .numbers {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 620px) {
+  .pair .numbers {
+    font-size: clamp(0.62rem, 2.95vw, 0.83rem);
+  }
+  .pair .numbers :is(th, td) {
+    letter-spacing: -0.04em;
+  }
+}
+@media (max-width: 365px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .pair .numbers {
+    font-size: 0.83rem;
+  }
+}
+@media (min-width: 1180px) and (max-height: 800px) {
+  .numbers {
+    line-height: 1.22;
+  }
+  .numbers :is(td, th) {
+    padding: 1px 0;
+  }
+  .rulers {
+    margin: 3px 0;
+  }
+  .stats {
+    padding-top: 2px;
+    margin-top: 3px;
+  }
+  .stage {
+    height: 93px;
+  }
+}
+iframe {
+  display: block;
+  border: 0;
+  transform-origin: top left;
+}
+.stage iframe {
+  pointer-events: none;
+}
+.stage {
+  height: clamp(135px, 21vh, 215px);
+}
+.rulers {
+  background: #eff6fa;
+  color: var(--ink);
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 6px 1px;
+  border-radius: 6px;
+}
+.stats {
+  font-size: clamp(0.7rem, 0.83vw, 0.87rem);
+}
+#modes button {
+  padding: 5px 16px;
+}
+.shared > .row {
+  margin: 0;
+  border: none;
+  padding: 0 0 7px;
+}
+.shared #lesson {
+  padding-top: 4px;
+  color: #234965;
+  font-size: 0.86rem;
+}
+.compare > p {
+  max-width: none;
+}
+.compctrl {
+  justify-content: start;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+.compctrl label {
+  margin: 0;
+}
+#zcontrol {
+  flex: 1;
+  min-width: 180px;
+}
+.version h3 {
+  margin: 8px 0;
+}
+.compareRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 10px;
+}
+.compareRow pre {
+  line-height: 1.28;
+  margin: 0;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px;
+}
+.big {
+  height: 330px;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background: #eef4f7;
+  border-radius: 9px;
+}
+.big .clip {
+  outline: 2px solid #163750;
+}
+#twins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.reference {
+  margin: 18px auto;
+}
+.reference section {
+  border: none;
+  padding: 0;
+}
+@media (max-width: 1150px) {
+  #twins {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 710px) {
+  .compareRow {
+    grid-template-columns: 1fr;
+  }
+  .big {
+    height: 280px;
+  }
+  .compctrl {
+    gap: 8px;
+  }
+  #modes button {
+    padding: 5px 9px;
+  }
+  .shared .row {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 1180px) and (max-height: 800px) {
+  .stage {
+    height: 122px;
+  }
+  .rulers {
+    font-size: 0.76rem;
+  }
+  .shared #lesson {
+    font-size: 0.8rem;
+  }
+  .shared > .row {
+    padding-bottom: 4px;
+  }
+}
+main,
+nav {
+  max-width: 1920px;
+  width: 97%;
+}
+.intro,
+.lab {
+  margin: 6px 0;
+}
+.intro h1 {
+  font-size: 1.55rem;
+}
+.shared {
+  padding: 8px 12px;
+}
+.tools,
+.styleline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.tools label,
+.styleline label {
+  font-size: 0.77rem;
+  margin: 0;
+}
+.tools select,
+.styleline select,
+.styleline button {
+  padding: 5px 7px;
+  font-size: 0.8rem;
+}
+.styleline {
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-top: 1px solid #dfe9ef;
+  margin-top: 5px;
+  padding-top: 6px;
+}
+.styleline select {
+  margin-left: 3px;
+}
+.tools > label {
+  white-space: nowrap;
+}
+#sliders {
+  flex: 2;
+  min-width: 0;
+}
+.dev:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.controls {
+  flex: 4;
+  gap: 14px;
+}
+.tools input {
+  display: block;
+  height: 16px;
+  margin: 2px 0 0;
+}
+.tools .row {
+  gap: 1px;
+}
+#caption {
+  font-size: 0.82rem;
+  margin: 5px 0;
+  color: #345268;
+}
+.grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+}
+.view {
+  grid-template-columns: minmax(0, 1fr);
+  grid-column: span 4;
+  background: white;
+  border: 1px solid #cbdce6;
+  padding: 4px 7px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+}
+.view:nth-child(4),
+.view:nth-child(6) {
+  grid-column: span 2;
+}
+.view.selected {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.choose,
+.choose:hover,
+.choose[aria-pressed="true"] {
+  background: white;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  flex-wrap: wrap;
+  font-size: 0.79rem;
+  padding: 1px 3px;
+  border: 0;
+  width: 100%;
+}
+.choose span {
+  font-size: 0.73rem;
+  font-weight: 500;
+}
+.stage {
+  grid-template-columns: minmax(0, 1fr);
+  height: clamp(134px, calc((100dvh - 438px) / 2), 420px);
+  margin: 2px 0;
+  cursor: pointer;
+  background: #f0f5f8;
+}
+.shell {
+  padding: 4px;
+  box-shadow: none;
+}
+.readout {
+  font-size: 0.74rem;
+  line-height: 1.23;
+  text-align: center;
+}
+.readout em {
+  font-style: normal;
+  color: #964210;
+  font-weight: 600;
+}
+.grid.large {
+  display: block;
+}
+.large .view:not(.selected) {
+  display: none;
+}
+.large .stage {
+  height: clamp(300px, calc(100dvh - 295px), 1050px);
+}
+.large .stage iframe {
+  pointer-events: auto;
+}
+.large .stage {
+  cursor: default;
+}
+.large .readout {
+  font-size: 0.92rem;
+}
+.tools .controls {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (min-width: 1151px) and (max-width: 1270px) {
+  .styleline select,
+  .styleline button {
+    padding: 4px 3px;
+    font-size: 0.73rem;
+  }
+  .tools label,
+  .styleline label {
+    font-size: 0.72rem;
+  }
+}
+@media (max-width: 1150px) {
+  .tools {
+    flex-wrap: wrap;
+  }
+  .tools .controls {
+    flex-basis: 100%;
+  }
+  .view:nth-child(n) {
+    grid-column: span 6;
+  }
+  .view:first-child {
+    grid-column: span 12;
+  }
+  .stage {
+    height: 235px;
+  }
+}
+@media (max-width: 700px) {
+  .grid {
+    display: grid;
+  }
+  .grid .view:nth-child(n) {
+    grid-column: span 12;
+  }
+  .tools .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tools > label {
+    width: 100%;
+  }
+  .styleline label {
+    display: grid;
+    flex: 1 1 43%;
+  }
+  .styleline select {
+    margin: 0;
+  }
+  .stage {
+    height: 220px;
+  }
+  #caption {
+    font-size: 0.77rem;
+  }
+  .tools {
+    gap: 8px;
+  }
+  .large .stage {
+    height: 60vh;
+  }
+}
+.intro .lead8 {
+  font-size: 0.9rem;
+  margin: 3px 0;
+}
+.intro a {
+  font-size: 0.87rem;
+}
+#learn {
+  margin: 34px auto;
+  scroll-margin-top: 12px;
+}
+.basics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 16px 0 25px;
+}
+.basics > div {
+  background: white;
+  border-top: 3px solid #087c78;
+  padding: 15px;
+  border-radius: 9px;
+}
+.basics p,
+#unitLab p {
+  font-size: 0.92rem;
+}
+.trial {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 25px;
+  margin: 16px 0;
+}
+.trial pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.family {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 5px 0;
+}
+.family strong {
+  width: 9rem;
+  font-size: 0.84rem;
+  color: #406178;
+}
+.family button {
+  padding: 5px 12px;
+}
+#families {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dae5eb;
+  margin-bottom: 16px;
+}
+#testTitle {
+  font-size: 1.28rem;
+  color: #006e69;
+}
+.question {
+  padding: 14px;
+  background: #eef5fa;
+  border-radius: 10px;
+}
+.question .buttons {
+  margin-top: 9px;
+}
+.bottom8 {
+  margin-top: 14px;
+}
+#explain:not(:empty) {
+  margin-top: 10px;
+}
+.meter8 {
+  background: #e8eff4;
+  border-radius: 4px;
+  margin: 4px 0 12px;
+  height: 20px;
+}
+.meter8 i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #597797;
+}
+.meter8:last-child i {
+  background: #008276;
+}
+#pair8 .row {
+  font-size: 0.84rem;
+}
+#math8 {
+  font-weight: 600;
+  color: #056560;
+}
+.probe8 {
+  position: fixed;
+  left: -5000px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .basics,
+  .trial {
+    grid-template-columns: 1fr;
+  }
+  .family strong {
+    width: 100%;
+  }
+  .family button {
+    padding: 6px 10px;
+  }
+  .trial {
+    gap: 6px;
+  }
+}
+#pair8 {
+  margin-top: 12px;
+  font-size: 0.88rem;
+}
+.canvas9 {
+  padding: 10px 0;
+  margin: 6px 2px;
+  background: transparent;
+}
+.space9 {
+  display: flex;
+  outline: 2px solid #264d64;
+  height: 44px;
+  position: relative;
+}
+.space9:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 0 2px #264d64;
+}
+.used9 {
+  --fill: #008078;
+}
+.free9 {
+  --fill: #deebf3;
+}
+.gap9 {
+  --fill: #f4c778;
+}
+.other9 {
+  --fill: #5376b2;
+}
+.over9 {
+  --fill: repeating-linear-gradient(125deg, #ae402c 0 5px, #ffe0ce 5px 9px);
+}
+.space9 i,
+.key9:before {
+  background: var(--fill);
+}
+.key9 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 6px 0;
+  flex-wrap: wrap;
+}
+.key9:before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border: 1px solid #14395122;
+  border-radius: 3px;
+}
+.key9 b {
+  margin-left: auto;
+}
+.over9 b {
+  color: #a03922;
+}
+.vertical9 {
+  display: grid;
+  grid-template-columns: 20% 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.vertical9 .canvas9 {
+  height: 170px;
+  padding: 0 10px;
+  display: flex;
+  align-items: end;
+  background: #f3f7fa;
+}
+.vertical9 .space9 {
+  flex-direction: column-reverse;
+  width: 100%;
+}
+#extra9[hidden] {
+  display: none;
+}
+.opening {
+  max-width: 1280px;
+  margin: 26px auto 42px;
+}
+.opening h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.opening .lead8 {
+  font-size: 1.13rem;
+  max-width: 90ch;
+}
+.opening > p:not(.lead8) {
+  max-width: 106ch;
+}
+.opening h2 {
+  margin-top: 22px;
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 16px 0;
+  border-block: 1px solid #d5e1e9;
+  padding: 12px 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.guide10 {
+  margin: 16px 0;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #d5e1e9;
+  overflow: hidden;
+}
+.guide10 > div {
+  display: grid;
+  grid-template-columns: 1fr 3.3fr 0.85fr;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 18px;
+  font-size: 0.94rem;
+}
+.guide10 > div + div {
+  border-top: 1px solid #dae6eb;
+}
+.guide10 .guideHead {
+  background: #163b54;
+  color: white;
+  font-weight: 600;
+}
+.guide10 a {
+  font-weight: 600;
+}
+.opening .note {
+  max-width: none !important;
+}
+.heading10 {
+  margin: 0;
+}
+.try10 {
+  max-width: none;
+  margin: 3px 0 7px;
+  font-size: 0.9rem;
+}
+#simulator {
+  scroll-margin-top: 6px;
+  margin: 32px 0;
+}
+#compare,
+.reference,
+footer {
+  max-width: 1280px;
+  margin: 24px auto;
+}
+#patterns,
+#strategy,
+#unitLab,
+#compare,
+[id^="pattern"] {
+  scroll-margin-top: 12px;
+}
+@media (max-width: 750px) {
+  .opening {
+    width: 94%;
+  }
+  .guide10 > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 14px;
+  }
+  .guide10 .guideHead {
+    display: none;
+  }
+  .opening .lead8 {
+    font-size: 1rem;
+  }
+  .try10 {
+    font-size: 0.85rem;
+  }
+}
+.inf11 {
+  font-family: "Liberation Sans", Arial, sans-serif;
+  background: white;
+  border: 1px solid #d5e1e9;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 14px 0 24px;
+}
+.inf11 figcaption {
+  font-size: clamp(1rem, 1.5vw, 1.24rem);
+  font-weight: 700;
+  color: #143850;
+  background: #edf4f9;
+  padding: 12px 16px;
+  border-left: 5px solid #04736f;
+  border-radius: 5px;
+  line-height: 1.35;
+}
+.trip11 {
+  display: grid;
+  grid-template-columns: 734fr 476fr 310fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.trip11 svg {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.links11 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.links11 a {
+  padding: 9px 10px;
+  background: #edf4f9;
+  text-align: center;
+  border-radius: 6px;
+  color: #205f99;
+  text-decoration: none;
+}
+.links11 b {
+  color: #143850;
+  margin-right: 5px;
+}
+.links11 a:hover,
+.links11 a:focus-visible {
+  text-decoration: underline;
+  background: #d9eeeb;
+}
+@media (max-width: 1050px) {
+  .trip11 {
+    grid-template-columns: 476fr 310fr;
+  }
+  .trip11 svg:first-child {
+    grid-column: span 2;
+  }
+  .links11 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 610px) {
+  .trip11 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .trip11 svg:nth-child(2) {
+    max-width: 390px;
+  }
+  .trip11 svg:last-child {
+    max-width: 265px;
+  }
+  .inf11 {
+    padding: 7px;
+  }
+  .links11 a {
+    font-size: 0.87rem;
+  }
+  .links11 b {
+    display: block;
+  }
+}
+</style><script type="module">export function dimensions({
+  pixels: [x, y],
+  diagonal,
+  scale,
+  zoom,
+  width,
+  root,
+  local,
+}) {
+  const ppi = Math.hypot(x, y) / diagonal;
+  const d = (scale * zoom) / 10000;
+  const w = Math.round(x / d),
+    h = Math.round(y / d);
+  return {
+    w,
+    h,
+    d,
+    ppi,
+    f: root,
+    mm: (25.4 * d) / ppi,
+    local: (root * local) / 100,
+    c: (w * width) / 100,
+  };
+}
+export function mount(host, config, markup, styles) {
+  const shadow = host.shadowRoot || host.attachShadow({ mode: "open" });
+  const sheetRoot = document.createElement("style");
+  sheetRoot.textContent = styles;
+  const scope = document.createElement("main");
+  scope.innerHTML = markup;
+  shadow.replaceChildren(sheetRoot, scope);
+
+  const $ = (id) => scope.querySelector("#" + id),
+    {
+      sizes,
+      names,
+      tablet,
+      colors,
+      res,
+      phones,
+      controls,
+      modes,
+      choices,
+      presets,
+      keys,
+      levels,
+      demos,
+    } = config,
+    fmt = (n, d = 2) => n.toLocaleString("en-US", { maximumFractionDigits: d }),
+    v = (id) => +$(id).value;
+
+  function slider(id, label, min, max, step, value) {
+    return (
+      '<label class="row" for="' +
+      id +
+      '">' +
+      label +
+      '<output id="' +
+      id +
+      'Out"></output></label><input id="' +
+      id +
+      '" type="range" min="' +
+      min +
+      '" max="' +
+      max +
+      '" step="' +
+      step +
+      '" value="' +
+      value +
+      '">'
+    );
+  }
+  const paths = [
+    "0,54 20,37 38,43 63,25 74,32 100,10",
+    "0,47 19,54 36,35 53,41 76,19 100,26",
+    "0,55 24,30 43,44 63,10 80,28 100,14",
+    "0,45 15,28 29,40 50,16 75,30 100,9",
+  ];
+  const graphs =
+    '<div class="plots"><div class="plot">Visits by week<svg viewBox="0 0 300 160" preserveAspectRatio="none">' +
+    [65, 74, 60, 92, 112, 83, 104, 121, 94, 129, 117, 146]
+      .map(
+        (h, i) =>
+          '<rect x="' +
+          (i * 25 + 3) +
+          '" y="' +
+          (155 - h) +
+          '" width="17" height="' +
+          h +
+          '" rx="2" fill="' +
+          (i === 11 ? "#00776e" : "#64b6c3") +
+          '"/>',
+      )
+      .join("") +
+    '</svg></div><div class="plot">Sign-ups by week<svg viewBox="0 0 300 160" preserveAspectRatio="none"><path fill="#e1ecfa" d="M0 130L27 104 54 112 81 72 108 80 135 55 162 89 189 60 216 72 243 30 270 42 300 15V155H0Z"/><path fill="none" stroke="#28679e" stroke-width="4" d="M0 130L27 104 54 112 81 72 108 80 135 55 162 89 189 60 216 72 243 30 270 42 300 15"/></svg></div></div>';
+  const cards = ["Visits", "Sign-ups", "Conversion", "Returning visitors"]
+    .map(
+      (s, i) =>
+        '<div class="tile">' +
+        s +
+        "<b>" +
+        ["12,800", "640", "5%", "3,200"][i] +
+        '</b><svg viewBox="0 0 100 64" preserveAspectRatio="none"><polygon fill="' +
+        colors[i] +
+        '22" points="0,64 ' +
+        paths[i] +
+        ' 100,64"/><polyline fill="none" stroke="' +
+        colors[i] +
+        '" stroke-width="2.5" points="' +
+        paths[i] +
+        '"/></svg></div>',
+    )
+    .join("");
+  let active = 0,
+    large = false;
+  const group = (i) => (i < 3 ? i : i < 5 ? 3 : 4);
+  $("screens").innerHTML = names
+    .map(
+      (n, i) =>
+        '<div class="view" style="--ink:' +
+        colors[i] +
+        '"><button class="choose" data-i="' +
+        i +
+        '"><strong>' +
+        n +
+        (i < 2 ? " monitor" : i === 2 ? " laptop" : "") +
+        '</strong><span id="spec' +
+        i +
+        '"></span></button><div class="stage"><div class="shell"><div class="clip"><iframe title="' +
+        n +
+        ' dashboard preview" tabindex="-1"></iframe></div></div></div><div class="readout" id="stats' +
+        i +
+        '"></div></div>',
+    )
+    .join("");
+  $("sliders").innerHTML = [0, 1, 2, 3, 4]
+    .map(
+      (q) =>
+        '<div class="dev"><div>' +
+        slider("r" + q, "Resolution", 0, q > 2 ? 5 : 7, 1, [5, 2, 5, 3, 2][q]) +
+        "</div><div>" +
+        slider(
+          "s" + q,
+          "Display scale",
+          100,
+          400,
+          25,
+          [125, 100, 250, 200, 300][q],
+        ) +
+        "</div></div>",
+    )
+    .join("");
+  $("sliders").insertAdjacentHTML(
+    "beforeend",
+    '<div class="dev"><div>' +
+      slider("level", "Resolution level", 1, 6, 1, 3) +
+      "</div><div>" +
+      slider("scale", "Display scale", 100, 400, 25, 150) +
+      "</div></div>",
+  );
+  function linkAll() {
+    for (let q = 0; q < 5; q++) {
+      $("r" + q).value = q < 3 ? levels[v("level") - 1] : v("level") - 1;
+      $("s" + q).value = v("scale");
+    }
+  }
+  $("target").innerHTML =
+    '<option value="7">All screens</option>' +
+    names
+      .map((n, i) => '<option value="' + i + '">' + n + "</option>")
+      .join("");
+  function selectDevice(i) {
+    active = i;
+    if (v("target") !== 7) $("target").value = i;
+    $("device").value = i;
+    render();
+  }
+  $("screens").onclick = (e) => {
+    const el = e.target.closest(".view");
+    if (el) selectDevice(+el.querySelector("button").dataset.i);
+  };
+  $("enlarge").onclick = () => {
+    large = !large;
+    render();
+  };
+  $("shared").innerHTML = controls
+    .map((c) => "<div>" + slider(...c) + "</div>")
+    .join("");
+  const units = [
+    ["1px", "One CSS pixel", (m) => 1],
+    ["100px", "Fixed CSS length", (m) => 100],
+    ["1rem", "Root font size", (m) => m.f],
+    ["1em", "Local font size for a box width", (m) => (m.f * v("local")) / 100],
+    [
+      "1ch",
+      "Width of the digit 0 in a local monospace font",
+      (m) => ((m.f * v("local")) / 100) * ch,
+    ],
+    ["1vw", "1% of viewport width", (m) => m.w / 100],
+    ["10vw", "10% of viewport width", (m) => m.w / 10],
+    ["1vh", "1% of viewport height", (m) => m.h / 100],
+    ["1dvh", "1% of dynamic viewport height", (m) => m.h / 100],
+    [
+      "1vmin",
+      "1% of the shorter viewport side",
+      (m) => Math.min(m.w, m.h) / 100,
+    ],
+    [
+      "1vmax",
+      "1% of the longer viewport side",
+      (m) => Math.max(m.w, m.h) / 100,
+    ],
+    ["10%", "Child width relative to the dashboard", (m) => m.c / 10],
+    ["1cqw", "1% of dashboard query container width", (m) => m.c / 100],
+    ["1cqh", "1% of the dashboard panel height", (m) => m.h / 100],
+    [
+      "1fr",
+      "One of three equal tracks after two 1rem gaps",
+      (m) => Math.max(0, m.c - 2 * m.f) / 3,
+    ],
+    ["1cm", "CSS centimetre", (m) => 96 / 2.54],
+    ["1mm", "CSS millimetre", (m) => 96 / 25.4],
+    ["1in", "CSS inch", (m) => 96],
+    ["1pt", "1/72 of a CSS inch", (m) => 96 / 72],
+    [
+      "clamp()",
+      "Fluid heading, bounded by 1.5rem and 3rem",
+      (m) => Math.max(1.5 * m.f, Math.min(3 * m.f, m.f + 0.02 * m.w)),
+    ],
+  ];
+  const ctx = document.createElement("canvas").getContext("2d");
+  ctx.font = "100px monospace";
+  const ch = ctx.measureText("0").width / 100;
+  $("unit").innerHTML = units
+    .map((u, i) => '<option value="' + i + '">' + u[0] + "</option>")
+    .join("");
+  $("head").innerHTML =
+    "<tr><th>Length</th><th>Reference</th>" +
+    sizes
+      .map(
+        (n, i) => '<th style="color:' + colors[i] + '">' + names[i] + "</th>",
+      )
+      .join("") +
+    "</tr>";
+  function out(id, s) {
+    $(id + "Out").textContent = s;
+    $(id).setAttribute("aria-valuetext", s);
+  }
+  for (const [id, options] of Object.entries(choices))
+    $(id).innerHTML = options
+      .map((n, i) => '<option value="' + i + '">' + n + "</option>")
+      .join("");
+  function preset(i) {
+    if (presets[i]) keys.forEach((id, j) => ($(id).value = presets[i][j]));
+    $("preset").value = i;
+  }
+  $("left").innerHTML = $("right").innerHTML = modes
+    .map(([label], i) => '<option value="' + i + '">' + label + "</option>")
+    .join("");
+  $("device").innerHTML = names
+    .map((n, i) => '<option value="' + i + '">' + n + "</option>")
+    .join("");
+  $("zcontrol").innerHTML = slider("mirror", "Page zoom", 50, 250, 10, 100);
+  $("twins").innerHTML = ["Reference", "Comparison"]
+    .map(
+      (title) =>
+        '<div class="version"><h3></h3><div class="compareRow"><pre></pre><div class="big"><div class="clip"><iframe title="' +
+        title +
+        ' dashboard"></iframe></div></div></div></div>',
+    )
+    .join("");
+  function cssText(k, m) {
+    const g = choices.gap[v("gap")],
+      width = choices.card[v("card")],
+      h = choices.tall[v("tall")],
+      layout = v("layout");
+    const tracks = v("card") === 6 ? "minmax(min(100%, 18rem), 1fr)" : width;
+    const rule =
+      layout === 0
+        ? "display: grid;\n  grid-template-columns: repeat(\n    auto-fit, " +
+          tracks +
+          "\n  );"
+        : "display: flex;\n  flex-wrap: " +
+          (layout === 1 ? "wrap" : "nowrap") +
+          ";";
+    return `html { font-size: ${m.f}px }
+.panel {
+  width: ${v("width")}%;
+  height: 100vh;
+  font-size: ${v("local")}%;
+  container-type: size;
+}
+.dashboard {
+  font-size: ${modes[k][1]};
+}
+.mini {
+  ${rule}
+  gap: ${g};
+}
+.tile {
+  ${layout ? "flex: 0 0 " + width + ";\n  " : ""}min-width: 0;
+  height: ${h};
+  overflow: hidden;
+}`;
+  }
+  const base = `*{box-sizing:border-box}html{scrollbar-width:none}body{margin:0;color:#163750;background:#e6eef4;font:1rem/1.35 system-ui}.panel{margin:auto}.band{background:#135970;color:white;font-weight:700;padding:.7em 1em}.mini{padding-block:1em}.tile,.plot{min-width:0;background:#fff;border-radius:.5em;padding:1em;overflow-wrap:anywhere}.tile b{display:block;font-size:1.55em}.tile svg{width:100%;height:4em;display:block}.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:1em}.plot svg{width:100%;height:14em;display:block}`;
+  scope.querySelectorAll("iframe").forEach((frame) => {
+    const doc = frame.contentDocument;
+    doc.open();
+    doc.write(
+      '<!doctype html><html lang="en"><title>Site activity</title><style>' +
+        base +
+        '</style><style id="design"></style><body><div class="panel"><div class="dashboard"><div class="band">Site activity</div><div class="mini">' +
+        cards +
+        "</div>" +
+        graphs +
+        "</div></div></body></html>",
+    );
+    doc.close();
+  });
+  function draw(node, m, k, maxW, maxH) {
+    const frame = node.querySelector("iframe"),
+      doc = frame.contentDocument,
+      clip = node.querySelector(".clip"),
+      scale = Math.max(0, Math.min(maxW / m.w, maxH / m.h));
+    const css = cssText(k, m),
+      style = doc.getElementById("design");
+    if (style.textContent !== css) style.textContent = css;
+    clip.style.width = m.w * scale + "px";
+    clip.style.height = m.h * scale + "px";
+    frame.style.width = m.w + "px";
+    frame.style.height = m.h + "px";
+    frame.style.transform = "scale(" + scale + ")";
+    const font = parseFloat(
+      frame.contentWindow.getComputedStyle(doc.querySelector(".dashboard"))
+        .fontSize,
+    );
+    const grid = doc.querySelector(".mini"),
+      cols = [...grid.children].filter(
+        (t) => t.offsetTop === grid.firstChild.offsetTop,
+      ).length;
+    const box = grid.firstChild.getBoundingClientRect();
+    const warn = [
+      Array.from(grid.children).some(
+        (x) =>
+          x.scrollHeight > x.clientHeight + 1 ||
+          x.scrollWidth > x.clientWidth + 1,
+      )
+        ? "Clipped"
+        : "",
+      doc.documentElement.scrollWidth > m.w + 1 ? "Scroll ↔" : "",
+      doc.documentElement.scrollHeight > m.h + 1 ? "Scroll ↕" : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    return { font, cols, bw: box.width, bh: box.height, warn };
+  }
+  function render() {
+    const current = v("font");
+    $("screens").classList.toggle("large", large);
+    $("enlarge").textContent = large ? "Show all seven" : "Enlarge selected";
+    scope
+      .querySelectorAll(".dev")
+      .forEach(
+        (el, q) => (el.hidden = q !== (v("target") === 7 ? 5 : group(active))),
+      );
+    scope.querySelectorAll(".view").forEach((el, i) => {
+      el.classList.toggle("selected", i === active);
+      el.querySelector("button").setAttribute("aria-pressed", i === active);
+      el.querySelector("iframe").tabIndex = large && i === active ? 0 : -1;
+    });
+    const all = v("target") === 7;
+    $("sliders").style.setProperty("--ink", all ? "#006d69" : colors[active]);
+    out("level", v("level") + "/6");
+    out("scale", v("scale") + "%");
+    $("level").title =
+      "Monitors and laptop " +
+      res[levels[v("level") - 1]].join(" × ") +
+      " · Tablet " +
+      tablet[v("level") - 1].join(" × ") +
+      " · Phone " +
+      phones[v("level") - 1].join(" × ");
+    controls.forEach(([id]) => out(id, v(id) + (id === "root" ? " px" : "%")));
+    const ms = sizes.map((n, i) => {
+      const q = i < 3 ? i : i < 5 ? 3 : 4;
+      let [x, y] = (q === 4 ? phones : q === 3 ? tablet : res)[v("r" + q)];
+      if (i === 4 || i === 6) [x, y] = [y, x];
+      if (i === active) {
+        out("r" + q, x + " × " + y);
+        out("s" + q, v("s" + q) + "%");
+      }
+      const m = dimensions({
+        pixels: [x, y],
+        diagonal: n,
+        scale: v("s" + q),
+        zoom: v("zoom"),
+        width: v("width"),
+        root: v("root"),
+        local: v("local"),
+      });
+      const mm = m.mm;
+      const a = scope.querySelectorAll(".view")[i],
+        stage = a.querySelector(".stage");
+
+      if (!large || i === active) {
+        const t = draw(
+          a,
+          m,
+          current,
+          stage.clientWidth - 10,
+          stage.clientHeight - 10,
+        );
+        $("spec" + i).textContent = x + " × " + y + " · " + v("s" + q) + "%";
+        $("stats" + i).innerHTML =
+          "<b>Card " +
+          fmt(t.bw, 0) +
+          " × " +
+          fmt(t.bh, 0) +
+          "</b> · " +
+          t.cols +
+          " col · " +
+          fmt(t.font, 1) +
+          "px text" +
+          (t.warn ? " <em>" + t.warn + "</em>" : "");
+        $("stats" + i).title =
+          "Viewport " +
+          m.w +
+          " × " +
+          m.h +
+          " CSS px. Card " +
+          fmt(t.bw * mm, 1) +
+          " × " +
+          fmt(t.bh * mm, 1) +
+          " mm. Font " +
+          fmt(t.font * mm, 2) +
+          " mm.";
+        if (i === active)
+          $("caption").textContent =
+            (all ? "All screens linked · Inspecting " : "Editing ") +
+            names[i] +
+            " · Viewport " +
+            m.w +
+            " × " +
+            m.h +
+            " CSS px · Card " +
+            fmt(t.bw, 1) +
+            " × " +
+            fmt(t.bh, 1) +
+            " px (" +
+            fmt(t.bw * mm, 1) +
+            " × " +
+            fmt(t.bh * mm, 1) +
+            " mm) · Font " +
+            fmt(t.font, 1) +
+            " px (" +
+            fmt(t.font * mm, 2) +
+            " mm)";
+      }
+      return m;
+    });
+    const focus = ms[v("device")];
+    out("mirror", v("zoom") + "%");
+    ["left", "right"].forEach((id, idx) => {
+      const node = $("twins").children[idx],
+        screen = node.querySelector(".big"),
+        k = v(id);
+      const t = draw(
+        node,
+        focus,
+        k,
+        screen.clientWidth - 8,
+        screen.clientHeight - 8,
+      );
+      node.querySelector("pre").textContent = cssText(k, focus);
+      node.querySelector("h3").textContent =
+        modes[k][0] +
+        " · " +
+        fmt(t.font) +
+        " CSS px · " +
+        fmt(t.font * focus.mm) +
+        " mm · " +
+        t.cols +
+        " column" +
+        (t.cols === 1 ? "" : "s");
+    });
+    const j = v("unit"),
+      mode = $("metric").selectedIndex,
+      vals = ms.map((m) => units[j][2](m) * [m.mm, 1, m.d][mode]);
+    $("meaning").textContent =
+      "Bar maximum: " +
+      [80, 400, 800][mode] +
+      " " +
+      ["mm", "CSS px", "device pixels"][mode] +
+      ". Stripes indicate values above this limit. " +
+      units[j][1] +
+      ". " +
+      ({
+        4: "The exact value depends on the typeface. This estimate uses your browser’s monospace font.",
+        8: "With no browser bars in this model, dvh and vh are equal. Mobile toolbars can make them differ.",
+        14: "This separate example uses three minmax(0, 1fr) columns regardless of the preview layout.",
+        15: "Compare the result with a real centimetre of 10 mm.",
+        19: "The formula is clamp(1.5rem, 1rem + 2vw, 3rem).",
+      }[j] || "");
+    $("bars").innerHTML = vals
+      .map(
+        (val, i) =>
+          '<div class="bar" style="--ink:' +
+          colors[i] +
+          '"><b>' +
+          names[i] +
+          '</b><div><i style="width:' +
+          Math.min(100, (100 * val) / [80, 400, 800][mode]) +
+          "%;" +
+          (val > [80, 400, 800][mode]
+            ? "background:repeating-linear-gradient(120deg,var(--ink) 0 3px,white 3px 4px)"
+            : "") +
+          '"></i></div><b>' +
+          fmt(val, 3) +
+          [" mm", " px", " dev px"][mode] +
+          "</b></div>",
+      )
+      .join("");
+    $("body").innerHTML = units
+      .map(
+        ([name, desc, fn], idx) =>
+          '<tr class="' +
+          (idx === j ? "active" : "") +
+          '"><td><code>' +
+          name +
+          "</code></td><td>" +
+          desc +
+          "</td>" +
+          ms
+            .map(
+              (m) =>
+                "<td>" +
+                fmt(fn(m), 3) +
+                "<small>" +
+                fmt(fn(m) * m.mm, 3) +
+                " mm</small></td>",
+            )
+            .join("") +
+          "</tr>",
+      )
+      .join("");
+  }
+  function reset() {
+    active = 0;
+    large = false;
+    $("target").value = 7;
+    preset(0);
+    $("left").value = 0;
+    $("right").value = 3;
+    $("device").value = 0;
+    scope
+      .querySelectorAll(".lab input,#mirror")
+      .forEach((e) => (e.value = e.defaultValue));
+    linkAll();
+    $("unit").value = 1;
+    $("metric").selectedIndex = 0;
+    live();
+    render();
+  }
+  function same() {
+    for (let i = 0; i < 5; i++)
+      for (const key of ["r", "s"]) $(key + i).value = $(key + i).defaultValue;
+    $("target").value = active;
+    large = false;
+    render();
+  }
+  $("same").onclick = same;
+  $("reset").onclick = reset;
+  $("demos").innerHTML = demos
+    .map(
+      ([title, desc, css, html], i) =>
+        '<section id="pattern' +
+        i +
+        '" class="box"><h3>' +
+        title +
+        "</h3><p>" +
+        desc +
+        '</p><div class="example"><div><b>CSS</b><pre></pre></div><div><b>Live result</b>' +
+        slider("demo" + i, "Panel width", 25, 100, 1, 100) +
+        '<div class="result">' +
+        html +
+        '</div><p class="feedback"></p></div></div></section>',
+    )
+    .join("");
+  const sheet = document.createElement("style");
+  sheet.textContent = demos.map((d) => d[2]).join("\n");
+  scope.append(sheet);
+  scope
+    .querySelectorAll(".example pre")
+    .forEach((el, i) => (el.textContent = demos[i][2]));
+  function live() {
+    scope.querySelectorAll(".example").forEach((el, i) => {
+      const result = el.querySelector(".result"),
+        id = "demo" + i;
+      result.style.width = v(id) + "%";
+      out(id, v(id) + "% · " + fmt(result.clientWidth, 0) + "px");
+      const target = result.firstElementChild,
+        txt = el.querySelector(".feedback");
+      if (i === 0) {
+        const count = [...target.children].filter(
+          (t) => t.offsetTop === target.firstChild.offsetTop,
+        ).length;
+        txt.textContent =
+          count + " column" + (count === 1 ? "" : "s") + " per row";
+      }
+      if (i === 1)
+        txt.textContent =
+          el.querySelector(".legend").getBoundingClientRect().left >
+          el.querySelector("svg").getBoundingClientRect().left + 1
+            ? "Legend beside chart"
+            : "Legend below chart";
+      if (i === 2)
+        txt.textContent =
+          "Fluid " +
+          getComputedStyle(el.querySelector(".fluid")).fontSize +
+          " · With limits " +
+          getComputedStyle(el.querySelector(".bounded")).fontSize;
+    });
+  }
+  scope.addEventListener("input", (e) => {
+    const id = e.target.id;
+    if (id === "knob" || id === "room") return;
+    if (id === "target") {
+      if (v(id) === 7) {
+        linkAll();
+        render();
+        return;
+      }
+      return selectDevice(v(id));
+    }
+    if (id === "level" || id === "scale") linkAll();
+    if (id === "preset") preset(v(id));
+    if (keys.includes(id)) {
+      if (id === "card" && v("card") === 6) $("layout").value = 0;
+      if (id === "layout" && v("layout") !== 0 && v("card") === 6)
+        $("card").value = 0;
+      $("preset").value = 7;
+    }
+    if (id === "mirror") $("zoom").value = e.target.value;
+    if (e.target.id === "zoom") $("mirror").value = e.target.value;
+    e.target.id.startsWith("demo") ? live() : render();
+  });
+  const redraw = () => {
+    live();
+    render();
+  };
+  const observer = new ResizeObserver(redraw);
+  observer.observe(scope);
+  reset();
+  (() => {
+    const tests = [],
+      probe = document.createElement("iframe");
+    probe.className = "probe8";
+    probe.tabIndex = -1;
+    probe.title = "CSS measurement frame";
+    probe.setAttribute("aria-hidden", "true");
+    scope.appendChild(probe);
+    const doc = probe.contentDocument;
+    doc.body.innerHTML =
+      '<style id="rules"></style><div class="panel"><div class="card"></div><div></div></div>';
+    const add = (
+      group,
+      key,
+      title,
+      definition,
+      use,
+      variable,
+      range,
+      css,
+      formula,
+      question,
+      options,
+      correct,
+      why,
+    ) =>
+      tests.push({
+        group,
+        key,
+        title,
+        definition,
+        use,
+        variable,
+        range,
+        css,
+        formula,
+        question,
+        options,
+        correct,
+        why,
+      });
+    const fontRange = [12, 32, 1, 16, 24],
+      wide = [240, 1200, 20, 600, 900],
+      high = [200, 900, 20, 400, 700];
+    add(
+      "Text and boxes",
+      "px",
+      "CSS pixel",
+      "A px is a logical length. A 200px card keeps its CSS width when the viewport changes. Its share of the row changes.",
+      "Use px for a precise length. Leave room for zoom and long labels.",
+      "Viewport width",
+      wide,
+      (n) => ".card { width: 200px }",
+      (n) => "200 ÷ " + n + " × 100 = " + fmt(20000 / n) + "% of the viewport.",
+      "A 200px card sits in an 800px viewport. How much width does it occupy?",
+      ["20%", "25%", "50%"],
+      1,
+      "200 ÷ 800 = 0.25. Doubling the viewport halves the share.",
+    );
+    add(
+      "Text and boxes",
+      "rem",
+      "Root-relative length",
+      "One rem equals the font size of the root element, usually html. The card below is ten times that size.",
+      "Use rem for spacing and sizes that should follow the page’s base text.",
+      "Root font size",
+      fontRange,
+      (n) => "html { font-size: " + n + "px }\n.card { width: 10rem }",
+      (n) => "10 × " + n + " = " + 10 * n + " CSS px.",
+      "With a 20px root font, how wide is 10rem?",
+      ["100px", "160px", "200px"],
+      2,
+      "10 × 20px = 200px, even if the parent uses a different font size.",
+    );
+    add(
+      "Text and boxes",
+      "em",
+      "Element-relative length",
+      "For width, 1em equals the element’s own computed font size. In a font-size declaration, em uses the parent’s font size.",
+      "Use em for padding or controls that should grow with their own text.",
+      "Local font size",
+      fontRange,
+      (n) =>
+        "html { font-size: 16px }\n.card {\n  font-size: " +
+        n +
+        "px;\n  width: 10em;\n}",
+      (n) => "10 × " + n + " = " + 10 * n + " CSS px. The root stays at 16px.",
+      "Root 16px, card font 24px. Which width is larger?",
+      ["10rem", "10em", "Equal"],
+      1,
+      "10em is 240px on this card. 10rem is 160px.",
+    );
+    add(
+      "Text and boxes",
+      "ch",
+      "Width of the zero glyph",
+      "One ch uses the advance width of the digit 0 in the selected font. This sample uses a monospace font.",
+      "Use ch to limit line length. Proportional fonts fit a variable number of characters.",
+      "Monospace font size",
+      fontRange,
+      (n) => ".card {\n  font: " + n + "px monospace;\n  width: 20ch;\n}",
+      (n, x) => "20 × approximately " + fmt(x / 20, 3) + " CSS px per zero.",
+      "Does 20ch always fit 20 letters in a proportional font?",
+      ["Yes", "No"],
+      1,
+      "A row of wide letters can take more space than 20 zeros.",
+    );
+    add(
+      "Containers",
+      "%",
+      "Percentage width",
+      "A percentage needs a reference. For this card, 50% means half the content width of its parent.",
+      "Use percentages to split a report area. Allow space for gaps and padding.",
+      "Parent width",
+      wide,
+      (n) => ".panel { width: " + n + "px }\n.card { width: 50% }",
+      (n) => n + " × 0.5 = " + n / 2 + " CSS px.",
+      "A sidebar reduces the parent to 640px. How wide is the card?",
+      ["320px", "500px", "640px"],
+      0,
+      "Half of 640px is 320px. The browser window can stay unchanged.",
+    );
+    for (const height of [false, true]) {
+      const key = height ? "cqh" : "cqw",
+        dim = height ? "height" : "width";
+      add(
+        "Containers",
+        key,
+        "Query container " + dim,
+        "One " +
+          key +
+          " is 1% of the " +
+          dim +
+          " of the nearest eligible query container. This panel has explicit dimensions.",
+        "Use container units when a chart can appear in different panels on the same page.",
+        "Container " + dim,
+        height ? high : wide,
+        (n) =>
+          ".panel {\n  container-type: size;\n  width: " +
+          (height ? 600 : n) +
+          "px;\n  height: " +
+          (height ? n : 400) +
+          "px;\n}\n.card { " +
+          dim +
+          ": 25" +
+          key +
+          " }",
+        (n) => n + " ÷ 4 = " + n / 4 + " CSS px.",
+        "The panel is 800px wide and 400px tall. What is 25" + key + "?",
+        ["100px", "200px", "400px"],
+        height ? 0 : 1,
+        "Use the " + dim + " of the panel and divide by four.",
+      );
+    }
+    for (const [key, title, desc, ref, ans] of [
+      ["vw", "Viewport width", "the full viewport width", (n) => n, 2],
+      ["vh", "Viewport height", "the large viewport height", (n) => n, 1],
+      [
+        "dvh",
+        "Dynamic viewport height",
+        "the current dynamic viewport height",
+        (n) => n,
+        1,
+      ],
+      [
+        "vmin",
+        "Shorter viewport side",
+        "the shorter of the viewport dimensions",
+        (n) => Math.min(n, 500),
+        1,
+      ],
+      [
+        "vmax",
+        "Longer viewport side",
+        "the longer of the viewport dimensions",
+        (n) => Math.max(n, 500),
+        2,
+      ],
+    ]) {
+      const vertical = key.endsWith("h"),
+        dim = vertical ? "height" : "width";
+      add(
+        "Viewport",
+        key,
+        title,
+        "One " +
+          key +
+          " equals 1% of " +
+          desc +
+          ". " +
+          (key === "dvh"
+            ? "Mobile browser controls can change this height. The test resizes a frame to model that change."
+            : key === "vh"
+              ? "On mobile, visible browser controls may cover part of that height."
+              : "The test viewport has a fixed height of 500px."),
+        key === "vw"
+          ? "Check text at high zoom. Pure vw text can shrink in CSS pixels as zoom increases."
+          : key === "dvh"
+            ? "In a frame without browser toolbars, vh and dvh match."
+            : "Try both portrait and landscape proportions.",
+        "Viewport " + dim,
+        vertical ? high : [240, 1200, 20, 300, 800],
+        (n) => ".card { " + dim + ": 20" + key + " }",
+        (n) => ref(n) + " × 0.2 = " + fmt(ref(n) * 0.2) + " CSS px.",
+        "With an 800 × 500 CSS px viewport and no browser bars, what is 20" +
+          key +
+          "?",
+        ["20px", "100px", "160px"],
+        ans,
+        "Use 20% of " + desc + ".",
+      );
+    }
+    add(
+      "Layout",
+      "fr",
+      "Fraction of free grid space",
+      "Grid divides remaining space among flexible tracks. The first column gets one share, the second gets two.",
+      "Use fr for columns that share the space left after gaps and fixed tracks.",
+      "Grid width",
+      wide,
+      (n) =>
+        ".panel {\n  width: " +
+        n +
+        "px;\n  display: grid;\n  gap: 20px;\n  grid-template-columns: 1fr 2fr;\n}",
+      (n) =>
+        "First track = (" +
+        n +
+        " − 20) ÷ 3 = " +
+        fmt((n - 20) / 3) +
+        " CSS px.",
+      "Grid width 620px, gap 20px. What is the first track?",
+      ["200px", "300px", "400px"],
+      0,
+      "600px remains for three shares. The first track gets one share.",
+    );
+    add(
+      "Layout",
+      "clamp()",
+      "Bounded fluid width",
+      "clamp() is a function. It keeps a preferred value between a minimum and a maximum.",
+      "Try both ends of the slider. The width stops growing at 320px.",
+      "Viewport width",
+      wide,
+      (n) => ".card {\n  width: clamp(160px, 40vw, 320px);\n}",
+      (n) =>
+        "Preferred width = " +
+        fmt(n * 0.4) +
+        "px. " +
+        (n < 400
+          ? "The minimum applies."
+          : n > 800
+            ? "The maximum applies."
+            : "The preferred value fits."),
+      "At a viewport width of 1000px, what width wins?",
+      ["160px", "320px", "400px"],
+      1,
+      "40vw is 400px. The upper limit is 320px.",
+    );
+    for (const [key, name, per, qty] of [
+      ["in", "inch", 96, 2],
+      ["cm", "centimetre", 96 / 2.54, 5],
+      ["mm", "millimetre", 96 / 25.4, 50],
+      ["pt", "point", 96 / 72, 72],
+    ]) {
+      add(
+        "Absolute lengths",
+        key,
+        "CSS " + name,
+        "CSS fixes the conversion at 1" +
+          key +
+          " = " +
+          fmt(per, 4) +
+          " CSS px. Physical length on a monitor depends on pixel density and scaling.",
+        "The simulated display is 1200 device pixels wide at 150 pixels per inch and 100% page zoom. Scaling changes how much of the display the box fills.",
+        "Display scale",
+        [100, 300, 25, 100, 200],
+        (n) => ".card { width: " + qty + key + " }",
+        (n, x) =>
+          fmt(x) +
+          " CSS px × " +
+          n / 100 +
+          " × 25.4 ÷ 150 = " +
+          fmt((((x * n) / 100) * 25.4) / 150) +
+          " physical mm.",
+        "When scaling doubles, what happens to the CSS width of " +
+          qty +
+          key +
+          "?",
+        ["It doubles", "It stays the same", "It halves"],
+        1,
+        "The CSS conversion stays fixed. The model uses twice as many device pixels.",
+      );
+    }
+    let index = 0;
+    for (const group of new Set(tests.map((t) => t.group))) {
+      const row = document.createElement("div");
+      row.className = "family";
+      row.innerHTML =
+        "<strong>" +
+        group +
+        "</strong>" +
+        tests
+          .map((t, i) =>
+            t.group === group
+              ? '<button data-idx="' + i + '">' + t.key + "</button>"
+              : "",
+          )
+          .join("");
+      $("families").append(row);
+    }
+    function measure(t, n) {
+      probe.width = ["ch", "rem", "em"].includes(t.key)
+        ? v("room")
+        : t.key === "vw" ||
+            t.key === "px" ||
+            t.key === "clamp()" ||
+            t.key.startsWith("vm")
+          ? n
+          : 1400;
+      probe.height = t.key === "vh" || t.key === "dvh" ? n : 500;
+      doc.getElementById("rules").textContent =
+        "html,body{margin:0;overflow:hidden}" + t.css(n);
+      const rect = doc.querySelector(".card").getBoundingClientRect();
+      return ["vh", "dvh", "cqh"].includes(t.key) ? rect.height : rect.width;
+    }
+    function update8() {
+      const t = tests[index],
+        n = v("knob"),
+        base = t.range[3],
+        abs = t.group === "Absolute lengths",
+        suffix = abs ? "%" : "px",
+        x = measure(t, n);
+      $("reading").textContent = n + suffix;
+      $("snippet").textContent = t.css(n);
+      $("math8").textContent = t.formula(n, x);
+      const key = t.key,
+        font = ["rem", "em", "ch"].includes(key),
+        vertical = ["vh", "dvh", "cqh"].includes(key),
+        grid = key === "fr";
+      $("extra9").hidden = !font;
+      $("roomOut").textContent = v("room") + "px";
+      if (font)
+        $("snippet").textContent =
+          ".panel { width: " + v("room") + "px }\n" + t.css(n);
+      const total = abs ? (1200 * 25.4) / 150 : font ? v("room") : n,
+        used = abs ? (((x * n) / 100) * 25.4) / 150 : x;
+      const ref = font
+        ? "Parent width"
+        : abs
+          ? "Physical display width"
+          : t.variable;
+      const max = font ? 800 : abs ? total : t.range[1],
+        unit = abs ? " mm" : "px",
+        free = total - used,
+        percent = (used * 100) / total;
+      const part = (size, cls) =>
+        '<i class="' +
+        cls +
+        '" style="flex:0 0 ' +
+        (size * 100) / total +
+        '%"></i>';
+      const label = (s, l, cls) =>
+        '<div class="key9 ' +
+        cls +
+        '"><span>' +
+        s +
+        "</span><b>" +
+        fmt(l) +
+        unit +
+        " · " +
+        fmt((l * 100) / total, 1) +
+        "%</b></div>";
+      const seg =
+        part(Math.min(total, used), "used9") +
+        (grid
+          ? part(20, "gap9") + part(free - 20, "other9")
+          : free > 0
+            ? part(free, "free9")
+            : "");
+      const legend =
+        label(
+          grid ? "First column · 1fr" : vertical ? "Card height" : "Card width",
+          used,
+          "used9",
+        ) +
+        (grid
+          ? label("Gap", 20, "gap9") +
+            label("Second column · 2fr", free - 20, "other9")
+          : label(
+              free >= 0 ? "Space left" : "Overflow",
+              Math.abs(free),
+              free >= 0 ? "free9" : "over9",
+            ));
+      $("pair8").innerHTML =
+        '<div class="row"><strong>' +
+        ref +
+        "</strong><strong>" +
+        fmt(total) +
+        unit +
+        '</strong></div><div class="diagram9 ' +
+        (vertical ? "vertical9" : "") +
+        '"><div class="canvas9"><div class="space9" style="' +
+        (vertical ? "height" : "width") +
+        ":" +
+        (total / max) * 100 +
+        '%">' +
+        seg +
+        (free < 0
+          ? '<i class="over9" style="flex:0 0 ' +
+            (-free * 100) / total +
+            '%"></i>'
+          : "") +
+        '</div></div><div class="legend9">' +
+        legend +
+        "</div></div>";
+      if (key === "px")
+        $("math8").textContent =
+          "The card stays 200px wide. A wider viewport leaves more room beside it.";
+      if (free < 0)
+        $("math8").textContent +=
+          " The striped section extends beyond the parent.";
+    }
+    function choose8(i) {
+      $("room").value = 400;
+      index = (i + tests.length) % tests.length;
+      const t = tests[index];
+      scope
+        .querySelectorAll("[data-idx]")
+        .forEach((el, j) => el.setAttribute("aria-pressed", j === index));
+      $("testTitle").textContent = t.key + " · " + t.title;
+      $("definition").textContent = t.definition;
+      $("use").textContent = t.use;
+      $("variable").textContent = t.variable;
+      const [min, max, step, start, value] = t.range;
+      Object.assign($("knob"), { min, max, step, value });
+      $("counter").textContent = index + 1 + " of " + tests.length;
+      $("question").textContent = t.question;
+      $("answers").innerHTML = t.options
+        .map((a, j) => '<button data-choice="' + j + '">' + a + "</button>")
+        .join("");
+      $("explain").textContent = "";
+      update8();
+    }
+    $("knob").oninput = $("room").oninput = update8;
+    $("families").onclick = (e) => {
+      if (e.target.dataset.idx !== undefined) choose8(+e.target.dataset.idx);
+    };
+    $("restart").onclick = () => choose8(index);
+    $("next8").onclick = () => choose8(index + 1);
+    $("back8").onclick = () => choose8(index - 1);
+    $("answers").onclick = (e) => {
+      if (e.target.dataset.choice === undefined) return;
+      const t = tests[index];
+      const ok = +e.target.dataset.choice === t.correct;
+      $("explain").textContent =
+        (ok ? "Correct. " : "The answer is " + t.options[t.correct] + ". ") +
+        t.why;
+      Array.from($("answers").children).forEach((b) =>
+        b.setAttribute("aria-pressed", b === e.target),
+      );
+    };
+    scope
+      .querySelectorAll("[data-open]")
+      .forEach(
+        (a) =>
+          (a.onclick = () =>
+            choose8(tests.findIndex((t) => t.key === a.dataset.open))),
+      );
+    choose8(0);
+  })();
+
+  scope.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = scope.querySelector(link.hash);
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ block: "start" });
+    }
+  });
+  return () => {
+    observer.disconnect();
+    shadow.replaceChildren();
+  };
+}
+
+const payload=JSON.parse(document.getElementById('config').textContent);
+mount(document.getElementById('atlas'),payload,payload.markup,document.getElementById('style').textContent);</script></body></html>

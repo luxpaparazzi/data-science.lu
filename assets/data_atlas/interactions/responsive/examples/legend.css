@@ -1,0 +1,13 @@
+.panel {
+  container-type: inline-size;
+}
+.chart {
+  display: grid;
+  gap: 1rem;
+}
+@container (min-width: 24rem) {
+  .chart {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}

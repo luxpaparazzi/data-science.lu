@@ -1,0 +1,186 @@
+* { box-sizing: border-box; }
+body {
+  color: #15364d;
+  background: #f4f7f8;
+  width: min(1230px, 99%);
+  margin: 4px auto 16px;
+  font: 15px/1.4 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
+}
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 3px 10px;
+  flex-wrap: wrap;
+  background: #e6f4f2;
+  color: #12394f;
+  border: 0;
+  border-left: 3px solid #08786d;
+  border-radius: 3px;
+  padding: 5px 9px;
+}
+header small {
+  font-weight: 700;
+  font-size: 12px;
+  color: #09635e;
+  letter-spacing: 0;
+}
+header p {
+  font-size: 13px;
+  margin: 0;
+  max-width: none;
+  line-height: 1.35;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  border: 1px solid #d6e1e6;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  background: white;
+}
+.stats b {
+  color: #006e69;
+  display: block;
+  font-size: clamp(20px, 2.4vw, 25px);
+}
+.stats div { font-size: 14px; }
+h2 {
+  letter-spacing: -0.025em;
+  margin: 0 0 0.45em;
+  line-height: 1.19;
+  font-size: 18px;
+}
+select, button {
+  padding: 0.62em;
+  font: inherit;
+  color: #15364d;
+  background: #edf6f6;
+  border: 1px solid #9abcc1;
+  border-radius: 7px;
+  max-width: 100%;
+}
+label { font-weight: 650; }
+
+/* Ranked bars and municipality details */
+#bars { margin: 9px 0; }
+.bar {
+  display: grid;
+  grid-template-columns: 185px 1fr 86px;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #d6e1e6;
+  border-radius: 6px;
+  padding: 0.38em 0.6em;
+  font-size: 0.94em;
+  width: 100%;
+  margin: 4px 0;
+  text-align: left;
+  cursor: pointer;
+}
+.bar i {
+  display: block;
+  height: 18px;
+  border-radius: 2px;
+  width: var(--share);
+  background: #00796f;
+}
+.bar b { text-align: right; }
+#detail {
+  background: #e2f4f0;
+  border-left: 4px solid #08786d;
+  padding: 8px;
+  margin: 8px 0;
+}
+#detail strong { display: block; font-size: 1.2em; }
+summary { cursor: pointer; font-weight: 700; }
+small { font-size: 14px; color: #496377; }
+a { color: #006b66; }
+p { margin: 0.65em 0; }
+li { margin: 10px 0; }
+.bar.loss i { background: #ad5328; }
+body > h2 {
+  border-top: 1px solid #cbdbdf;
+  margin-top: 12px;
+  padding-top: 8px;
+}
+
+/* Year, canton and ranking controls */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 6px;
+}
+.filters label {
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  font-size: 14px;
+}
+.filters select { width: 100%; padding: 5px; }
+#scope, #readout {
+  font-size: 0.92em;
+  font-weight: 650;
+  color: #29546a;
+}
+.bar:hover, .bar[aria-pressed='true'] { border-color: #00796f; background: #e4f4f2; }
+
+/* Annual changes and the underlying counts */
+#trend {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+  height: 125px;
+  align-items: end;
+  border-bottom: 1px solid #aac2ce;
+}
+#trend button {
+  padding: 0;
+  height: var(--bar-height);
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  background: #8dbabf;
+  cursor: pointer;
+}
+#trend button[aria-pressed='true'] { background: #00796f; }
+#trend button[aria-disabled='true'] { cursor: help; }
+#trend button:hover, #trend button:focus-visible { background: #16384d; }
+h3 { font-size: 16px; margin: 12px 0 4px; }
+.trendTable { margin: 12px 0; font-size: 0.9em; }
+.trendTable summary { color: #006e69; }
+.tableScroll { overflow-x: auto; }
+.trendTable table {
+  width: 100%;
+  text-align: right;
+  border-collapse: collapse;
+}
+.trendTable th, .trendTable td {
+  padding: 0.28em 0.45em;
+  border-bottom: 1px solid #d5e0e5;
+}
+.trendTable th:first-child, .trendTable td:first-child { text-align: left; }
+.trendTable .highlight { background: #e2f4f0; font-weight: 650; }
+header h1 {
+  font-size: 17px;
+  margin: 0;
+  line-height: 1.25;
+  max-width: 880px;
+}
+header p:first-of-type { flex-basis: 100%; }
+
+@media (max-width: 620px) {
+  .stats { grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr)); }
+  .bar { grid-template-columns: 1fr 75px; gap: 4px; }
+  .bar span { grid-column: 1/-1; }
+  select { display: block; margin-top: 8px; }
+  .bar span:nth-child(2) { grid-column: 1; }
+}
+
+@media (max-width: 525px) {
+  body { width: 100%; }
+  header { padding: 5px 7px; }
+  header p { font-size: 12px; }
+  select { font-size: 16px; }
+}

@@ -1,0 +1,93 @@
+{
+  "url_path": "/demos/compose-generator/",
+  "text": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application.",
+  "hashtags": [
+    "DataScienceLU",
+    "TheDataAtlas",
+    "Docker",
+    "DataTools",
+    "DataScience",
+    "Analytics",
+    "Python"
+  ],
+  "url": "https://www.data-science.lu/demos/compose-generator/",
+  "preferred_hashtags": [
+    "Docker",
+    "DataTools",
+    "DataScience",
+    "Analytics"
+  ],
+  "threads_tag": "Docker",
+  "platforms": {
+    "linkedin": {
+      "caption": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application.",
+      "hashtags": [
+        "Docker",
+        "DataTools",
+        "DataScience"
+      ]
+    },
+    "facebook": {
+      "caption": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application.",
+      "hashtags": [
+        "Docker",
+        "DataTools",
+        "DataScience"
+      ]
+    },
+    "reddit": {
+      "title": "Docker Compose generator",
+      "body": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application.",
+      "hashtags": [
+        "Docker",
+        "DataTools"
+      ]
+    },
+    "x": {
+      "text": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application.",
+      "hashtags": [
+        "Docker",
+        "DataTools"
+      ]
+    },
+    "bluesky": {
+      "text": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application.",
+      "hashtags": [
+        "Docker",
+        "DataTools"
+      ]
+    },
+    "threads": {
+      "text": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application.",
+      "tag": "Docker"
+    },
+    "mastodon": {
+      "text": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application.",
+      "hashtags": [
+        "Docker",
+        "DataTools",
+        "DataScience",
+        "Analytics"
+      ]
+    },
+    "pinterest": {
+      "title": "Docker Compose generator",
+      "description": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application.",
+      "media": "https://www.data-science.lu/data-atlas/png/compose_generator_demo_pinterest.png"
+    },
+    "whatsapp": {
+      "text": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application."
+    },
+    "telegram": {
+      "text": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application."
+    },
+    "email": {
+      "subject": "Docker Compose generator",
+      "body": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application."
+    },
+    "native": {
+      "title": "Docker Compose generator",
+      "text": "Set a local port and restart policy, inspect the YAML and download the configuration for a Python application."
+    }
+  }
+}

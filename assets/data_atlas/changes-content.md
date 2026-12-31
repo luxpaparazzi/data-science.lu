@@ -1,5 +1,21 @@
 # Data Atlas editorial changes
 
+## v325 · 31.12.2026
+
+Navigation only. Smart Home & IoT and JS for Data Visualisation use Introduction. The Git recap names Git. The header uses Introduction & History. Readers can find Data Disciplines / Overview, Luxembourg Population, Flow maps & Flowmap City and the previously omitted section links directly. No article, example, graphic or publication changes.
+
+## v324 · 31.12.2026
+
+No editorial changes. The same population reports, Compose generator, flow visualisations and weather analysis can now run from separate components. All 266 topic records, routes, artwork, publication dates and blog inputs are unchanged.
+
+## v323 · 31.12.2026
+
+Responsive design joins HTML, CSS and UI frameworks. Compare one dashboard on seven screens, explore CSS lengths and try three layout patterns. Dashboard layouts links to the section and the chapter recap collects its formulas.
+
+## v322 · 31.12.2026
+
+No editorial changes. The SVG metadata update leaves article dates, blog entries and artwork unchanged.
+
 ## v321 · 30.12.2026
 
 The same 266 topics and six interactive experiences are available. This technical handover separates the examples and their calculations for website integration. No new articles, changes to publication dates, menu changes or new notification events.

@@ -112,6 +112,7 @@ def browser_check():
         page.goto(base+'blog.html',wait_until='domcontentloaded')
         assert page.locator('article a').first.text_content()==title
         page.goto(base+'index.html#data_disciplines',wait_until='domcontentloaded')
+        page.wait_for_selector('[data-subject="project_healthcare"] #code-calc-1',state="attached",timeout=45000)
         assert page.locator('[data-subject="data_disciplines"] .projectSamples').count()==0
         assert page.locator('[data-subject="project_healthcare"] #code-calc-1').count()==1
         row=page.locator('[data-subject="project_healthcare"] .projectSamples legend a').first

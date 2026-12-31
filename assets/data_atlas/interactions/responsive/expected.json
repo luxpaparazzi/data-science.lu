@@ -1,0 +1,38 @@
+{
+  "views": 7,
+  "measurements": 18,
+  "lengths": 20,
+  "patterns": 3,
+  "columns": [
+    4,
+    4,
+    4,
+    2,
+    3,
+    2,
+    4
+  ],
+  "initial": [
+    "Card 372 × 203 · 4 col · 21.5px text",
+    "Card 372 × 203 · 4 col · 21.5px text",
+    "Card 372 × 203 · 4 col · 21.5px text",
+    "Card 352 × 151 · 2 col · 16px text",
+    "Card 309 × 151 · 3 col · 16px text",
+    "Card 316 × 151 · 2 col · 16px text",
+    "Card 348 × 190 · 4 col · 20.2px text"
+  ],
+  "example": {
+    "pixels": [
+      1920,
+      1080
+    ],
+    "diagonal": 14,
+    "scale": 150,
+    "zoom": 200,
+    "root": 16,
+    "local": 100,
+    "width": 90,
+    "w": 640,
+    "h": 360
+  }
+}

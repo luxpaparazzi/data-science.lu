@@ -838,5 +838,19 @@
     "config": "interactions/iot/config.json",
     "preview": "review/iot.html#recap",
     "host_label": "Explore the formulas and examples"
+  },
+  {
+    "id": "html_css_frameworks--responsive",
+    "topic": "html_css_frameworks",
+    "section": 1,
+    "unit": "responsive",
+    "anchor": "",
+    "label": "Explore CSS units and compare seven screen layouts",
+    "action": "responsive",
+    "fragment": "interactions/responsive/fragments/html_css_frameworks--responsive.html",
+    "control": "interactions/responsive/controller.mjs",
+    "config": "interactions/responsive/config.json",
+    "preview": "review/responsive.html",
+    "host_label": "Explore CSS units and compare seven screen layouts"
   }
 ]

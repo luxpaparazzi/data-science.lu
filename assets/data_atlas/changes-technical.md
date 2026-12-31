@@ -1,5 +1,35 @@
 # Technical changes
 
+## v325 · 31.12.2026
+
+Schema 56. Honour the new optional chapter navigation_group_overview and chapter-level include_landing_in_list. Browser analytics joins the tools_navigation overrides. Follow all six clusters, including explicitly listed non-landing children. Updated three page menu_title fields, two child labels and one header label. Preserve all IDs, URLs, aliases, reading order, SEO, editorial dates and the v324 runtime.
+
+The offline reader restores 35 section links, places siblings at their declared level and returns one search result per destination. Add quality-checks/verify-navigation.py --browser to navigation regression checks. Reconcile production navigation, breadcrumbs and search on both static and client-side routes. No sitemap, blog or IndexNow events arise from this package change.
+
+## v324 · 31.12.2026
+
+All 25 legacy script records resolve to modules. Replaced the 23 interim classic-script copies under interactions/legacy/standalone with shared modules. Preserved the original 16 documents. Weather now binds dynamically rendered controls without relying on inline globals. The population layout editors use separate files through editor.mjs. Deploy this module alongside the shared demo.js.
+
+Schema 56 gains an additive standalone_sources export collection keyed by relative path. Generate its files with quality-checks/build-review.py. Keep raw catalogue and offline mirror out of public bundles. The seven Atlas placement units and the separate 13 older control bindings are unchanged. See interactions/standalone/README.md for dependencies, standalone IDs and tests. No publication event or change to blog, sitemap, SVG metadata or IndexNow eligibility.
+
+## v323 · 31.12.2026
+
+Schema 56 and 266 topic IDs retained. Added html_css_frameworks--responsive as placement 61 on the existing topic. The new controller, simulator markup, styles, examples and test values are exported by quality-checks/build-review.py. Updated the loader and counts. Use interactions/legacy/bindings.json for 13 older controls on 12 topics and standalone.json for 25 script blocks. Added verify-portable.py and synchronised the render check with catalogue loading. The project validator now distinguishes the IoT related heading from topic ID lists. Retained all earlier placements, standalone apps and SVG metadata. Only html_css_frameworks has an editorial update. The dashboard_apps link and visualisation_frameworks_recap formulas are supporting changes. No new URL or automatic notification.
+
+## v322 · 31.12.2026
+
+Added 42 WebPage.hasPart ImageObjects for the audited public topics. Schema 56 remains unchanged. Refreshed the offline catalogue, release tracking, integration guidance and checksums. No changes to page routes, publication records, blog inputs, sitemap image selection or IndexNow eligibility. Preserve the deployment baseline.
+
+### Updated topics
+
+agent_sandboxes, browser_linux_data, browser_linux_wasm, ci_cd_automation, device_cloud_apis, devops_overview, devops_recap, docker_compose, docker_fundamentals, flow_maps, iot_data_pipelines, kubernetes, linux_docker_windows, portable_applications, portable_data_pipelines, prometheus_grafana, python_versions_pyenv, raspberry_pi, smart_home_iot, smart_home_platforms, sqlrooms.
+
+### Outside this revision
+
+These additional v321 records have both paths and no declared pair. Review public eligibility separately before adding metadata.
+
+connecting_charts, hf_datasets, hf_disciplines, hf_ecosystem, hf_hosting, hf_local, hf_platforms, hf_pretrained, hf_qwen, hf_recap, hf_transformers, html_css_frameworks, react_jsx, report_components, reporting_frameworks, smart_home_iot_recap, ui_chart_tools, visualisation_frameworks, visualisation_frameworks_recap.
+
 ## v321 · 30.12.2026
 
 Schema 56 separates six interactive experiences from review documents. The 60 positions on 34 topics now use stable data-atlas-interaction markers and an explicit placement index. Reusable modules, a shared population input, separate code examples, styles, fragment files and reference tests are in interactions/. See SITEBUILDER.md for the host migration and mandatory repository AGENTS.md review.

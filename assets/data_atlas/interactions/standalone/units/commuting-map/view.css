@@ -1,0 +1,117 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #15364b;
+  background: #f2f6f8;
+  font: 16px/1.48 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
+}
+header {
+  background: #102f44;
+  color: white;
+  border: 0;
+}
+.wrap, main { margin: auto; padding: 6px clamp(8px, 1.3vw, 26px); }
+h1, h2, p { margin: 0; }
+h2 { font-size: 21px; }
+.line, .tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.line { justify-content: space-between; }
+a { color: #006964; text-underline-offset: 3px; }
+header a { color: #98eee3; font-weight: 600; }
+
+button {
+  font: 600 14px/1.4 system-ui;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid #c6d6de;
+  color: #16435a;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: white;
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codefile .hll { background-color: #ffffcc }
+.codefile { background: #f0f0f0; }
+.codefile .c { color: #60A0B0; font-style: italic } /* Comment */
+.codefile .err { border: 1px solid #F00 } /* Error */
+.codefile .k { color: #007020; font-weight: bold } /* Keyword */
+.codefile .o { color: #666 } /* Operator */
+.codefile .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.codefile .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.codefile .cp { color: #007020 } /* Comment.Preproc */
+.codefile .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.codefile .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.codefile .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.codefile .gd { color: #A00000 } /* Generic.Deleted */
+.codefile .ge { font-style: italic } /* Generic.Emph */
+.codefile .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codefile .gr { color: #F00 } /* Generic.Error */
+.codefile .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codefile .gi { color: #00A000 } /* Generic.Inserted */
+.codefile .go { color: #888 } /* Generic.Output */
+.codefile .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.codefile .gs { font-weight: bold } /* Generic.Strong */
+.codefile .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codefile .gt { color: #04D } /* Generic.Traceback */
+.codefile .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.codefile .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.codefile .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.codefile .kp { color: #007020 } /* Keyword.Pseudo */
+.codefile .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.codefile .kt { color: #902000 } /* Keyword.Type */
+.codefile .m { color: #40A070 } /* Literal.Number */
+.codefile .s { color: #4070A0 } /* Literal.String */
+.codefile .na { color: #4070A0 } /* Name.Attribute */
+.codefile .nb { color: #007020 } /* Name.Builtin */
+.codefile .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.codefile .no { color: #60ADD5 } /* Name.Constant */
+.codefile .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.codefile .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.codefile .ne { color: #007020 } /* Name.Exception */
+.codefile .nf { color: #06287E } /* Name.Function */
+.codefile .nl { color: #002070; font-weight: bold } /* Name.Label */
+.codefile .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.codefile .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.codefile .nv { color: #BB60D5 } /* Name.Variable */
+.codefile .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.codefile .w { color: #BBB } /* Text.Whitespace */
+.codefile .mb { color: #40A070 } /* Literal.Number.Bin */
+.codefile .mf { color: #40A070 } /* Literal.Number.Float */
+.codefile .mh { color: #40A070 } /* Literal.Number.Hex */
+.codefile .mi { color: #40A070 } /* Literal.Number.Integer */
+.codefile .mo { color: #40A070 } /* Literal.Number.Oct */
+.codefile .sa { color: #4070A0 } /* Literal.String.Affix */
+.codefile .sb { color: #4070A0 } /* Literal.String.Backtick */
+.codefile .sc { color: #4070A0 } /* Literal.String.Char */
+.codefile .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.codefile .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.codefile .s2 { color: #4070A0 } /* Literal.String.Double */
+.codefile .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.codefile .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.codefile .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.codefile .sx { color: #C65D09 } /* Literal.String.Other */
+.codefile .sr { color: #235388 } /* Literal.String.Regex */
+.codefile .s1 { color: #4070A0 } /* Literal.String.Single */
+.codefile .ss { color: #517918 } /* Literal.String.Symbol */
+.codefile .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.codefile .fm { color: #06287E } /* Name.Function.Magic */
+.codefile .vc { color: #BB60D5 } /* Name.Variable.Class */
+.codefile .vg { color: #BB60D5 } /* Name.Variable.Global */
+.codefile .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.codefile .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.codefile .il { color: #40A070 } /* Literal.Number.Integer.Long */body .codefile pre,#atlas-bi-demo .codefile pre{background:#f7fafb;color:#163849;overflow:auto;max-height:420px;padding:14px;font:14px/1.55 monospace;white-space:pre;max-width:100%}details{min-width:0}main.wrap,.wrap{max-width:1260px}main{padding-bottom:45px}main p,main h2,main details{margin:12px 0}main p{max-width:100ch}main details{background:#f4f8fa;border:1px solid #d5e3e7;padding:12px;border-radius:8px}summary{cursor:pointer;font-weight:650}main button[aria-pressed=true]{background:#006c64;color:white}
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}.filters select{padding:7px;border-radius:6px;border:1px solid #9db8c1;font:inherit;color:inherit;background:white}
+#subtotal{margin-left:auto}.pair{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}.panel,.figure{min-width:0;background:white;border:1px solid #cadde3;border-radius:10px;overflow:hidden}.panel{display:flex;flex-direction:column}.geo{position:relative;max-width:680px;margin:auto}.geo svg,.geo canvas{display:block;width:100%;height:auto}.geo #labels{position:absolute;inset:0;pointer-events:none;font-weight:bold;font-family:system-ui}.lu{font-size:17px;fill:#633c00}.key{display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap;padding:6px}.key span{display:inline-flex;align-items:center;gap:5px}.key i,#rank i{display:inline-block;border-radius:50%;width:11px;height:11px}.key svg{width:280px;max-width:100%}
+#rank{height:0;flex:auto;overflow:auto;padding:6px}#rank button{display:grid;width:100%;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;background:white;border:none;border-bottom:1px solid #e1eaec;text-align:left;font:16px/1.3 system-ui;color:#12354a;padding:10px}
+#rank button:hover,#rank button[aria-pressed=true]{background:#e2f6f1}#rank b{font-size:19px}#focusArea{background:#11394d;color:white;padding:15px}#focusArea b{display:block;color:white}#focusArea strong{font-size:30px;color:#8eeee0;margin-right:8px}
+#shares div{display:grid;grid-template-columns:140px 1fr 54px;gap:8px;align-items:center}#shares{max-width:720px}#shares i{background:teal;height:14px;border-radius:3px}
+#why,#status{background:#e0f3f0;padding:10px 15px;max-width:none}#methods{display:flex;gap:8px;margin:10px 0}.fine{font-size:14px;color:#425f71}h1{font-size:clamp(23px,3vw,32px)}
+@media(max-width:780px){.pair{display:block}.panel{margin-top:10px}#rank{height:260px;flex:none}#subtotal{margin:0}.filters{gap:7px}.key{gap:6px}.key svg{height:44px}.filters label{font-size:14px}}

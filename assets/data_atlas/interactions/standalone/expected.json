@@ -1,0 +1,302 @@
+{
+  "bi-analyse": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ]
+  ],
+  "bi-compare-js": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ]
+  ],
+  "bi-compare-parquet": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ]
+  ],
+  "ml-analyse": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ]
+  ],
+  "ml-compare-js": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ]
+  ],
+  "ml-compare-parquet": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ]
+  ],
+  "ml-explore": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ]
+  ],
+  "ml-population-dashboard": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ]
+  ],
+  "ml-present": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Forecast miss (pp) · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "2026 MAE · pp1.2282024–26 MAE · pp1.213Test MAE · people/km²3.223Declines · 202617 / 100"
+    ]
+  ],
+  "bi-explore": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ]
+  ],
+  "bi-population-dashboard": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ]
+  ],
+  "bi-present": [
+    [
+      "Contern · 2026",
+      "5,006 residents · +290 in a year",
+      "Luxembourg canton · 20.55 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Growth % · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ],
+    [
+      "Bech · 2026",
+      "1,370 residents · -9 in a year",
+      "Echternach canton · 23.31 km²",
+      "Residents / km² · 2026",
+      "Country · 2026690,959Annual change+8,986Growth+1.32%Residents / km²267.15"
+    ]
+  ],
+  "commuting-map": [
+    "218,040 workers · 71 origins",
+    "49,240 workers · 21 origins"
+  ],
+  "compose-generator": [
+    "services:\n  report:\n    build: .\n    ports:\n      - \"127.0.0.1:9123:8000\"\n    restart: \"no\"",
+    "services:\n  report:\n    build: .\n    ports:\n      - \"127.0.0.1:9123:8000\"\n    restart: \"no\"\n"
+  ],
+  "directional-flows": [
+    "270 arrivals · Luxembourg",
+    "90 arrivals · Diekirch",
+    "id,name,lat,lng\nLU,Luxembourg,49.6116,6.1319\nES,Esch-sur-Alzette,49.495,5.98\nDI,Diekirch,49.868,6.156\nEC,Echternach,49.813,6.42\nWI,Wiltz,49.966,5.932",
+    "origin,dest,count\nES,LU,25\nDI,LU,20\nEC,LU,18\nWI,LU,10\nLU,ES,115\nLU,DI,74\nLU,EC,50\nLU,WI,35\nWI,DI,8\nDI,WI,34\nEC,DI,8\nDI,EC,25"
+  ],
+  "weather": [
+    "Findel in numbers",
+    "Daily weather · 2025",
+    "Compare two years",
+    "Temperature by decade",
+    "Seasonal decomposition",
+    "On this day · 23 Jun",
+    "Across Luxembourg · Oct 2026",
+    765815
+  ]
+}

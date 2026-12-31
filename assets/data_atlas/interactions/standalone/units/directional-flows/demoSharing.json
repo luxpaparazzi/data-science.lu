@@ -1,0 +1,93 @@
+{
+  "url_path": "/demos/directional-flows/",
+  "text": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change.",
+  "hashtags": [
+    "DataScienceLU",
+    "TheDataAtlas",
+    "DataVisualisation",
+    "DataTools",
+    "DataScience",
+    "Analytics",
+    "Python"
+  ],
+  "url": "https://www.data-science.lu/demos/directional-flows/",
+  "preferred_hashtags": [
+    "DataVisualisation",
+    "DataTools",
+    "DataScience",
+    "Analytics"
+  ],
+  "threads_tag": "DataVisualisation",
+  "platforms": {
+    "linkedin": {
+      "caption": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change.",
+      "hashtags": [
+        "DataVisualisation",
+        "DataTools",
+        "DataScience"
+      ]
+    },
+    "facebook": {
+      "caption": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change.",
+      "hashtags": [
+        "DataVisualisation",
+        "DataTools",
+        "DataScience"
+      ]
+    },
+    "reddit": {
+      "title": "Directional flow maps",
+      "body": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change.",
+      "hashtags": [
+        "DataVisualisation",
+        "DataTools"
+      ]
+    },
+    "x": {
+      "text": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change.",
+      "hashtags": [
+        "DataVisualisation",
+        "DataTools"
+      ]
+    },
+    "bluesky": {
+      "text": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change.",
+      "hashtags": [
+        "DataVisualisation",
+        "DataTools"
+      ]
+    },
+    "threads": {
+      "text": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change.",
+      "tag": "DataVisualisation"
+    },
+    "mastodon": {
+      "text": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change.",
+      "hashtags": [
+        "DataVisualisation",
+        "DataTools",
+        "DataScience",
+        "Analytics"
+      ]
+    },
+    "pinterest": {
+      "title": "Directional flow maps",
+      "description": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change.",
+      "media": "https://www.data-science.lu/data-atlas/png/directional_flows_demo_pinterest.png"
+    },
+    "whatsapp": {
+      "text": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change."
+    },
+    "telegram": {
+      "text": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change."
+    },
+    "email": {
+      "subject": "Directional flow maps",
+      "body": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change."
+    },
+    "native": {
+      "title": "Directional flow maps",
+      "text": "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change."
+    }
+  }
+}

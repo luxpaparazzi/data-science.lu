@@ -22,7 +22,7 @@ import subprocess,sys
 subprocess.run([sys.executable,'-B',str(root/'quality-checks/build-review.py'),'--check'],check=True)
 units=c['interaction_units']
 placements=c['interaction_placements']
-assert len(placements)==60 and len(set(a['topic'] for a in placements))==34
+assert len(placements)==61 and len(set(a['topic'] for a in placements))==34
 assert set(units)==set(c['review_units'])
 for item in placements:
     key=item['topic']

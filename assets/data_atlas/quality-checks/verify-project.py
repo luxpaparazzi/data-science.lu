@@ -116,6 +116,8 @@ def catalogue(data, nodes):
                 require(r[field] in known, f"Unresolved {field} {r[field]}")
                 links += 1
         for field in ("study_links", "related", "further_links", "map_links", "related_demos"):
+            if field == "related" and r is data["interaction_units"]["iot"]["config"]["ui"]:
+                continue  # Localised heading, not a list of topic IDs.
             for ref in r.get(field, []):
                 require(ref in known, f"Unresolved {field} {ref}")
                 links += 1

@@ -1068,28 +1068,17 @@ function webPreview(bar,target){
     dialog.showModal();
     const text=dialog.querySelector('textarea'),view=dialog.querySelector('iframe'),select=dialog.querySelector('select'),note=dialog.querySelector('p');
     try{
-      const response=await fetch('present.html');
-      if(!response.ok)throw Error('Missing published report');
-      const saved=await response.text();
+      const {reportEditor}=await import('../interactions/standalone/editor.mjs');
+      const draft=await reportEditor(ds?'ml-present':'bi-present');
       if(!dialog.open)return;
-      const style=saved.match(/<style>([\s\S]*?)<\/style>/);
-      const start=style.index+style[0].length;
-      const end=saved.indexOf('<script',start);
-      const code=saved.match(/<script>([\s\S]*?)<\/script>/);
-      const token='<!-- embedded report data -->';
-      const markup=saved.slice(start,end),data=markup.match(/<div id="snapshot"[^>]*><\/div>/);
-      const original={HTML:data?markup.replace(data[0],token):markup,CSS:style[1],JavaScript:code[1]};
+      const original=draft.original;
       let files={...original};
       const read=()=>{text.value=files[select.value]};
       text.oninput=()=>{files[select.value]=text.value};
       select.onchange=read;
       function preview(){
-        const hash=JSON.stringify(target.location.hash).replaceAll('<','\\u003c');
-        const js=files.JavaScript.replaceAll('location.hash.slice(1)',hash+'.slice(1)').replace(/history\.replaceState\([^;]+;/g,'');
-        const rest=saved.slice(end).replace(code[0],()=>'<script>'+js+'<\/script>').replaceAll('parent.postMessage(', '(() => {})(');
-        const body=data?files.HTML.replace(token,()=>data[0]):files.HTML;
-        note.textContent='Independent preview using saved data. Keep embedded data markers intact. Close discards your layout edits.';
-        view.srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; form-action \'none\'; base-uri \'none\'"><style>'+files.CSS+'</style><body>'+body+rest;
+        note.textContent='Independent preview using saved data. Close discards your layout edits.';
+        draft.preview(view,files,target.location.hash);
       }
       dialog.querySelector('[data-apply]').onclick=preview;
       dialog.querySelector('[data-clear]').onclick=()=>{files={...original};read();preview()};

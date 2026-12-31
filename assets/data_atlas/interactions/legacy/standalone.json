@@ -1,0 +1,177 @@
+{
+  "Demo-Luxembourg-Population--analyse-0": {
+    "owner": "Demo-Luxembourg-Population/analyse.html",
+    "order": 0,
+    "script": "../standalone/density.mjs",
+    "unit": "bi-analyse",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--compare-js-0": {
+    "owner": "Demo-Luxembourg-Population/compare-js.html",
+    "order": 0,
+    "script": "../standalone/bi-compare.mjs",
+    "unit": "bi-compare-js",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--compare-js-1": {
+    "owner": "Demo-Luxembourg-Population/compare-js.html",
+    "order": 1,
+    "script": "../standalone/density.mjs",
+    "unit": "bi-compare-js",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--compare-parquet-0": {
+    "owner": "Demo-Luxembourg-Population/compare-parquet.html",
+    "order": 0,
+    "script": "../standalone/bi-compare.mjs",
+    "unit": "bi-compare-parquet",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--compare-parquet-1": {
+    "owner": "Demo-Luxembourg-Population/compare-parquet.html",
+    "order": 1,
+    "script": "../standalone/density.mjs",
+    "unit": "bi-compare-parquet",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--ds--analyse-0": {
+    "owner": "Demo-Luxembourg-Population/ds/analyse.html",
+    "order": 0,
+    "script": "../standalone/density.mjs",
+    "unit": "ml-analyse",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--ds--compare-js-0": {
+    "owner": "Demo-Luxembourg-Population/ds/compare-js.html",
+    "order": 0,
+    "script": "../standalone/ml-compare-js.mjs",
+    "unit": "ml-compare-js",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--ds--compare-js-1": {
+    "owner": "Demo-Luxembourg-Population/ds/compare-js.html",
+    "order": 1,
+    "script": "../standalone/density.mjs",
+    "unit": "ml-compare-js",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--ds--compare-parquet-0": {
+    "owner": "Demo-Luxembourg-Population/ds/compare-parquet.html",
+    "order": 0,
+    "script": "../standalone/ml-compare-js.mjs",
+    "unit": "ml-compare-parquet",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--ds--compare-parquet-1": {
+    "owner": "Demo-Luxembourg-Population/ds/compare-parquet.html",
+    "order": 1,
+    "script": "../standalone/density.mjs",
+    "unit": "ml-compare-parquet",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--ds--explore-0": {
+    "owner": "Demo-Luxembourg-Population/ds/explore.html",
+    "order": 0,
+    "script": "../standalone/ml-explore.mjs",
+    "unit": "ml-explore",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--ds--explore-1": {
+    "owner": "Demo-Luxembourg-Population/ds/explore.html",
+    "order": 1,
+    "script": "../standalone/density.mjs",
+    "unit": "ml-explore",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--ds--population-dashboard-0": {
+    "owner": "Demo-Luxembourg-Population/ds/population-dashboard.html",
+    "order": 0,
+    "script": "../standalone/density.mjs",
+    "unit": "ml-population-dashboard",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--ds--present-0": {
+    "owner": "Demo-Luxembourg-Population/ds/present.html",
+    "order": 0,
+    "script": "../standalone/ml-present.mjs",
+    "unit": "ml-present",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--ds--present-1": {
+    "owner": "Demo-Luxembourg-Population/ds/present.html",
+    "order": 1,
+    "script": "../standalone/density.mjs",
+    "unit": "ml-present",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--explore-0": {
+    "owner": "Demo-Luxembourg-Population/explore.html",
+    "order": 0,
+    "script": "../standalone/density.mjs",
+    "unit": "bi-explore",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--population-dashboard-0": {
+    "owner": "Demo-Luxembourg-Population/population-dashboard.html",
+    "order": 0,
+    "script": "../standalone/density.mjs",
+    "unit": "bi-population-dashboard",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--present-0": {
+    "owner": "Demo-Luxembourg-Population/present.html",
+    "order": 0,
+    "script": "../standalone/bi-present.mjs",
+    "unit": "bi-present",
+    "export": "mount"
+  },
+  "Demo-Luxembourg-Population--present-1": {
+    "owner": "Demo-Luxembourg-Population/present.html",
+    "order": 1,
+    "script": "../standalone/density.mjs",
+    "unit": "bi-present",
+    "export": "mount"
+  },
+  "demos--commuting-map--index-0": {
+    "owner": "demos/commuting-map/index.html",
+    "order": 0,
+    "script": "standalone/demos--commuting-map--index-0.mjs",
+    "data": "standalone/demos--commuting-map--index-0.json",
+    "unit": "commuting-map"
+  },
+  "demos--compose-generator--index-0": {
+    "owner": "demos/compose-generator/index.html",
+    "order": 0,
+    "script": "../standalone/download.mjs",
+    "unit": "compose-generator",
+    "export": "save"
+  },
+  "demos--compose-generator--index-1": {
+    "owner": "demos/compose-generator/index.html",
+    "order": 1,
+    "script": "../standalone/compose-generator.mjs",
+    "unit": "compose-generator",
+    "export": "mount"
+  },
+  "demos--directional-flows--index-0": {
+    "owner": "demos/directional-flows/index.html",
+    "order": 0,
+    "script": "../standalone/download.mjs",
+    "unit": "directional-flows",
+    "export": "save"
+  },
+  "demos--directional-flows--index-1": {
+    "owner": "demos/directional-flows/index.html",
+    "order": 1,
+    "script": "../standalone/directional-flows.mjs",
+    "unit": "directional-flows",
+    "export": "mount"
+  },
+  "worked-examples--weather-0": {
+    "owner": "worked-examples/weather.html",
+    "order": 0,
+    "script": "standalone/worked-examples--weather-0.mjs",
+    "data": "standalone/worked-examples--weather-0.json",
+    "unit": "weather"
+  }
+}

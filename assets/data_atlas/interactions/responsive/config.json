@@ -1,0 +1,992 @@
+{
+  "sizes": [
+    32,
+    20,
+    14,
+    10,
+    10,
+    6,
+    6
+  ],
+  "names": [
+    "32″",
+    "20″",
+    "14″",
+    "10″ portrait",
+    "10″ landscape",
+    "6″ portrait",
+    "6″ landscape"
+  ],
+  "tablet": [
+    [
+      768,
+      1024
+    ],
+    [
+      960,
+      1280
+    ],
+    [
+      1200,
+      1600
+    ],
+    [
+      1536,
+      2048
+    ],
+    [
+      1800,
+      2400
+    ],
+    [
+      2048,
+      2732
+    ]
+  ],
+  "colors": [
+    "#126694",
+    "#00776e",
+    "#7956a3",
+    "#9a4f09",
+    "#9a4f09",
+    "#ae355c",
+    "#ae355c"
+  ],
+  "res": [
+    [
+      1280,
+      720
+    ],
+    [
+      1600,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2560,
+      1440
+    ],
+    [
+      3200,
+      1800
+    ],
+    [
+      3840,
+      2160
+    ],
+    [
+      5120,
+      2880
+    ],
+    [
+      7680,
+      4320
+    ]
+  ],
+  "phones": [
+    [
+      720,
+      1600
+    ],
+    [
+      900,
+      2000
+    ],
+    [
+      1080,
+      2400
+    ],
+    [
+      1170,
+      2600
+    ],
+    [
+      1260,
+      2800
+    ],
+    [
+      1440,
+      3200
+    ]
+  ],
+  "levels": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7
+  ],
+  "controls": [
+    [
+      "zoom",
+      "Page zoom",
+      50,
+      250,
+      10,
+      100
+    ],
+    [
+      "root",
+      "Root font",
+      12,
+      32,
+      1,
+      16
+    ],
+    [
+      "local",
+      "Local font",
+      75,
+      200,
+      5,
+      100
+    ],
+    [
+      "width",
+      "Dashboard width",
+      30,
+      100,
+      5,
+      90
+    ]
+  ],
+  "units": [
+    [
+      "1px",
+      "One CSS pixel"
+    ],
+    [
+      "100px",
+      "Fixed CSS length"
+    ],
+    [
+      "1rem",
+      "Root font size"
+    ],
+    [
+      "1em",
+      "Local font size for a box width"
+    ],
+    [
+      "1ch",
+      "Width of the digit 0 in a local monospace font"
+    ],
+    [
+      "1vw",
+      "1% of viewport width"
+    ],
+    [
+      "10vw",
+      "10% of viewport width"
+    ],
+    [
+      "1vh",
+      "1% of viewport height"
+    ],
+    [
+      "1dvh",
+      "1% of dynamic viewport height"
+    ],
+    [
+      "1vmin",
+      "1% of the shorter viewport side"
+    ],
+    [
+      "1vmax",
+      "1% of the longer viewport side"
+    ],
+    [
+      "10%",
+      "Child width relative to the dashboard"
+    ],
+    [
+      "1cqw",
+      "1% of dashboard query container width"
+    ],
+    [
+      "1cqh",
+      "1% of the dashboard panel height"
+    ],
+    [
+      "1fr",
+      "One of three equal tracks after two 1rem gaps"
+    ],
+    [
+      "1cm",
+      "CSS centimetre"
+    ],
+    [
+      "1mm",
+      "CSS millimetre"
+    ],
+    [
+      "1in",
+      "CSS inch"
+    ],
+    [
+      "1pt",
+      "1/72 of a CSS inch"
+    ],
+    [
+      "clamp()",
+      "Fluid heading, bounded by 1.5rem and 3rem"
+    ]
+  ],
+  "modes": [
+    [
+      "px",
+      "16px",
+      "Try page zoom. The font stays at 16 CSS px, but takes up more of the screen and fewer cards fit. Root and local font settings have no effect."
+    ],
+    [
+      "rem",
+      "1rem",
+      "Raise the root font. Text, gaps and minimum card widths grow together. The local font has no effect."
+    ],
+    [
+      "em",
+      "1em",
+      "Change the local font. The dashboard inherits its parent’s size, which is the root font multiplied by the local percentage."
+    ],
+    [
+      "vw",
+      "1.25vw",
+      "Try page zoom. Text stays at 1.25% of the viewport width, so it barely grows physically and may be tiny on phones."
+    ],
+    [
+      "cqw",
+      "1.4cqw",
+      "Reduce dashboard width. Text and cards shrink with their container, even though the screen width stays the same."
+    ],
+    [
+      "clamp()",
+      "clamp(1rem, 1.4cqw, 1.5rem)",
+      "Change dashboard width. Text follows the panel width until it reaches the root-relative lower or upper limit."
+    ]
+  ],
+  "choices": {
+    "layout": [
+      "Grid",
+      "Flexbox",
+      "Fixed row"
+    ],
+    "card": [
+      "300px",
+      "18.75rem",
+      "18.75em",
+      "23%",
+      "22vw",
+      "23cqw",
+      "1fr · flexible"
+    ],
+    "tall": [
+      "auto",
+      "170px",
+      "10.625rem",
+      "10.625em",
+      "22vh",
+      "22cqh"
+    ],
+    "gap": [
+      "16px",
+      "1rem",
+      "1em",
+      "1%"
+    ],
+    "font": [
+      "16px",
+      "1rem",
+      "1em",
+      "1.25vw",
+      "1.4cqw",
+      "clamp(1rem, 1.4cqw, 1.5rem)"
+    ],
+    "preset": [
+      "Responsive",
+      "Fixed",
+      "Root relative",
+      "Local relative",
+      "Fluid",
+      "Viewport",
+      "Container",
+      "Custom"
+    ]
+  },
+  "presets": [
+    [
+      0,
+      6,
+      0,
+      1,
+      5
+    ],
+    [
+      2,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      3,
+      2,
+      2
+    ],
+    [
+      1,
+      3,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      4,
+      4,
+      0,
+      3
+    ],
+    [
+      0,
+      5,
+      5,
+      3,
+      4
+    ]
+  ],
+  "keys": [
+    "layout",
+    "card",
+    "tall",
+    "gap",
+    "font"
+  ],
+  "demos": [
+    [
+      "Let cards wrap automatically",
+      "A card requests 12rem. The grid fits as many as it can, then shares the remaining space. A single card can shrink below 12rem.",
+      ".report {\n  display: grid;\n  gap: 1rem;\n  grid-template-columns: repeat(\n    auto-fit, minmax(min(100%, 12rem), 1fr)\n  );\n}",
+      "<div class=\"report\"><div>Visits<b>12,800</b></div><div>Sign-ups<b>640</b></div><div>Conversion<b>5%</b></div><div>Returning visitors<b>3,200</b></div></div>"
+    ],
+    [
+      "Move a chart legend with a container query",
+      "A chart inside a narrow panel needs more room for its labels. Drag the slider below 24rem to move the legend under the chart while the browser width stays the same.",
+      ".panel {\n  container-type: inline-size;\n}\n.chart {\n  display: grid;\n  gap: 1rem;\n}\n@container (min-width: 24rem) {\n  .chart {\n    grid-template-columns: 1fr auto;\n    align-items: center;\n  }\n}",
+      "<div class=\"panel\"><div class=\"chart\"><svg role=\"img\" aria-label=\"Illustrative monthly visits, January to June. Returning visits rise from 20 to 60 and new visits from 50 to 90.\" viewBox=\"0 0 220 124\"><path stroke=\"#cadae2\" fill=\"none\" d=\"M10 10H210M10 55H210M10 100H210\"/><polyline fill=\"none\" stroke=\"#00776e\" stroke-width=\"4\" points=\"10,50 50,36 90,47 130,27 170,35 210,10\"/><polyline fill=\"none\" stroke=\"#7956a3\" stroke-width=\"4\" points=\"10,80 50,74 90,69 130,56 170,63 210,40\"/><g font-size=\"12\" fill=\"#35546a\"><text x=\"10\" y=\"119\">Jan</text><text x=\"188\" y=\"119\">Jun</text></g></svg><div class=\"legend\"><b>Visits</b><div style=\"color:#00776e\">● New</div><div style=\"color:#7956a3\">● Returning</div></div></div></div>"
+    ],
+    [
+      "Keep a headline readable with clamp()",
+      "The first headline follows the panel width. The second uses the same rate of growth with a lower and upper limit. Try both ends of the slider.",
+      ".headline {\n  container-type: inline-size;\n}\n.fluid {\n  font-size: 7cqw;\n}\n.bounded {\n  font-size: clamp(1rem, 7cqw, 2rem);\n}",
+      "<div class=\"headline\"><small>Fluid</small><div class=\"fluid\">Site activity</div><small>With limits</small><div class=\"bounded\">Site activity</div></div>"
+    ]
+  ],
+  "measures": [
+    {
+      "group": "Text and boxes",
+      "key": "px",
+      "title": "CSS pixel",
+      "definition": "A px is a logical length. A 200px card keeps its CSS width when the viewport changes. Its share of the row changes.",
+      "use": "Use px for a precise length. Leave room for zoom and long labels.",
+      "variable": "Viewport width",
+      "range": [
+        240,
+        1200,
+        20,
+        600,
+        900
+      ],
+      "css": ".card { width: 200px }",
+      "formula": "200 ÷ 900 × 100 = 22.22% of the viewport.",
+      "question": "A 200px card sits in an 800px viewport. How much width does it occupy?",
+      "options": [
+        "20%",
+        "25%",
+        "50%"
+      ],
+      "correct": 1,
+      "why": "200 ÷ 800 = 0.25. Doubling the viewport halves the share."
+    },
+    {
+      "group": "Text and boxes",
+      "key": "rem",
+      "title": "Root-relative length",
+      "definition": "One rem equals the font size of the root element, usually html. The card below is ten times that size.",
+      "use": "Use rem for spacing and sizes that should follow the page’s base text.",
+      "variable": "Root font size",
+      "range": [
+        12,
+        32,
+        1,
+        16,
+        24
+      ],
+      "css": "html { font-size: 24px }\n.card { width: 10rem }",
+      "formula": "10 × 24 = 240 CSS px.",
+      "question": "With a 20px root font, how wide is 10rem?",
+      "options": [
+        "100px",
+        "160px",
+        "200px"
+      ],
+      "correct": 2,
+      "why": "10 × 20px = 200px, even if the parent uses a different font size."
+    },
+    {
+      "group": "Text and boxes",
+      "key": "em",
+      "title": "Element-relative length",
+      "definition": "For width, 1em equals the element’s own computed font size. In a font-size declaration, em uses the parent’s font size.",
+      "use": "Use em for padding or controls that should grow with their own text.",
+      "variable": "Local font size",
+      "range": [
+        12,
+        32,
+        1,
+        16,
+        24
+      ],
+      "css": "html { font-size: 16px }\n.card {\n  font-size: 24px;\n  width: 10em;\n}",
+      "formula": "10 × 24 = 240 CSS px. The root stays at 16px.",
+      "question": "Root 16px, card font 24px. Which width is larger?",
+      "options": [
+        "10rem",
+        "10em",
+        "Equal"
+      ],
+      "correct": 1,
+      "why": "10em is 240px on this card. 10rem is 160px."
+    },
+    {
+      "group": "Text and boxes",
+      "key": "ch",
+      "title": "Width of the zero glyph",
+      "definition": "One ch uses the advance width of the digit 0 in the selected font. This sample uses a monospace font.",
+      "use": "Use ch to limit line length. Proportional fonts fit a variable number of characters.",
+      "variable": "Monospace font size",
+      "range": [
+        12,
+        32,
+        1,
+        16,
+        24
+      ],
+      "css": ".card {\n  font: 24px monospace;\n  width: 20ch;\n}",
+      "formula": "20 × approximately 14.449 CSS px per zero.",
+      "question": "Does 20ch always fit 20 letters in a proportional font?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": 1,
+      "why": "A row of wide letters can take more space than 20 zeros."
+    },
+    {
+      "group": "Containers",
+      "key": "%",
+      "title": "Percentage width",
+      "definition": "A percentage needs a reference. For this card, 50% means half the content width of its parent.",
+      "use": "Use percentages to split a report area. Allow space for gaps and padding.",
+      "variable": "Parent width",
+      "range": [
+        240,
+        1200,
+        20,
+        600,
+        900
+      ],
+      "css": ".panel { width: 900px }\n.card { width: 50% }",
+      "formula": "900 × 0.5 = 450 CSS px.",
+      "question": "A sidebar reduces the parent to 640px. How wide is the card?",
+      "options": [
+        "320px",
+        "500px",
+        "640px"
+      ],
+      "correct": 0,
+      "why": "Half of 640px is 320px. The browser window can stay unchanged."
+    },
+    {
+      "group": "Containers",
+      "key": "cqw",
+      "title": "Query container width",
+      "definition": "One cqw is 1% of the width of the nearest eligible query container. This panel has explicit dimensions.",
+      "use": "Use container units when a chart can appear in different panels on the same page.",
+      "variable": "Container width",
+      "range": [
+        240,
+        1200,
+        20,
+        600,
+        900
+      ],
+      "css": ".panel {\n  container-type: size;\n  width: 900px;\n  height: 400px;\n}\n.card { width: 25cqw }",
+      "formula": "900 ÷ 4 = 225 CSS px.",
+      "question": "The panel is 800px wide and 400px tall. What is 25cqw?",
+      "options": [
+        "100px",
+        "200px",
+        "400px"
+      ],
+      "correct": 1,
+      "why": "Use the width of the panel and divide by four."
+    },
+    {
+      "group": "Containers",
+      "key": "cqh",
+      "title": "Query container height",
+      "definition": "One cqh is 1% of the height of the nearest eligible query container. This panel has explicit dimensions.",
+      "use": "Use container units when a chart can appear in different panels on the same page.",
+      "variable": "Container height",
+      "range": [
+        200,
+        900,
+        20,
+        400,
+        700
+      ],
+      "css": ".panel {\n  container-type: size;\n  width: 600px;\n  height: 700px;\n}\n.card { height: 25cqh }",
+      "formula": "700 ÷ 4 = 175 CSS px.",
+      "question": "The panel is 800px wide and 400px tall. What is 25cqh?",
+      "options": [
+        "100px",
+        "200px",
+        "400px"
+      ],
+      "correct": 0,
+      "why": "Use the height of the panel and divide by four."
+    },
+    {
+      "group": "Viewport",
+      "key": "vw",
+      "title": "Viewport width",
+      "definition": "One vw equals 1% of the full viewport width. The test viewport has a fixed height of 500px.",
+      "use": "Check text at high zoom. Pure vw text can shrink in CSS pixels as zoom increases.",
+      "variable": "Viewport width",
+      "range": [
+        240,
+        1200,
+        20,
+        300,
+        800
+      ],
+      "css": ".card { width: 20vw }",
+      "formula": "800 × 0.2 = 160 CSS px.",
+      "question": "With an 800 × 500 CSS px viewport and no browser bars, what is 20vw?",
+      "options": [
+        "20px",
+        "100px",
+        "160px"
+      ],
+      "correct": 2,
+      "why": "Use 20% of the full viewport width."
+    },
+    {
+      "group": "Viewport",
+      "key": "vh",
+      "title": "Viewport height",
+      "definition": "One vh equals 1% of the large viewport height. On mobile, visible browser controls may cover part of that height.",
+      "use": "Try both portrait and landscape proportions.",
+      "variable": "Viewport height",
+      "range": [
+        200,
+        900,
+        20,
+        400,
+        700
+      ],
+      "css": ".card { height: 20vh }",
+      "formula": "700 × 0.2 = 140 CSS px.",
+      "question": "With an 800 × 500 CSS px viewport and no browser bars, what is 20vh?",
+      "options": [
+        "20px",
+        "100px",
+        "160px"
+      ],
+      "correct": 1,
+      "why": "Use 20% of the large viewport height."
+    },
+    {
+      "group": "Viewport",
+      "key": "dvh",
+      "title": "Dynamic viewport height",
+      "definition": "One dvh equals 1% of the current dynamic viewport height. Mobile browser controls can change this height. The test resizes a frame to model that change.",
+      "use": "In a frame without browser toolbars, vh and dvh match.",
+      "variable": "Viewport height",
+      "range": [
+        200,
+        900,
+        20,
+        400,
+        700
+      ],
+      "css": ".card { height: 20dvh }",
+      "formula": "700 × 0.2 = 140 CSS px.",
+      "question": "With an 800 × 500 CSS px viewport and no browser bars, what is 20dvh?",
+      "options": [
+        "20px",
+        "100px",
+        "160px"
+      ],
+      "correct": 1,
+      "why": "Use 20% of the current dynamic viewport height."
+    },
+    {
+      "group": "Viewport",
+      "key": "vmin",
+      "title": "Shorter viewport side",
+      "definition": "One vmin equals 1% of the shorter of the viewport dimensions. The test viewport has a fixed height of 500px.",
+      "use": "Try both portrait and landscape proportions.",
+      "variable": "Viewport width",
+      "range": [
+        240,
+        1200,
+        20,
+        300,
+        800
+      ],
+      "css": ".card { width: 20vmin }",
+      "formula": "500 × 0.2 = 100 CSS px.",
+      "question": "With an 800 × 500 CSS px viewport and no browser bars, what is 20vmin?",
+      "options": [
+        "20px",
+        "100px",
+        "160px"
+      ],
+      "correct": 1,
+      "why": "Use 20% of the shorter of the viewport dimensions."
+    },
+    {
+      "group": "Viewport",
+      "key": "vmax",
+      "title": "Longer viewport side",
+      "definition": "One vmax equals 1% of the longer of the viewport dimensions. The test viewport has a fixed height of 500px.",
+      "use": "Try both portrait and landscape proportions.",
+      "variable": "Viewport width",
+      "range": [
+        240,
+        1200,
+        20,
+        300,
+        800
+      ],
+      "css": ".card { width: 20vmax }",
+      "formula": "800 × 0.2 = 160 CSS px.",
+      "question": "With an 800 × 500 CSS px viewport and no browser bars, what is 20vmax?",
+      "options": [
+        "20px",
+        "100px",
+        "160px"
+      ],
+      "correct": 2,
+      "why": "Use 20% of the longer of the viewport dimensions."
+    },
+    {
+      "group": "Layout",
+      "key": "fr",
+      "title": "Fraction of free grid space",
+      "definition": "Grid divides remaining space among flexible tracks. The first column gets one share, the second gets two.",
+      "use": "Use fr for columns that share the space left after gaps and fixed tracks.",
+      "variable": "Grid width",
+      "range": [
+        240,
+        1200,
+        20,
+        600,
+        900
+      ],
+      "css": ".panel {\n  width: 900px;\n  display: grid;\n  gap: 20px;\n  grid-template-columns: 1fr 2fr;\n}",
+      "formula": "First track = (900 − 20) ÷ 3 = 293.33 CSS px.",
+      "question": "Grid width 620px, gap 20px. What is the first track?",
+      "options": [
+        "200px",
+        "300px",
+        "400px"
+      ],
+      "correct": 0,
+      "why": "600px remains for three shares. The first track gets one share."
+    },
+    {
+      "group": "Layout",
+      "key": "clamp()",
+      "title": "Bounded fluid width",
+      "definition": "clamp() is a function. It keeps a preferred value between a minimum and a maximum.",
+      "use": "Try both ends of the slider. The width stops growing at 320px.",
+      "variable": "Viewport width",
+      "range": [
+        240,
+        1200,
+        20,
+        600,
+        900
+      ],
+      "css": ".card {\n  width: clamp(160px, 40vw, 320px);\n}",
+      "formula": "Preferred width = 360px. The maximum applies.",
+      "question": "At a viewport width of 1000px, what width wins?",
+      "options": [
+        "160px",
+        "320px",
+        "400px"
+      ],
+      "correct": 1,
+      "why": "40vw is 400px. The upper limit is 320px."
+    },
+    {
+      "group": "Absolute lengths",
+      "key": "in",
+      "title": "CSS inch",
+      "definition": "CSS fixes the conversion at 1in = 96 CSS px. Physical length on a monitor depends on pixel density and scaling.",
+      "use": "The simulated display is 1200 device pixels wide at 150 pixels per inch and 100% page zoom. Scaling changes how much of the display the box fills.",
+      "variable": "Display scale",
+      "range": [
+        100,
+        300,
+        25,
+        100,
+        200
+      ],
+      "css": ".card { width: 2in }",
+      "formula": "192 CSS px × 2 × 25.4 ÷ 150 = 65.02 physical mm.",
+      "question": "When scaling doubles, what happens to the CSS width of 2in?",
+      "options": [
+        "It doubles",
+        "It stays the same",
+        "It halves"
+      ],
+      "correct": 1,
+      "why": "The CSS conversion stays fixed. The model uses twice as many device pixels."
+    },
+    {
+      "group": "Absolute lengths",
+      "key": "cm",
+      "title": "CSS centimetre",
+      "definition": "CSS fixes the conversion at 1cm = 37.7953 CSS px. Physical length on a monitor depends on pixel density and scaling.",
+      "use": "The simulated display is 1200 device pixels wide at 150 pixels per inch and 100% page zoom. Scaling changes how much of the display the box fills.",
+      "variable": "Display scale",
+      "range": [
+        100,
+        300,
+        25,
+        100,
+        200
+      ],
+      "css": ".card { width: 5cm }",
+      "formula": "188.97 CSS px × 2 × 25.4 ÷ 150 = 64 physical mm.",
+      "question": "When scaling doubles, what happens to the CSS width of 5cm?",
+      "options": [
+        "It doubles",
+        "It stays the same",
+        "It halves"
+      ],
+      "correct": 1,
+      "why": "The CSS conversion stays fixed. The model uses twice as many device pixels."
+    },
+    {
+      "group": "Absolute lengths",
+      "key": "mm",
+      "title": "CSS millimetre",
+      "definition": "CSS fixes the conversion at 1mm = 3.7795 CSS px. Physical length on a monitor depends on pixel density and scaling.",
+      "use": "The simulated display is 1200 device pixels wide at 150 pixels per inch and 100% page zoom. Scaling changes how much of the display the box fills.",
+      "variable": "Display scale",
+      "range": [
+        100,
+        300,
+        25,
+        100,
+        200
+      ],
+      "css": ".card { width: 50mm }",
+      "formula": "188.97 CSS px × 2 × 25.4 ÷ 150 = 64 physical mm.",
+      "question": "When scaling doubles, what happens to the CSS width of 50mm?",
+      "options": [
+        "It doubles",
+        "It stays the same",
+        "It halves"
+      ],
+      "correct": 1,
+      "why": "The CSS conversion stays fixed. The model uses twice as many device pixels."
+    },
+    {
+      "group": "Absolute lengths",
+      "key": "pt",
+      "title": "CSS point",
+      "definition": "CSS fixes the conversion at 1pt = 1.3333 CSS px. Physical length on a monitor depends on pixel density and scaling.",
+      "use": "The simulated display is 1200 device pixels wide at 150 pixels per inch and 100% page zoom. Scaling changes how much of the display the box fills.",
+      "variable": "Display scale",
+      "range": [
+        100,
+        300,
+        25,
+        100,
+        200
+      ],
+      "css": ".card { width: 72pt }",
+      "formula": "96 CSS px × 2 × 25.4 ÷ 150 = 32.51 physical mm.",
+      "question": "When scaling doubles, what happens to the CSS width of 72pt?",
+      "options": [
+        "It doubles",
+        "It stays the same",
+        "It halves"
+      ],
+      "correct": 1,
+      "why": "The CSS conversion stays fixed. The model uses twice as many device pixels."
+    }
+  ],
+  "defaults": [
+    [
+      "knob",
+      "900"
+    ],
+    [
+      "room",
+      "400"
+    ],
+    [
+      "demo0",
+      "100"
+    ],
+    [
+      "demo1",
+      "100"
+    ],
+    [
+      "demo2",
+      "100"
+    ],
+    [
+      "target",
+      "7"
+    ],
+    [
+      "r0",
+      "3"
+    ],
+    [
+      "s0",
+      "150"
+    ],
+    [
+      "r1",
+      "3"
+    ],
+    [
+      "s1",
+      "150"
+    ],
+    [
+      "r2",
+      "3"
+    ],
+    [
+      "s2",
+      "150"
+    ],
+    [
+      "r3",
+      "2"
+    ],
+    [
+      "s3",
+      "150"
+    ],
+    [
+      "r4",
+      "2"
+    ],
+    [
+      "s4",
+      "150"
+    ],
+    [
+      "level",
+      "3"
+    ],
+    [
+      "scale",
+      "150"
+    ],
+    [
+      "zoom",
+      "100"
+    ],
+    [
+      "root",
+      "16"
+    ],
+    [
+      "local",
+      "100"
+    ],
+    [
+      "width",
+      "90"
+    ],
+    [
+      "preset",
+      "0"
+    ],
+    [
+      "layout",
+      "0"
+    ],
+    [
+      "card",
+      "6"
+    ],
+    [
+      "tall",
+      "0"
+    ],
+    [
+      "gap",
+      "1"
+    ],
+    [
+      "font",
+      "5"
+    ],
+    [
+      "device",
+      "0"
+    ],
+    [
+      "left",
+      "0"
+    ],
+    [
+      "right",
+      "3"
+    ],
+    [
+      "mirror",
+      "100"
+    ],
+    [
+      "unit",
+      "1"
+    ],
+    [
+      "metric",
+      "Physical mm"
+    ]
+  ],
+  "assets": [
+    "responsive-wide",
+    "responsive-medium",
+    "responsive-narrow"
+  ],
+  "markup": "<section class=\"opening\" id=\"start\">\n<div class=\"eyebrow\">Dashboard design</div><h1>Responsive design</h1>\n<figure class=\"inf11\" aria-label=\"Responsive dashboard layouts\"><figcaption>Responsive design adapts a page to the space available. The same four indicators can fit in one row, wrap into two rows or stack above the chart.</figcaption><div class=\"trip11\"><svg viewBox=\"0 0 734 436\" role=\"img\" aria-label=\"Wide panel · four columns. The same four indicators and weekly visits chart.\"><title>Wide panel · four columns</title><rect x=\"0\" y=\"0\" width=\"734\" height=\"436\" rx=\"10\" fill=\"#edf4f9\"/><rect x=\"0\" y=\"0\" width=\"734\" height=\"51\" rx=\"6\" fill=\"#143850\"/><text x=\"18\" y=\"34\" fill=\"white\" font-size=\"25\" font-weight=\"700\">Wide panel · four columns</text><rect x=\"16.0\" y=\"66\" width=\"168.0\" height=\"95\" rx=\"6\" fill=\"#e7f1fb\"/><rect x=\"16.0\" y=\"66\" width=\"5\" height=\"95\" rx=\"2\" fill=\"#205f99\"/><text x=\"29.0\" y=\"93\" fill=\"#205f99\" font-size=\"20\" font-weight=\"400\">Visits</text><text x=\"29.0\" y=\"148\" fill=\"#205f99\" font-size=\"29\" font-weight=\"700\">12,800</text><rect x=\"194.0\" y=\"66\" width=\"168.0\" height=\"95\" rx=\"6\" fill=\"#def3ef\"/><rect x=\"194.0\" y=\"66\" width=\"5\" height=\"95\" rx=\"2\" fill=\"#04736f\"/><text x=\"207.0\" y=\"93\" fill=\"#04736f\" font-size=\"20\" font-weight=\"400\">Sign-ups</text><text x=\"207.0\" y=\"148\" fill=\"#04736f\" font-size=\"29\" font-weight=\"700\">640</text><rect x=\"372.0\" y=\"66\" width=\"168.0\" height=\"95\" rx=\"6\" fill=\"#f0eafa\"/><rect x=\"372.0\" y=\"66\" width=\"5\" height=\"95\" rx=\"2\" fill=\"#75509a\"/><text x=\"385.0\" y=\"93\" fill=\"#75509a\" font-size=\"20\" font-weight=\"400\">Conversion</text><text x=\"385.0\" y=\"148\" fill=\"#75509a\" font-size=\"29\" font-weight=\"700\">5%</text><rect x=\"550.0\" y=\"66\" width=\"168.0\" height=\"95\" rx=\"6\" fill=\"#fff0df\"/><rect x=\"550.0\" y=\"66\" width=\"5\" height=\"95\" rx=\"2\" fill=\"#a54e12\"/><text x=\"563.0\" y=\"93\" fill=\"#a54e12\" font-size=\"20\" font-weight=\"400\">Returning</text><text x=\"563.0\" y=\"148\" fill=\"#a54e12\" font-size=\"29\" font-weight=\"700\">3,200</text><rect x=\"16\" y=\"173\" width=\"702\" height=\"247\" rx=\"6\" fill=\"white\"/><text x=\"33\" y=\"205\" fill=\"#143850\" font-size=\"21\" font-weight=\"700\">Weekly visits</text><polygon points=\"33,396 33.00,371.99 128.43,329.51 223.86,356.06 319.29,290.57 414.71,313.58 510.14,264.02 605.57,299.42 701.00,235.70 701,396\" fill=\"#e1effc\"/><polyline points=\"33.00,371.99 128.43,329.51 223.86,356.06 319.29,290.57 414.71,313.58 510.14,264.02 605.57,299.42 701.00,235.70\" fill=\"none\" stroke=\"#205f99\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"33.0\" cy=\"371.99\" r=\"5\" fill=\"#205f99\"/><circle cx=\"128.42857142857144\" cy=\"329.51\" r=\"5\" fill=\"#205f99\"/><circle cx=\"223.85714285714286\" cy=\"356.06\" r=\"5\" fill=\"#205f99\"/><circle cx=\"319.2857142857143\" cy=\"290.57\" r=\"5\" fill=\"#205f99\"/><circle cx=\"414.7142857142857\" cy=\"313.58\" r=\"5\" fill=\"#205f99\"/><circle cx=\"510.14285714285717\" cy=\"264.02\" r=\"5\" fill=\"#205f99\"/><circle cx=\"605.5714285714286\" cy=\"299.41999999999996\" r=\"5\" fill=\"#205f99\"/><circle cx=\"701.0\" cy=\"235.7\" r=\"5\" fill=\"#205f99\"/></svg><svg viewBox=\"0 0 476 436\" role=\"img\" aria-label=\"Medium panel · two columns. The same four indicators and weekly visits chart.\"><title>Medium panel · two columns</title><rect x=\"0\" y=\"0\" width=\"476\" height=\"436\" rx=\"10\" fill=\"#edf4f9\"/><rect x=\"0\" y=\"0\" width=\"476\" height=\"51\" rx=\"6\" fill=\"#205f99\"/><text x=\"18\" y=\"34\" fill=\"white\" font-size=\"25\" font-weight=\"700\">Medium panel · two columns</text><rect x=\"16.0\" y=\"66\" width=\"217.0\" height=\"76\" rx=\"6\" fill=\"#e7f1fb\"/><rect x=\"16.0\" y=\"66\" width=\"5\" height=\"76\" rx=\"2\" fill=\"#205f99\"/><text x=\"29.0\" y=\"93\" fill=\"#205f99\" font-size=\"20\" font-weight=\"400\">Visits</text><text x=\"29.0\" y=\"129\" fill=\"#205f99\" font-size=\"29\" font-weight=\"700\">12,800</text><rect x=\"243.0\" y=\"66\" width=\"217.0\" height=\"76\" rx=\"6\" fill=\"#def3ef\"/><rect x=\"243.0\" y=\"66\" width=\"5\" height=\"76\" rx=\"2\" fill=\"#04736f\"/><text x=\"256.0\" y=\"93\" fill=\"#04736f\" font-size=\"20\" font-weight=\"400\">Sign-ups</text><text x=\"256.0\" y=\"129\" fill=\"#04736f\" font-size=\"29\" font-weight=\"700\">640</text><rect x=\"16.0\" y=\"152\" width=\"217.0\" height=\"76\" rx=\"6\" fill=\"#f0eafa\"/><rect x=\"16.0\" y=\"152\" width=\"5\" height=\"76\" rx=\"2\" fill=\"#75509a\"/><text x=\"29.0\" y=\"179\" fill=\"#75509a\" font-size=\"20\" font-weight=\"400\">Conversion</text><text x=\"29.0\" y=\"215\" fill=\"#75509a\" font-size=\"29\" font-weight=\"700\">5%</text><rect x=\"243.0\" y=\"152\" width=\"217.0\" height=\"76\" rx=\"6\" fill=\"#fff0df\"/><rect x=\"243.0\" y=\"152\" width=\"5\" height=\"76\" rx=\"2\" fill=\"#a54e12\"/><text x=\"256.0\" y=\"179\" fill=\"#a54e12\" font-size=\"20\" font-weight=\"400\">Returning</text><text x=\"256.0\" y=\"215\" fill=\"#a54e12\" font-size=\"29\" font-weight=\"700\">3,200</text><rect x=\"16\" y=\"240\" width=\"444\" height=\"180\" rx=\"6\" fill=\"white\"/><text x=\"33\" y=\"272\" fill=\"#143850\" font-size=\"21\" font-weight=\"700\">Weekly visits</text><polygon points=\"33,396 33.00,380.70 91.57,354.30 150.14,370.80 208.71,330.10 267.29,344.40 325.86,313.60 384.43,335.60 443.00,296.00 443,396\" fill=\"#e1effc\"/><polyline points=\"33.00,380.70 91.57,354.30 150.14,370.80 208.71,330.10 267.29,344.40 325.86,313.60 384.43,335.60 443.00,296.00\" fill=\"none\" stroke=\"#205f99\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"33.0\" cy=\"380.7\" r=\"5\" fill=\"#205f99\"/><circle cx=\"91.57142857142857\" cy=\"354.3\" r=\"5\" fill=\"#205f99\"/><circle cx=\"150.14285714285714\" cy=\"370.8\" r=\"5\" fill=\"#205f99\"/><circle cx=\"208.71428571428572\" cy=\"330.1\" r=\"5\" fill=\"#205f99\"/><circle cx=\"267.2857142857143\" cy=\"344.4\" r=\"5\" fill=\"#205f99\"/><circle cx=\"325.85714285714283\" cy=\"313.6\" r=\"5\" fill=\"#205f99\"/><circle cx=\"384.42857142857144\" cy=\"335.6\" r=\"5\" fill=\"#205f99\"/><circle cx=\"443.0\" cy=\"296.0\" r=\"5\" fill=\"#205f99\"/></svg><svg viewBox=\"0 0 310 436\" role=\"img\" aria-label=\"Narrow · one column. The same four indicators and weekly visits chart.\"><title>Narrow · one column</title><rect x=\"0\" y=\"0\" width=\"310\" height=\"436\" rx=\"10\" fill=\"#edf4f9\"/><rect x=\"0\" y=\"0\" width=\"310\" height=\"51\" rx=\"6\" fill=\"#04736f\"/><text x=\"18\" y=\"34\" fill=\"white\" font-size=\"25\" font-weight=\"700\">Narrow · one column</text><rect x=\"16.0\" y=\"66\" width=\"278.0\" height=\"58\" rx=\"6\" fill=\"#e7f1fb\"/><rect x=\"16.0\" y=\"66\" width=\"5\" height=\"58\" rx=\"2\" fill=\"#205f99\"/><text x=\"30.0\" y=\"102\" fill=\"#205f99\" font-size=\"20\" font-weight=\"400\">Visits</text><text x=\"168.0\" y=\"103\" fill=\"#205f99\" font-size=\"23\" font-weight=\"700\">12,800</text><rect x=\"16.0\" y=\"134\" width=\"278.0\" height=\"58\" rx=\"6\" fill=\"#def3ef\"/><rect x=\"16.0\" y=\"134\" width=\"5\" height=\"58\" rx=\"2\" fill=\"#04736f\"/><text x=\"30.0\" y=\"170\" fill=\"#04736f\" font-size=\"20\" font-weight=\"400\">Sign-ups</text><text x=\"168.0\" y=\"171\" fill=\"#04736f\" font-size=\"23\" font-weight=\"700\">640</text><rect x=\"16.0\" y=\"202\" width=\"278.0\" height=\"58\" rx=\"6\" fill=\"#f0eafa\"/><rect x=\"16.0\" y=\"202\" width=\"5\" height=\"58\" rx=\"2\" fill=\"#75509a\"/><text x=\"30.0\" y=\"238\" fill=\"#75509a\" font-size=\"20\" font-weight=\"400\">Conversion</text><text x=\"168.0\" y=\"239\" fill=\"#75509a\" font-size=\"23\" font-weight=\"700\">5%</text><rect x=\"16.0\" y=\"270\" width=\"278.0\" height=\"58\" rx=\"6\" fill=\"#fff0df\"/><rect x=\"16.0\" y=\"270\" width=\"5\" height=\"58\" rx=\"2\" fill=\"#a54e12\"/><text x=\"30.0\" y=\"306\" fill=\"#a54e12\" font-size=\"20\" font-weight=\"400\">Returning</text><text x=\"168.0\" y=\"307\" fill=\"#a54e12\" font-size=\"23\" font-weight=\"700\">3,200</text><rect x=\"16\" y=\"340\" width=\"278\" height=\"80\" rx=\"6\" fill=\"white\"/><text x=\"30\" y=\"367\" fill=\"#143850\" font-size=\"20\" font-weight=\"700\">Weekly visits</text><polyline points=\"30,405 66,396 102,402 138,388 174,393 210,382 246,389 277,376\" fill=\"none\" stroke=\"#205f99\" stroke-width=\"4\"/></svg></div><div class=\"links11\"><a href=\"#strategy\"><b>Layout</b> Let cards wrap</a><a href=\"#learn\"><b>Size</b> Choose a CSS unit</a><a href=\"#patterns\"><b>Charts</b> Adapt the legend</a><a href=\"#simulator\"><b>Test</b> Compare seven views</a></div></figure>\n<h2>How much space does a chart have?</h2>\n<p>A 14″ laptop and a 32″ monitor can fit exactly the same layout. If both browsers have the same viewport width in CSS pixels, the cards can occupy the same number of columns while measuring very different widths in centimetres.</p>\n<div class=\"basics\">\n<div><h3>Screen and resolution</h3><p>Inches measure the diagonal. Resolution counts device pixels across and down. Pixel density, measured in pixels per inch (ppi), connects the two.</p></div>\n<div><h3>Viewport and zoom</h3><p>The viewport is the area available to the page. CSS measures it in logical pixels. At 200% display scaling and 100% page zoom, a full-width 3840-pixel display gives about 1920 CSS px. At 200% page zoom that falls to about 960.</p></div>\n<div><h3>Card and container</h3><p>A container holds the cards. Three 300px cards with two 16px gaps need 932px. At 900px, a wrapping layout moves the third card down. A fixed row can overflow.</p></div>\n</div>\n<h2 id=\"strategy\">Choosing a layout strategy</h2>\n<p><b>Start with the narrowest useful version.</b> Keep the selected period, key figure and unit visible. Widen the panel until another card fits without crowding the longest label. That width gives you a breakpoint, the point where the layout should change.</p>\n<div class=\"guide10\">\n<div class=\"guideHead\"><span>Design task</span><span>What to use and why</span><span>Try it</span></div>\n<div><strong>Arrange KPI cards</strong><span>Use <b>CSS Grid</b> with <code>minmax()</code> and <code>fr</code> to give cards a readable minimum width and share spare space. Use <code>auto</code> height when labels can wrap.</span><a href=\"#pattern0\">Wrap cards</a></div>\n<div><strong>Fit filters and buttons</strong><span>Use <b>Flexbox</b> with wrapping for a row of controls of different widths. Use <code>em</code> padding when a button should grow with its text.</span><a href=\"#unitLab\" data-open=\"em\">Test em</a></div>\n<div><strong>Resize a chart</strong><span>Use <code>width: 100%</code> to fill a panel. Use a <b>container query</b> to move the legend below the chart when that panel gets narrow, even on a large monitor.</span><a href=\"#pattern1\">Move the legend</a></div>\n<div><strong>Adapt the whole page</strong><span>Use a <b>media query</b> to collapse a sidebar when the viewport gets narrow. Reserve <code>vw</code> and <code>dvh</code> for dimensions tied to the browser window.</span><a href=\"#unitLab\" data-open=\"vw\">Test vw</a></div>\n<div><strong>Keep labels readable</strong><span>Use <code>rem</code> for text that follows the root font. For headings, combine fluid sizing with <code>clamp()</code> and font-relative limits. Check that zoom still enlarges the text.</span><a href=\"#pattern2\">Resize a heading</a></div>\n<div><strong>Keep a detail fixed</strong><span>Use <code>px</code> for a thin border or a precise offset. A fixed card width works when the row can wrap. Check for overflow in a narrow panel.</span><a href=\"#unitLab\" data-open=\"px\">Test px</a></div>\n</div>\n<p class=\"note\"><b>For a first dashboard,</b> try a wrapping grid, cards with automatic height, chart widths of 100% and text in rem. Check the result with a long label, an open sidebar and 200% page zoom. Keep exact values accessible if the chart shows fewer labels.</p>\n</section>\n<section id=\"learn\" class=\"examples\"><div class=\"eyebrow\">CSS measurement guide</div>\n<h2>Explore one measurement at a time</h2>\n<p>Choose a unit, then drag the slider. The outline shows the available space. The coloured area shows how much the element uses. Each test has a short question you can answer independently of the simulator.</p>\n<div class=\"box\" id=\"unitLab\">\n<div id=\"families\"></div>\n<div class=\"row\"><h3 id=\"testTitle\"></h3><button id=\"restart\">Reset measurement</button></div>\n<p id=\"definition\"></p>\n<div class=\"trial\"><div><b>CSS</b><pre id=\"snippet\"></pre><p id=\"use\"></p></div>\n<div><b>Live measurement</b><label for=\"knob\" class=\"row\"><span id=\"variable\"></span><output id=\"reading\"></output></label><input id=\"knob\" type=\"range\"><div id=\"extra9\" hidden><label class=\"row\" for=\"room\">Parent width <output id=\"roomOut\"></output></label><input id=\"room\" type=\"range\" min=\"160\" max=\"800\" step=\"10\" value=\"400\"></div><div id=\"pair8\" aria-live=\"polite\"></div><p id=\"math8\"></p></div></div>\n<div class=\"question\"><b id=\"question\"></b><div class=\"buttons\" id=\"answers\"></div><div id=\"explain\" role=\"status\"></div></div>\n<div class=\"row bottom8\"><button id=\"back8\">← Previous</button><small id=\"counter\"></small><button id=\"next8\">Next →</button></div>\n</div></section>\n<section class=\"examples\" id=\"patterns\"><div class=\"eyebrow\">Live CSS examples</div><h2>How layouts respond to width</h2>\n<p>Each slider changes the width of the result beside its code. These examples run in your browser independently of the simulator below.</p>\n<div id=\"demos\"></div></section>\n<section class=\"lab\" id=\"simulator\"><div class=\"row heading10\"><h2>One dashboard on seven screens</h2><div class=\"buttons\"><button id=\"same\">Individual device defaults</button><button id=\"reset\">Reset simulator</button></div></div>\n<p class=\"try10\">Raise <b>Page zoom</b> to 200% and compare the <b>Responsive</b> and <b>Fixed</b> presets. Look for clipped labels, horizontal scrolling and changes in column count.</p><div class=\"box shared\">\n<div class=\"tools\"><label>Apply to <select id=\"target\"></select></label><div id=\"sliders\"></div><div class=\"controls\" id=\"shared\"></div></div>\n<div class=\"styleline\"><label>Preset <select id=\"preset\"></select></label><label>Layout <select id=\"layout\"></select></label><label>Card width <select id=\"card\"></select></label><label>Height <select id=\"tall\"></select></label><label>Gap <select id=\"gap\"></select></label><label>Font <select id=\"font\"></select></label><button id=\"enlarge\">Enlarge selected</button></div></div>\n<div id=\"caption\">Select a screen to adjust its resolution and scale. The remaining controls apply to all screens. Card dimensions are in CSS pixels.</div>\n<div class=\"grid\" id=\"screens\"></div>\n<details><summary>How does “All screens” work?</summary><p>Resolution levels move all devices together through six presets. The three desktop and laptop views use the same resolution. The tablet and phone use their own resolution ranges. Each heading shows the exact dimensions. Display scale applies the same percentage everywhere.</p>\n<p>Select a preview to inspect its measurements without breaking the link. To adjust just one device, choose it under Apply to. Returning to All screens reapplies the last shared level and scale. The Individual device defaults button restores separate display settings while keeping your design.</p></details>\n<details><summary>How do the box and font settings interact?</summary>\n<p>Try a 300px card with a 16px font. Change the font to 1rem and raise Root font. The text grows inside the fixed width. Now choose 18.75rem for the card width and the box grows too. With em, the width follows the card’s own font.</p>\n<p>In Grid and Flexbox, explicit widths wrap as space allows. Fixed row puts all four cards on a single line. The flexible grid uses a minimum of 18rem and shares spare space between columns. Choosing flexible tracks switches to Grid.</p>\n<p>Percentages and cqw follow the dashboard width. The cqh height uses the dashboard panel’s height, set to the viewport height. With a fixed height, content can be clipped. The preview flags clipped cards and horizontal or vertical scrolling.</p>\n<p>Physical dimensions are estimates for the selected screen. Previews fit their frames independently. The tablet and phone share settings between their two orientations.</p></details></section>\n<section id=\"compare\" class=\"box compare\"><div class=\"row\"><h2>Compare two versions of the same page</h2><select id=\"device\" aria-label=\"Simulated screen\"></select></div>\n<p>Both pages use the same card and layout settings. Compare two font rules. Drag the zoom slider to see whether the text grows or the cards wrap. Scroll inside a preview to see more of the report.</p>\n<div class=\"row compctrl\"><label>Reference <select id=\"left\"></select></label><label>Compare with <select id=\"right\"></select></label><div id=\"zcontrol\"></div></div>\n<div id=\"twins\"></div></section>\n<details class=\"box reference\"><summary>Unit reference and physical measurements</summary>\n<section class=\"box\"><div class=\"row\"><h2>How long is a CSS unit?</h2><div class=\"buttons\"><select id=\"unit\" aria-label=\"Length to compare\"></select><select id=\"metric\" aria-label=\"Measurement\"><option>Physical mm</option><option>CSS px</option><option>Device pixels</option></select></div></div>\n<p id=\"meaning\"></p><div id=\"bars\" class=\"bars\"></div>\n<details id=\"all\"><summary>All measurements · 20 CSS lengths across seven views</summary><div class=\"row\"><small>CSS pixels above · physical millimetres below</small></div>\n<div class=\"scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Comparison of CSS lengths\"><table><thead id=\"head\"></thead><tbody id=\"body\"></tbody></table></div>\n<p class=\"small\">The bars share a scale within each comparison. They are not a physical ruler. Lengths describe CSS boxes or font sizes. Visible letters are usually shorter than their font size.</p>\n</details><details><summary>How the simulator calculates physical size</summary>\n<p>The simulated browser viewport is rounded to whole CSS pixels. The reference table uses the local parent font for em and ch. We assume square pixels, a full-screen viewport, no browser bars, and a display running at the selected native resolution. Changing resolution here swaps the simulated panel. A real operating system can also resample a lower resolution on the same panel.</p>\n<pre>Pixels per inch = hypot(width, height) / diagonal in inches\nEffective ratio = display scale × page zoom\nViewport width = device pixel width / effective ratio\nPhysical mm = CSS px × effective ratio × 25.4 / pixels per inch</pre>\n<p>Use 1.5 for 150%. The scale slider models Windows display scaling or an equivalent mobile pixel ratio. The tablet and phone assume a device-width viewport. Page zoom reflows the layout. Pinch zoom magnifies the view separately. Real browsers can round values or apply additional settings.</p>\n<p>The simulator knows each diagonal because we supplied it. A browser cannot reliably infer it from the resolution and pixel ratio alone. On typical screens CSS defines 1in as 96px and 1cm as 96/2.54px.</p>\n</details></section></details>\n<details><summary>External resources</summary><footer><b>Readings</b> &nbsp; Free · <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length\">CSS lengths</a> · Free · <a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio\">Device pixel ratio</a> · Free · <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries\">Container queries</a> · Free · <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts\">CSS Grid</a></footer></details>\n"
+}

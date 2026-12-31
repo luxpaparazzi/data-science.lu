@@ -1,5 +1,26 @@
 # Suggested Git messages
 
+## v325 · 31.12.2026
+
+- Correct Atlas navigation, group landings and section ownership
+- Align header, sidebar, breadcrumbs and unique search results
+- Cover all chapters and named sections in navigation regression tests
+
+## v324 · 31.12.2026
+
+- Make 16 standalone Atlas applications reusable without preview extraction
+- Share population calculations, preserve lazy SQL and load layout drafts from separate sources
+- Test runtime-only builds and keep host integration rules current
+
+## v323 · 31.12.2026
+
+- Integrate responsive dashboard design and expose reusable Atlas interactions
+- Preserve v322 SVG metadata and verify the site navigation and controller bindings
+
+## v322 · 31.12.2026
+
+- Add landscape and portrait SVG metadata to 21 Atlas topics and verify publication invariants
+
 ## v321 · 30.12.2026
 
 - Adopt schema 56 and resolve Atlas interaction placements from the catalogue

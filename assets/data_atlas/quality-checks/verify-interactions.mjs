@@ -6,8 +6,8 @@ const read = (file) =>
 const json = async (file) => JSON.parse(await read(file));
 const population = await json("inputs/population.json");
 const placements = await json("placements.json");
-assert.equal(placements.length, 60);
-assert.equal(new Set(placements.map((p) => p.id)).size, 60);
+assert.equal(placements.length, 61);
+assert.equal(new Set(placements.map((p) => p.id)).size, 61);
 assert.equal(new Set(placements.map((p) => p.topic)).size, 34);
 for (const { fragment } of placements)
   assert.ok((await read(fragment.slice("interactions/".length))).length);
@@ -16,6 +16,7 @@ for (const unit of new Set(placements.map((p) => p.unit))) {
     c = await json(unit + "/config.json"),
     e = await json(unit + "/expected.json");
   switch (unit) {
+    case "responsive": {const result=m.dimensions(e.example); assert.equal(result.w,640); assert.equal(result.h,360); assert.equal(c.demos.length,3); assert.equal(c.measures.length,18); assert.equal(c.units.length,20);break}
     case "roc": {
       for (const [cut, values] of Object.entries(e)) {
         const result = m.summarize(c, population, cut);
@@ -154,11 +155,11 @@ for (const row of placements) {
   if (row.action === "reading") assert.equal(unit.controller, undefined);
   if (row.action === "python") assert.ok(unit.output && unit.code);
 }
-assert.equal(loads.length, 8);
+assert.equal(loads.length, 9);
 assert.equal(
   loads.filter((path) => path === "inputs/population.json").length,
   1,
 );
 await assert.rejects(reader.placement("unknown"));
 reader.clear();
-console.log("PASS all 60 placements with shared input caching");
+console.log("PASS all 61 placements with shared input caching");

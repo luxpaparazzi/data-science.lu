@@ -1,0 +1,93 @@
+{
+  "url_path": "/demos/commuting-map/",
+  "text": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas.",
+  "hashtags": [
+    "DataScienceLU",
+    "TheDataAtlas",
+    "FlowMaps",
+    "DataTools",
+    "DataScience",
+    "Analytics",
+    "Python"
+  ],
+  "url": "https://www.data-science.lu/demos/commuting-map/",
+  "preferred_hashtags": [
+    "FlowMaps",
+    "DataTools",
+    "DataScience",
+    "Analytics"
+  ],
+  "threads_tag": "FlowMaps",
+  "platforms": {
+    "linkedin": {
+      "caption": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas.",
+      "hashtags": [
+        "FlowMaps",
+        "DataTools",
+        "DataScience"
+      ]
+    },
+    "facebook": {
+      "caption": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas.",
+      "hashtags": [
+        "FlowMaps",
+        "DataTools",
+        "DataScience"
+      ]
+    },
+    "reddit": {
+      "title": "Cross-border commuting",
+      "body": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas.",
+      "hashtags": [
+        "FlowMaps",
+        "DataTools"
+      ]
+    },
+    "x": {
+      "text": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas.",
+      "hashtags": [
+        "FlowMaps",
+        "DataTools"
+      ]
+    },
+    "bluesky": {
+      "text": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas.",
+      "hashtags": [
+        "FlowMaps",
+        "DataTools"
+      ]
+    },
+    "threads": {
+      "text": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas.",
+      "tag": "FlowMaps"
+    },
+    "mastodon": {
+      "text": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas.",
+      "hashtags": [
+        "FlowMaps",
+        "DataTools",
+        "DataScience",
+        "Analytics"
+      ]
+    },
+    "pinterest": {
+      "title": "Cross-border commuting",
+      "description": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas.",
+      "media": "https://www.data-science.lu/data-atlas/png/commuting_map_demo_pinterest.png"
+    },
+    "whatsapp": {
+      "text": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas."
+    },
+    "telegram": {
+      "text": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas."
+    },
+    "email": {
+      "subject": "Cross-border commuting",
+      "body": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas."
+    },
+    "native": {
+      "title": "Cross-border commuting",
+      "text": "Explore 71 areas of origin for workers commuting to Luxembourg. Compare the same flows drawn with SVG and Canvas."
+    }
+  }
+}

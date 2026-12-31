@@ -1,0 +1,402 @@
+[
+  {
+    "code": "0101",
+    "municipality": "Dippach"
+  },
+  {
+    "code": "0102",
+    "municipality": "Garnich"
+  },
+  {
+    "code": "0103",
+    "municipality": "Habscht"
+  },
+  {
+    "code": "0104",
+    "municipality": "Käerjeng"
+  },
+  {
+    "code": "0105",
+    "municipality": "Kehlen"
+  },
+  {
+    "code": "0106",
+    "municipality": "Koerich"
+  },
+  {
+    "code": "0107",
+    "municipality": "Kopstal"
+  },
+  {
+    "code": "0108",
+    "municipality": "Mamer"
+  },
+  {
+    "code": "0110",
+    "municipality": "Steinfort"
+  },
+  {
+    "code": "0201",
+    "municipality": "Bettembourg"
+  },
+  {
+    "code": "0202",
+    "municipality": "Differdange"
+  },
+  {
+    "code": "0203",
+    "municipality": "Dudelange"
+  },
+  {
+    "code": "0204",
+    "municipality": "Esch-sur-Alzette"
+  },
+  {
+    "code": "0205",
+    "municipality": "Frisange"
+  },
+  {
+    "code": "0206",
+    "municipality": "Kayl"
+  },
+  {
+    "code": "0207",
+    "municipality": "Leudelange"
+  },
+  {
+    "code": "0208",
+    "municipality": "Mondercange"
+  },
+  {
+    "code": "0209",
+    "municipality": "Pétange"
+  },
+  {
+    "code": "0210",
+    "municipality": "Reckange-sur-Mess"
+  },
+  {
+    "code": "0211",
+    "municipality": "Roeser"
+  },
+  {
+    "code": "0212",
+    "municipality": "Rumelange"
+  },
+  {
+    "code": "0213",
+    "municipality": "Sanem"
+  },
+  {
+    "code": "0214",
+    "municipality": "Schifflange"
+  },
+  {
+    "code": "0301",
+    "municipality": "Bertrange"
+  },
+  {
+    "code": "0302",
+    "municipality": "Contern"
+  },
+  {
+    "code": "0303",
+    "municipality": "Hesperange"
+  },
+  {
+    "code": "0304",
+    "municipality": "Luxembourg"
+  },
+  {
+    "code": "0305",
+    "municipality": "Niederanven"
+  },
+  {
+    "code": "0306",
+    "municipality": "Sandweiler"
+  },
+  {
+    "code": "0307",
+    "municipality": "Schuttrange"
+  },
+  {
+    "code": "0308",
+    "municipality": "Steinsel"
+  },
+  {
+    "code": "0309",
+    "municipality": "Strassen"
+  },
+  {
+    "code": "0310",
+    "municipality": "Walferdange"
+  },
+  {
+    "code": "0311",
+    "municipality": "Weiler-la-Tour"
+  },
+  {
+    "code": "0401",
+    "municipality": "Colmar-Berg"
+  },
+  {
+    "code": "0402",
+    "municipality": "Bissen"
+  },
+  {
+    "code": "0403",
+    "municipality": "Helperknapp"
+  },
+  {
+    "code": "0404",
+    "municipality": "Fischbach"
+  },
+  {
+    "code": "0405",
+    "municipality": "Heffingen"
+  },
+  {
+    "code": "0406",
+    "municipality": "Larochette"
+  },
+  {
+    "code": "0407",
+    "municipality": "Lintgen"
+  },
+  {
+    "code": "0408",
+    "municipality": "Lorentzweiler"
+  },
+  {
+    "code": "0409",
+    "municipality": "Mersch"
+  },
+  {
+    "code": "0410",
+    "municipality": "Nommern"
+  },
+  {
+    "code": "0501",
+    "municipality": "Clervaux"
+  },
+  {
+    "code": "0502",
+    "municipality": "Wincrange"
+  },
+  {
+    "code": "0503",
+    "municipality": "Parc Hosingen"
+  },
+  {
+    "code": "0504",
+    "municipality": "Troisvierges"
+  },
+  {
+    "code": "0505",
+    "municipality": "Weiswampach"
+  },
+  {
+    "code": "0601",
+    "municipality": "Bettendorf"
+  },
+  {
+    "code": "0602",
+    "municipality": "Bourscheid"
+  },
+  {
+    "code": "0603",
+    "municipality": "Diekirch"
+  },
+  {
+    "code": "0604",
+    "municipality": "Erpeldange-sur-Sûre"
+  },
+  {
+    "code": "0605",
+    "municipality": "Ettelbruck"
+  },
+  {
+    "code": "0606",
+    "municipality": "Feulen"
+  },
+  {
+    "code": "0607",
+    "municipality": "Mertzig"
+  },
+  {
+    "code": "0608",
+    "municipality": "Reisdorf"
+  },
+  {
+    "code": "0609",
+    "municipality": "Schieren"
+  },
+  {
+    "code": "0610",
+    "municipality": "Vallée de l'Ernz"
+  },
+  {
+    "code": "0701",
+    "municipality": "Beckerich"
+  },
+  {
+    "code": "0702",
+    "municipality": "Préizerdaul"
+  },
+  {
+    "code": "0703",
+    "municipality": "Ell"
+  },
+  {
+    "code": "0704",
+    "municipality": "Rambrouch"
+  },
+  {
+    "code": "0706",
+    "municipality": "Redange/Attert"
+  },
+  {
+    "code": "0707",
+    "municipality": "Saeul"
+  },
+  {
+    "code": "0708",
+    "municipality": "Useldange"
+  },
+  {
+    "code": "0709",
+    "municipality": "Vichten"
+  },
+  {
+    "code": "0711",
+    "municipality": "Groussbus-Wal"
+  },
+  {
+    "code": "0801",
+    "municipality": "Boulaide"
+  },
+  {
+    "code": "0802",
+    "municipality": "Esch-sur-Sûre"
+  },
+  {
+    "code": "0804",
+    "municipality": "Goesdorf"
+  },
+  {
+    "code": "0805",
+    "municipality": "Kiischpelt"
+  },
+  {
+    "code": "0806",
+    "municipality": "Lac de la Haute-Sûre"
+  },
+  {
+    "code": "0807",
+    "municipality": "Wiltz"
+  },
+  {
+    "code": "0808",
+    "municipality": "Winseler"
+  },
+  {
+    "code": "0901",
+    "municipality": "Tandel"
+  },
+  {
+    "code": "0902",
+    "municipality": "Putscheid"
+  },
+  {
+    "code": "0903",
+    "municipality": "Vianden"
+  },
+  {
+    "code": "1001",
+    "municipality": "Beaufort"
+  },
+  {
+    "code": "1002",
+    "municipality": "Bech"
+  },
+  {
+    "code": "1003",
+    "municipality": "Berdorf"
+  },
+  {
+    "code": "1004",
+    "municipality": "Consdorf"
+  },
+  {
+    "code": "1005",
+    "municipality": "Echternach"
+  },
+  {
+    "code": "1006",
+    "municipality": "Rosport-Mompach"
+  },
+  {
+    "code": "1008",
+    "municipality": "Waldbillig"
+  },
+  {
+    "code": "1101",
+    "municipality": "Betzdorf"
+  },
+  {
+    "code": "1102",
+    "municipality": "Biwer"
+  },
+  {
+    "code": "1103",
+    "municipality": "Flaxweiler"
+  },
+  {
+    "code": "1104",
+    "municipality": "Grevenmacher"
+  },
+  {
+    "code": "1105",
+    "municipality": "Junglinster"
+  },
+  {
+    "code": "1106",
+    "municipality": "Manternach"
+  },
+  {
+    "code": "1107",
+    "municipality": "Mertert"
+  },
+  {
+    "code": "1108",
+    "municipality": "Wormeldange"
+  },
+  {
+    "code": "1202",
+    "municipality": "Dalheim"
+  },
+  {
+    "code": "1203",
+    "municipality": "Lenningen"
+  },
+  {
+    "code": "1204",
+    "municipality": "Mondorf-les-Bains"
+  },
+  {
+    "code": "1205",
+    "municipality": "Remich"
+  },
+  {
+    "code": "1206",
+    "municipality": "Schengen"
+  },
+  {
+    "code": "1207",
+    "municipality": "Stadtbredimus"
+  },
+  {
+    "code": "1209",
+    "municipality": "Bous-Waldbredimus"
+  }
+]

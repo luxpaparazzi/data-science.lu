@@ -1,0 +1,11 @@
+<div id="atlas-bi-demo"><header><img src="images/63d89801d85ad711.svg" alt="Data-Science.lu"><b>DEMOS</b><div class="bi-nav"><a href="../index.html">All demos</a><a href="../../index.html#docker_compose">Docker Compose in the Atlas</a></div></header><div class="space"><h1 style="font-size:clamp(24px,3vw,34px)">Generate a Docker Compose file</h1><div class="box"><div class="guide">Change a setting to see the corresponding line in the YAML file. This browser generates the configuration only. To start the Python service, save the file beside the supplied Dockerfile and run the commands on a Docker host.</div>
+<div class="split"><div><h2>Set the port and restart policy</h2><p>Choose a local port and decide whether the service should come back after a restart. Binding to the loopback address keeps the example local to its host.</p>
+<div class="tools"><label>Host port <input type="number" min="1024" max="65535" id="port" value="8080"></label><label>Restart <select id="rule"><option>unless-stopped</option><option>on-failure</option><option>no</option></select></label></div>
+<p id="info" role="status"></p><button class="primary" id="generate">Save compose.lab.yaml</button> <button data-action="0">Reset</button>
+<p><a href="../../sample_data/browser-applications/population-project.zip" download="">Get the Python project ZIP</a></p>
+<h3>Why two packages?</h3><p>This service responds to requests. The container image demo packages a batch program that prints one result and exits. Running that archive here would leave nothing listening on port 8000.</p></div>
+<div><h2>Generated Compose file</h2><pre id="yaml"></pre><p>Extract the project on your Docker host. Put the saved YAML beside its Dockerfile. On Linux or macOS with Docker Compose and curl, validate the configuration, build, start and check the response.</p><pre id="cmd"></pre></div></div>
+<details><summary>Expected response and cleanup · Docker Compose on Linux, macOS or Windows</summary><pre>residents,change,declines
+690959,8986,17</pre><p>The local Python endpoint was checked independently. Running this Compose file requires Docker and the Compose plugin. To stop the service, run the following command.</p><pre>docker compose -f compose.lab.yaml down</pre></details>
+
+</div><p class="muted">Data-Science.lu · Independent preview · 29.12.2026</p></div></div>

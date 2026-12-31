@@ -1,11 +1,14 @@
-# Integrating the six Atlas experiences
+# Integrating the seven Atlas experiences
 
 Start with [placements.csv](placements.csv) for a readable inventory or [placements.json](placements.json) for the generator. [index.mjs](index.mjs) imports only the requested controller. All required source files are already unpacked. Do not extract scripts from preview HTML.
+
+The [16 standalone applications](standalone/README.md) have a separate loader. Their IDs do not add pages or article placements. Use the staging and verification commands there.
 
 ## What to read
 
 | Experience | Reusable source | Additional input or implementation |
 |---|---|---|
+| Responsive design | [controller](responsive/controller.mjs) | [inputs](responsive/config.json), [CSS](responsive/simulator.css), [CSS examples](responsive/examples/) |
 | ROC | [controller](roc/controller.mjs) | [Python worker](roc/worker.js), [Python listing](roc/example.py), [population](inputs/population.json) |
 | Plotly comparison | [controller](plotly/controller.mjs) | [Python](plotly/python.py), [JavaScript](plotly/javascript.js), saved steps in config.json |
 | SQLRooms | [React component](sqlrooms/PopulationRoom.jsx) | [table initialisation and checks](sqlrooms/controller.mjs), same population file |
@@ -14,6 +17,12 @@ Start with [placements.csv](placements.csv) for a readable inventory or [placeme
 | Smart Home & IoT | [controller](iot/controller.mjs) | [configuration](iot/config.json), 21 Python sources in examples/, [recorded outputs](iot/outputs.json) |
 
 Each unit has config.json and expected.json. Each placement has a separate fragment under its unit’s fragments/ folder. These files are readable implementation references. They may include the opening graphic and text already present in the topic. Use the relevant portion once. Map local fragment links through the unit and anchor pair to the correct page and section. Resolve images relative to the fragment. Scope repeated IDs and label associations per instance. Use the website’s normal resources and disclosures. Preserve language variants.
+
+## Responsive design and older controls
+
+For an isolated comparison, import mount from responsive/controller.mjs. Call mount(host, config, config.markup, styles) on an empty div, using parsed config.json and the text of simulator.css. Call the returned cleanup function before removing the div. The markup is also exported under fragments/. Use dimensions(inputs) for device calculations and expected.json for the initial readings. Adapt the controls and avoid duplicating the full article in production. The CSS is scoped for the reference simulator.
+
+Read [legacy bindings](legacy/README.md) independently of the placement list. These restore access to controls already in the reader.
 
 ## Ownership and loading
 
@@ -78,6 +87,7 @@ python -B quality-checks/build-review.py --check
 python -B quality-checks/verify-v320.py
 node quality-checks/verify-interactions.mjs
 python -B quality-checks/verify-interactions-browser.py
+python -B quality-checks/verify-portable.py
 ```
 
 The retained v320 check protects the earlier editorial placements while testing the current contract. Only the supplier regenerates outputs with build-review.py without --check. See SITEBUILDER.md for the full integration and repository rules.

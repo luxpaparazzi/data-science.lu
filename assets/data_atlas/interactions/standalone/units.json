@@ -1,0 +1,343 @@
+{
+  "bi-analyse": {
+    "owner": "Demo-Luxembourg-Population/analyse.html",
+    "title": "Building a reproducible BI pipeline",
+    "inputs": {
+      "viewCSS": "shared/viewCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "density-data": "units/bi-analyse/density-data.json"
+    },
+    "controller": null,
+    "markup": "units/bi-analyse/view.html",
+    "style": "units/bi-analyse/view.css",
+    "map": "density.mjs",
+    "mode": "analyse",
+    "dependencies": [
+      "density.mjs",
+      "density-math.mjs"
+    ]
+  },
+  "bi-compare-js": {
+    "owner": "Demo-Luxembourg-Population/compare-js.html",
+    "title": "Filtering and aggregation · Data-Science.lu",
+    "inputs": {
+      "snapshot": "units/bi-compare-js/snapshot.json",
+      "viewCSS": "shared/viewCSS.css",
+      "frameCSS": "shared/frameCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "density-data": "units/bi-compare-js/density-data.json"
+    },
+    "controller": "bi-compare.mjs",
+    "markup": "units/bi-compare-js/view.html",
+    "style": "units/bi-compare-js/view.css",
+    "map": "density.mjs",
+    "mode": "compare-js",
+    "dependencies": [
+      "bi-compare.mjs",
+      "density.mjs",
+      "density-math.mjs",
+      "bi-math.mjs"
+    ]
+  },
+  "bi-compare-parquet": {
+    "owner": "Demo-Luxembourg-Population/compare-parquet.html",
+    "title": "Filtering and aggregation · Data-Science.lu",
+    "inputs": {
+      "snapshot": "units/bi-compare-parquet/snapshot.parquet",
+      "viewCSS": "shared/viewCSS.css",
+      "frameCSS": "shared/frameCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "facts": "shared/facts.parquet",
+      "density-data": "units/bi-compare-parquet/density-data.json"
+    },
+    "controller": "bi-compare.mjs",
+    "markup": "units/bi-compare-parquet/view.html",
+    "style": "units/bi-compare-parquet/view.css",
+    "map": "density.mjs",
+    "mode": "compare-parquet",
+    "decoder": "Demo-Luxembourg-Population/vendor/reader.js",
+    "dependencies": [
+      "bi-compare.mjs",
+      "density.mjs",
+      "density-math.mjs",
+      "bi-math.mjs"
+    ]
+  },
+  "ml-analyse": {
+    "owner": "Demo-Luxembourg-Population/ds/analyse.html",
+    "title": "Machine learning pipeline with Python",
+    "inputs": {
+      "viewCSS": "shared/viewCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "density-data": "units/ml-analyse/density-data.json"
+    },
+    "controller": null,
+    "markup": "units/ml-analyse/view.html",
+    "style": "units/ml-analyse/view.css",
+    "map": "density.mjs",
+    "mode": "analyse",
+    "dependencies": [
+      "density.mjs",
+      "density-math.mjs"
+    ]
+  },
+  "ml-compare-js": {
+    "owner": "Demo-Luxembourg-Population/ds/compare-js.html",
+    "title": "Machine Learning & Forecasting",
+    "inputs": {
+      "summary": "units/ml-compare-js/summary.json",
+      "geometry": "units/ml-compare-js/geometry.json",
+      "places": "units/ml-compare-js/places.json",
+      "backtest": "units/ml-compare-js/backtest.json",
+      "viewCSS": "shared/viewCSS.css",
+      "frameCSS": "shared/frameCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "density-data": "units/ml-compare-js/density-data.json"
+    },
+    "controller": "ml-compare-js.mjs",
+    "markup": "units/ml-compare-js/view.html",
+    "style": "units/ml-compare-js/view.css",
+    "map": "density.mjs",
+    "mode": "compare-js",
+    "dependencies": [
+      "ml-compare-js.mjs",
+      "density.mjs",
+      "density-math.mjs",
+      "ml-math.mjs"
+    ]
+  },
+  "ml-compare-parquet": {
+    "owner": "Demo-Luxembourg-Population/ds/compare-parquet.html",
+    "title": "Machine Learning & Forecasting",
+    "inputs": {
+      "summary": "units/ml-compare-parquet/summary.json",
+      "geometry": "units/ml-compare-parquet/geometry.json",
+      "places": "units/ml-compare-parquet/places.parquet",
+      "backtest": "units/ml-compare-parquet/backtest.parquet",
+      "viewCSS": "shared/viewCSS.css",
+      "frameCSS": "shared/frameCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "facts": "shared/facts.parquet",
+      "density-data": "units/ml-compare-parquet/density-data.json"
+    },
+    "controller": "ml-compare-js.mjs",
+    "markup": "units/ml-compare-parquet/view.html",
+    "style": "units/ml-compare-parquet/view.css",
+    "map": "density.mjs",
+    "mode": "compare-parquet",
+    "decoder": "Demo-Luxembourg-Population/vendor/reader.js",
+    "dependencies": [
+      "ml-compare-js.mjs",
+      "density.mjs",
+      "density-math.mjs",
+      "ml-math.mjs"
+    ]
+  },
+  "ml-explore": {
+    "owner": "Demo-Luxembourg-Population/ds/explore.html",
+    "title": "Machine Learning & Forecasting",
+    "inputs": {
+      "summary": "units/ml-explore/summary.json",
+      "geometry": "units/ml-explore/geometry.json",
+      "directory": "units/ml-explore/directory.json",
+      "viewCSS": "shared/viewCSS.css",
+      "frameCSS": "shared/frameCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "density-data": "units/ml-explore/density-data.json",
+      "saved-map": "units/ml-explore/saved-map.html",
+      "saved-panel": "units/ml-explore/saved-panel.html",
+      "saved-css": "units/ml-explore/saved-css.css",
+      "queries": "shared/queries.json"
+    },
+    "controller": "ml-explore.mjs",
+    "markup": "units/ml-explore/view.html",
+    "style": "units/ml-explore/view.css",
+    "map": "density.mjs",
+    "mode": "explore",
+    "onActivation": [
+      "sql.mjs",
+      "Demo-Luxembourg-Population/load-engine.js",
+      "Demo-Luxembourg-Population/vendor/",
+      "Demo-Luxembourg-Population/data/density/facts.parquet",
+      "Demo-Luxembourg-Population/ds/places.parquet",
+      "Demo-Luxembourg-Population/ds/backtest.parquet"
+    ],
+    "dependencies": [
+      "ml-explore.mjs",
+      "density.mjs",
+      "density-math.mjs",
+      "saved.mjs"
+    ]
+  },
+  "ml-population-dashboard": {
+    "owner": "Demo-Luxembourg-Population/ds/population-dashboard.html",
+    "title": "Luxembourg municipal indicators",
+    "inputs": {
+      "viewCSS": "shared/viewCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "density-data": "units/ml-population-dashboard/density-data.json"
+    },
+    "controller": null,
+    "markup": "units/ml-population-dashboard/view.html",
+    "map": "density.mjs",
+    "mode": "population-dashboard",
+    "dependencies": [
+      "density.mjs",
+      "density-math.mjs"
+    ]
+  },
+  "ml-present": {
+    "owner": "Demo-Luxembourg-Population/ds/present.html",
+    "title": "Machine Learning & Forecasting",
+    "inputs": {
+      "summary": "units/ml-present/summary.json",
+      "geometry": "units/ml-present/geometry.json",
+      "published": "units/ml-present/published.json",
+      "places": "units/ml-present/places.json",
+      "backtest": "units/ml-present/backtest.json",
+      "viewCSS": "shared/viewCSS.css",
+      "frameCSS": "shared/frameCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "density-data": "units/ml-present/density-data.json"
+    },
+    "controller": "ml-present.mjs",
+    "markup": "units/ml-present/view.html",
+    "style": "units/ml-present/view.css",
+    "map": "density.mjs",
+    "mode": "present",
+    "dependencies": [
+      "ml-present.mjs",
+      "density.mjs",
+      "density-math.mjs"
+    ],
+    "editor": "editor.mjs"
+  },
+  "bi-explore": {
+    "owner": "Demo-Luxembourg-Population/explore.html",
+    "title": "SQL analytics · DuckDB-Wasm",
+    "inputs": {
+      "viewCSS": "shared/viewCSS.css",
+      "frameCSS": "shared/frameCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "density-data": "units/bi-explore/density-data.json",
+      "saved-map": "units/bi-explore/saved-map.html",
+      "saved-panel": "units/bi-explore/saved-panel.html",
+      "saved-css": "units/bi-explore/saved-css.css",
+      "queries": "shared/queries.json"
+    },
+    "controller": "bi-explore.mjs",
+    "markup": "units/bi-explore/view.html",
+    "style": "units/bi-explore/view.css",
+    "map": "density.mjs",
+    "mode": "explore",
+    "onActivation": [
+      "sql.mjs",
+      "Demo-Luxembourg-Population/load-engine.js",
+      "Demo-Luxembourg-Population/vendor/",
+      "Demo-Luxembourg-Population/data/density/facts.parquet",
+      "Demo-Luxembourg-Population/data/population.parquet"
+    ],
+    "dependencies": [
+      "bi-explore.mjs",
+      "density.mjs",
+      "density-math.mjs",
+      "saved.mjs"
+    ]
+  },
+  "bi-population-dashboard": {
+    "owner": "Demo-Luxembourg-Population/population-dashboard.html",
+    "title": "Luxembourg municipal indicators",
+    "inputs": {
+      "viewCSS": "shared/viewCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "density-data": "units/bi-population-dashboard/density-data.json"
+    },
+    "controller": null,
+    "markup": "units/bi-population-dashboard/view.html",
+    "map": "density.mjs",
+    "mode": "population-dashboard",
+    "dependencies": [
+      "density.mjs",
+      "density-math.mjs"
+    ]
+  },
+  "bi-present": {
+    "owner": "Demo-Luxembourg-Population/present.html",
+    "title": "Interactive Dashboards & Reporting",
+    "inputs": {
+      "viewCSS": "shared/viewCSS.css",
+      "frameCSS": "shared/frameCSS.css",
+      "viewHTML": "shared/viewHTML.html",
+      "density-data": "units/bi-present/density-data.json",
+      "snapshot": "units/bi-present/snapshot.json"
+    },
+    "controller": "bi-present.mjs",
+    "markup": "units/bi-present/view.html",
+    "style": "units/bi-present/view.css",
+    "map": "density.mjs",
+    "mode": "present",
+    "dependencies": [
+      "bi-present.mjs",
+      "density.mjs",
+      "density-math.mjs"
+    ],
+    "editor": "editor.mjs"
+  },
+  "commuting-map": {
+    "owner": "demos/commuting-map/index.html",
+    "title": "Flow mapping · Demos",
+    "inputs": {
+      "demoSharing": "units/commuting-map/demoSharing.json",
+      "records": "units/commuting-map/records.json"
+    },
+    "controller": "../legacy/standalone/demos--commuting-map--index-0.mjs",
+    "markup": "units/commuting-map/view.html",
+    "style": "units/commuting-map/view.css",
+    "dependencies": [
+      "../legacy/standalone/demos--commuting-map--index-0.mjs"
+    ]
+  },
+  "compose-generator": {
+    "owner": "demos/compose-generator/index.html",
+    "title": "Generate a Docker Compose file · Demos",
+    "inputs": {
+      "demoSharing": "units/compose-generator/demoSharing.json"
+    },
+    "controller": "compose-generator.mjs",
+    "markup": "units/compose-generator/view.html",
+    "style": "units/compose-generator/view.css",
+    "dependencies": [
+      "compose-generator.mjs",
+      "download.mjs"
+    ]
+  },
+  "directional-flows": {
+    "owner": "demos/directional-flows/index.html",
+    "title": "Explore directional flows with SVG · Demos",
+    "inputs": {
+      "demoSharing": "units/directional-flows/demoSharing.json",
+      "routes": "units/directional-flows/routes.json",
+      "places": "units/directional-flows/places.json"
+    },
+    "controller": "directional-flows.mjs",
+    "markup": "units/directional-flows/view.html",
+    "style": "units/directional-flows/view.css",
+    "dependencies": [
+      "directional-flows.mjs",
+      "download.mjs"
+    ]
+  },
+  "weather": {
+    "owner": "worked-examples/weather.html",
+    "title": "Luxembourg Weather Analytics • Data Atlas",
+    "inputs": {
+      "records": "units/weather/records.json"
+    },
+    "controller": "../legacy/standalone/worked-examples--weather-0.mjs",
+    "markup": "units/weather/view.html",
+    "style": "units/weather/view.css",
+    "dependencies": [
+      "../legacy/standalone/worked-examples--weather-0.mjs"
+    ]
+  }
+}

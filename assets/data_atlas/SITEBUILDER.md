@@ -1,20 +1,57 @@
-# Data Atlas integration · schema 56
+# Data Atlas integration · schema 57
 
-## v325 navigation · 31.12.2026
+## v325 integration · 31.12.2026
 
-Read and update the website repository’s own AGENTS.md and navigation tests. Retain site-specific corrections, localisations, production components and the standalone runtime. This is a navigation-only change. The 266 page IDs, reading order, article titles, canonical URLs, publication history, SVG metadata, blog and IndexNow eligibility are unchanged.
+This section takes precedence over earlier integration notes for changed subjects. Start with the website repository’s AGENTS.md. Keep its host-specific corrections, templates, styles, runtime policies and independent content. The supplier’s AGENTS.md stays within the Atlas package. Update the host manual and tests for the reusable rules. The sitebuilder owns the production implementation.
 
-Use atlas-content.json as the authority for header links, sidebar, section ownership, search and breadcrumbs. Compare with index.html and atlas-reader.js in this package. Generate the same paths on first load, reload and client navigation.
+### Scope and navigation
 
-- Use the first target of each site_atlas_menu entry for its header link. Introduction & History remains distinct from the full sidebar category label. Retain the short JS for dataviz header label.
-- Insert the optional chapter navigation_group_overview before its chapter at the category boundary. Data Disciplines starts with Overview after all five Example Projects. No numeric chapter offsets. Honour include_landing_in_list on Example Projects so Luxembourg Population appears first, followed by the four other projects.
-- Resolve every tools_navigation entry. The children list specifies sibling order. A listed landing owns only its unlisted topic children and its own section links. Never nest all Frameworks, Hugging Face or IoT pages under the first article. Retain SQL lessons and the DuckDB sections. Under Browser analytics show Flow maps & Flowmap City followed by Analytical workspaces with SQLRooms.
-- In the sidebar, child label overrides menu_title, which overrides name. Smart Home & IoT and JS for Data Visualisation both start with Introduction. Keep the Git recap identifiable within DevOps. Group labels may link to the first child. Give only the child the current state. Preserve separate expand controls, keyboard access and descriptive localised labels.
-- Include all 52 menu-labelled implementation and DuckDB sections beneath the correct page. Check Responsive design, Wearables, Web & API Data Import and each IoT page. Keep all existing deep links. Deduplicate search by resolved page and fragment, preserve matching sections and avoid repeating group headings as results.
+The complete index.html has 294 reading destinations. connected-v3.html is the approved 45-topic comparison with all 214 indexed examples. It is an offline reference, with optional online links. Keep it and the preview machinery outside the published routes and search index. Use atlas-content.json as the source for publication. The 45 records include 28 new IDs and 17 existing IDs. The full Frameworks recap is one additional synchronised record. The 266 preceding destinations still exist.
 
-Run python -B quality-checks/verify-navigation.py --browser in the supplier package. Check production output separately across breakpoints, keyboard navigation, forward/back and direct visits. Report host rule changes and any outstanding differences. Do not copy the supplier AGENTS.md into the website repository.
+Use reading_order for the complete reader, chapter groups for the tree, site_atlas_menu, site_tools_menu and tools_navigation for navigation. Preserve the other menu branches and direct links. Data Engineering now includes Data Channels before Pipelines and distributed processing. The latter gains Data ingestion and recovery and Message delivery and deduplication. Retain import_sdmx at its original URL within Data Channels. The general Python article web_api_data_import and its deep links remain available.
 
-## Retained v324 runtime
+MCP follows HTTP & REST. Link to it from generative_overview. Keep the publish–subscribe article under mqtt, including Mosquitto, Paho, the collector and the comparison between retained state and replay. Place responsive_svg after dashboard_apps and keep html_css_frameworks#responsive-design. The combined Frameworks comparison belongs to visualisation_frameworks, with the existing eight-page sequence and separate visualisation_frameworks_recap preserved. Keep all nine toolkits and all nine components. Resolve fw-recap to the full recap on the public site.
+
+Python for Data Acquisition and the three Python articles are consecutive within Python. Hardware & Embedded Systems comes before Smart Home & IoT in Tools. Raspberry Pi retains raspberry_pi under Hardware. The six remaining Smart Home pages retain their routes. Keep project_luxembourg_population with the other example projects. The narrow preview menu is never the global menu.
+
+### Catalogue contract
+
+Read the canonical records directly from root_pages and chapters. The added connected_chapters.order lists the 45 canonical IDs. groups uses local keys for the comparison, routes resolves them, and targets maps local fragment IDs to topic and optional anchor. An empty anchor means the topic opening. The source order of the filtered preview is independent of the complete Atlas order. Keep connected_chapters.supporting_topics separate. New topic IDs are listed under new_topics. The crosswalk in release-history/v325-routes.csv is generated evidence.
+
+On each of those 45 records the connected object carries the approved article revision. Prefer this selection for the matching passages, retaining unrelated native sections, legacy anchors, examples and tools. Do not append two versions of an introduction or draw an opening figure twice. Use name, sub, strip and paragraphs, then bridge, any applicable implementation_sections, examples and references in context. A comparison replaces the opening in the filtered view and alternate names the retained earlier illustration. path and portrait can name SVG files or the existing portrait descriptor. infographic and article carry the dedicated MCP and SVG blocks. When the connected article does not specify a field, keep the corresponding canonical field.
+
+The connected paragraphs use ordinary anchors and existing [local-key|visible phrase] references. Resolve them and SVG links in the context of their source. Keep internal links descriptive. External links remain visibly external. connected.links records the relationship and its intended target. For native code resolve snippets[].native_id against examples and example_boxes. A local code fragment can differ from the native example_anchor, especially for code reused from the Python import page. Preserve both routes. Framework anchors have their own namespace, including the comparison’s local recap. A topic URL must remain stable when its menu parent changes.
+
+connected_chapters.examples and examples_by_topic give the complete preview index with owner keys, language, origin and local flags. inputs contains the saved base64 inputs. interaction.templates, interaction.config, legacy_sections, legacy_media and legacy provide the embedded cases. Preserve the full v324 article and standalone unit bindings, including 61 placements and all 16 standalone apps. The comparison adds no replacement for those contracts. Reuse the packaged controllers wherever available. The framework comparison stores the 81 source and output entries under connected.bundle.data.components, with example_index, logic and associated data. The preview adapter maps components back to the renderer’s examples key. The MCP and SVG records supply interaction, example_index and the local rendering definitions. Treat these as review behaviour. No production page should parse the preview, execute unreviewed content or make requests to equipment on load.
+
+### Acceptance
+
+Compare index.html and connected-v3.html at desktop, tablet and phone widths. Preserve the navy navigation, first-page links, continuous reading, responsive artwork, full-screen and copy controls, predictable keyboard focus and the selected topic through resize, Back, Forward and direct loading. Examples show code left and verified output right, with Setup above and a readable stacked mobile layout. Classes for local scripts, simulated responses and saved output must remain distinct. Code may depend on a local broker, authorised account or physical device. No secrets belong in the catalogue.
+
+Check overview → publish–subscribe → SQLite, a failed delivery → conflict handling, the MCP report → population and SVG, and the meter counter link → Home Assistant tariffs. A fragment inside a disclosure must bring its content into view. Test the framework grid and scale links, the responsive-design anchor, the growth tool’s five returned rows and chart, SVG sizing and the BI demo’s actual selected municipality, year and measure. Keep external readings and book links with the specific subject they explain. Each new supplementary subject has its own closed resources disclosure.
+
+Use the original dates for unaffected material. release-history/v325.csv records 46 editorial decisions. Preserve earlier creation dates and the existing publication state. Rebuild blog projections, metadata, canonical URLs, site search and sitemap according to host policy. Check the changed URL set before any normal IndexNow processing. Package preparation does not trigger publication or submission.
+
+### Supplier checks
+
+Run the following from the clean extracted directory. The archive comparison uses the original ZIP beside that directory. For the browser test set CHROMIUM to a compatible executable when Playwright has no bundled Chromium. Regenerating connected-v3.html uses Python 3, Beautiful Soup and Pygments. The runtime and preview assets are bundled.
+
+```text
+python -B quality-checks/verify-delivery.py --strict --archive ../data_atlas_v325.zip
+python -B metadata_release.py --previous ../data_atlas_v324.zip --review release-history/v325.csv
+python -B quality-checks/build-review.py --check
+python -B quality-checks/verify-render-contract.py
+python -B verify-examples.py
+python -B quality-checks/verify-connected.py --browser
+node quality-checks/verify-interactions.mjs
+node quality-checks/verify-standalone.mjs
+python -B quality-checks/verify-interactions-browser.py
+python -B quality-checks/verify-standalone.py
+```
+
+For regeneration in a separate working copy use python -B quality-checks/build-review.py and python -B quality-checks/connected/build.py. The release manifest refers to the delivered bytes. Do not run strict supplier inventory checks on a merged website tree. Stage standalone assets using python -B quality-checks/stage-standalone.py ../atlas-runtime-v325 in a fresh directory. Apply the compatibility requirements below. Run the website’s own build and regression suite and report any discrepancies before publication.
+
+## v324 integration · 31.12.2026
 
 Start with the website repository’s own AGENTS.md. Reconcile and update its reusable application rules and tests. Preserve local changes and the existing public routes. Keep this supplier manual separate. Report the resulting host rules and any differences.
 
@@ -58,7 +95,7 @@ The reusable sources are already extracted. No one-off extraction, parsing of re
 
 - Use atlas-content.json for all new reads, including menu generation, tests, search, sharing, print inputs and publication. The former filename was infographics.json. Only historical release comparisons should fall back to it. Read version 321 independently of schema 56. Do not copy the full catalogue, offline mirror, author tools, embedded templates or compiled review bundles into initial page responses.
 - Reconcile site_tools_menu, tools_navigation, Tools groups, reading_order and landing pages. Keep JS for dataviz followed by Frameworks for data visualisation (8 pages), Hugging Face (10 pages) and DevOps. Use the catalogue labels and targets for all navigation. Every new landing page counts as one of its chapter pages. Keep existing aliases. Include all 266 topics in navigation, search and sequential links.
-- The release_320 lists describe the preceding editorial changes. The earlier responsive design update belongs to v323. Compare against the actual deployed version for publication eligibility. Technical migration, menu edits and package version changes alone do not trigger blog, SEO date or IndexNow events. Do not issue notifications during preview or tests.
+- The release_320 lists describe the preceding editorial changes. For v323 use the editorial change above. Compare against the actual deployed version for publication eligibility. Technical migration, menu edits and package version changes alone do not trigger blog, SEO date or IndexNow events. Do not issue notifications during preview or tests.
 - Keep the Smart Home & IoT order in the catalogue. Review Sensor and IoT Data, Web & API Data Import, Time Series Preparation, Planning Data Collection, Wearables & Fitness Data and Batch, Streaming and Incremental Processing in place. Retain the existing examples, calculators and downloads.
 
 ### Reader behaviour
@@ -106,7 +143,7 @@ The host owns production layout. Reuse its shared width, spacing and type tokens
 
 ## Generation, menus and directories
 
-- Generate Quarto configuration first. Use site_atlas_menu and site_tools_menu in order. Compare actual labels and targets with both arrays. Apply every tools_navigation override to the Tools hierarchy in chapters. Preserve secondary navigation contrast and active states. Use reading_order, root_pages and chapters. Check project_order after history_of_data. Render each project once.
+- Generate Quarto configuration first. Use site_atlas_menu and site_tools_menu in order. Compare actual labels and targets with both arrays. Keep Tools hierarchy in chapters with tools_navigation overrides for Databases and JS. Preserve secondary navigation contrast and active states. Use reading_order, root_pages and chapters. Check project_order after history_of_data. Render each project once.
 - For each directory_pages entry read its collection key. Use overview_label and public_path for the overview, menu_title with name fallback for destinations, directory_description and optional dataset_note for cards, open_graph.image_path and open_graph.image_alt for thumbnails. Resolve builds_on, study_id and related_demos by ID. Keep supplied metadata, sharing and share state. Omit absent optional sections. Preserve order after publication filtering. Never generate entries from applied_project. Its eight stages, original indices and demo_role links remain independent of Example Projects.
 - Keep publication_status=private_evaluation available on localhost only. Until corresponding source and notices or a documented compliant rebuild are available, exclude the restricted Linux guest and route from all public outputs, including raw assets, menus, cards, feeds, metadata, sitemap and search. Render contextual link text without the restricted link. Keep the supplied original private. Preserve licences and notices. Test both eligibility sets and continue other delivery.
 - Use source_path for mounts and public_path for public navigation, canonicals and sharing. Rebase relative Atlas, directory and sample links, preserving fragments, queries, language prefixes, existing fallback and IDs. Keep the Data Exploration Tools route, /studies/luxembourg-population/ and Demo-Luxembourg-Population/ runtime assets. Preserve study methods and both related demos.

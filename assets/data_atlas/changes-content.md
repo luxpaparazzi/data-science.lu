@@ -2,7 +2,7 @@
 
 ## v325 · 31.12.2026
 
-Navigation only. Smart Home & IoT and JS for Data Visualisation use Introduction. The Git recap names Git. The header uses Introduction & History. Readers can find Data Disciplines / Overview, Luxembourg Population, Flow maps & Flowmap City and the previously omitted section links directly. No article, example, graphic or publication changes.
+Integrated the 45 connected subjects. Data Channels explains when changes can be observed, lost, repeated and replayed. MCP links a tool call to a Luxembourg population ranking. MQTT connects topic matching to a persistent collector. Revised the Python, hardware, pipeline, SVG, framework and Smart Home explanations, examples and contextual references. The full Frameworks recap now distinguishes intersection from resize. Kept all prior URLs and the eight Frameworks pages.
 
 ## v324 · 31.12.2026
 

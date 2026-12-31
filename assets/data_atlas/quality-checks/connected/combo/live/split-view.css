@@ -1,0 +1,22 @@
+.atlasSplit{min-width:0;max-width:100%;margin:.65rem 0;background:#f6fafb;color:#15394d;border:1px solid #d5e5e9;border-radius:8px;box-sizing:border-box}
+.atlasSplit .splitControls{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;padding:6px;background:#e8f3f5}
+.atlasSplit .splitControls button{font:600 13px/1.35 system-ui;color:#16455b;background:white;border:1px solid #aecbd1;padding:6px 10px;border-radius:5px;cursor:pointer}
+.atlasSplit .splitControls button:last-child{background:#154359;color:white}
+.atlasSplit .splitControls button:focus-visible,.atlasSplit .splitGrip:focus-visible{outline:3px solid #d59010;outline-offset:-2px}
+.atlasSplit .splitBody:not([hidden]){display:grid!important;grid-template-columns:minmax(0,var(--share,50fr)) 14px minmax(0,var(--rest,50fr))!important;gap:0!important;align-items:stretch!important;margin:0!important;padding:0!important;max-width:100%;min-width:0}
+.atlasSplit .splitBody>.paneSide{min-width:0!important;min-height:0;max-width:100%;overflow:auto;box-sizing:border-box;padding:.6rem;grid-row:auto!important;grid-column:auto!important}
+.atlasSplit .splitBody>.paneSide[hidden],.atlasSplit .splitBody>[hidden]{display:none!important}
+.atlasSplit .splitGrip{cursor:col-resize;touch-action:none;background:linear-gradient(90deg,transparent 42%,#549397 42% 58%,transparent 58%);display:flex;align-items:center;justify-content:center;min-height:44px}
+.atlasSplit .splitGrip:after{content:'';border-radius:8px;width:7px;height:40px;background:#16736e}
+.atlasSplit[data-vertical] .splitBody:not([hidden]){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,var(--share,50fr)) 20px minmax(0,var(--rest,50fr))!important;height:clamp(460px,78dvh,850px)!important}
+.atlasSplit[data-vertical] .splitGrip{min-height:0;cursor:row-resize;background:linear-gradient(transparent 46%,#549397 46% 54%,transparent 54%)}
+.atlasSplit[data-vertical] .splitGrip:after{width:44px;height:7px}
+.atlasSplit[data-only] .splitBody:not([hidden]){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important}
+.atlasSplit[data-only=code] .paneOutput,.atlasSplit[data-only=result] .paneCode,.atlasSplit[data-only] .splitGrip{display:none!important}
+.atlasSplit[data-full]{position:fixed!important;inset:0!important;margin:0!important;z-index:2147483645;width:100vw!important;height:100dvh!important;max-width:none!important;display:flex;flex-direction:column;overflow:auto;border:0;border-radius:0}
+.atlasSplit[data-full] .splitBody:not([hidden]){flex:1;min-height:0;height:0!important}
+.atlasSplit .paneOutput img{max-width:100%;height:auto}
+.atlasSplit .paneSide pre{white-space:pre;overflow:auto}
+.atlasSplit .splitBody>.snippet.withFigure{display:block!important}
+.atlasSplit[data-full] textarea{max-height:80vh}
+.atlasSplit[hidden]{display:none!important}

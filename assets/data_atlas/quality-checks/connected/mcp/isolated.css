@@ -1,0 +1,75 @@
+#content #mcp .mcpDiagram{margin:1rem auto .3rem;padding:0 1.2rem;max-width:68rem;container-type:inline-size}
+#mcp .flow{display:grid;grid-template-columns:1.16fr .39fr 1.1fr .65fr 1.18fr;align-items:center;gap:.62rem;font-size:1rem;line-height:1.4}
+#mcp .flowNode{padding:.95rem;background:#edf4f7;border-radius:.7rem;align-self:stretch}
+#mcp .flowNode:last-child{background:#e2f5ee}
+#mcp .flowNode>b{font-size:1.05rem}
+#mcp .flowNode p{font-size:.94rem;margin:.5rem 0}
+#mcp .flow strong,#mcp .flow .trigger{display:flex;align-items:center;gap:.54rem;padding:.38rem .48rem;margin-top:.54rem;border-radius:.4rem;background:white;font-size:.94rem}
+#mcp .flow strong{justify-content:center;color:#006e68}
+#mcp .flow svg{height:1.75rem;width:1.75rem;flex:none;stroke:#006e68;stroke-width:2.5;fill:none}
+#mcp .bridge,#mcp .arrow{text-align:center;color:#006e68;font-size:.9rem;font-weight:600;line-height:1.65}
+#mcp .bridge div{white-space:nowrap}
+#mcp .flow i{font-style:normal;font-size:1.32rem;vertical-align:middle}
+#mcp .arrow i{display:block}
+#mcp figcaption,#content #mcp p.note{font-size:.91rem;line-height:1.5;color:#3b5b6d;margin:.75rem 0}
+#content #mcp .mcpReport>.setup{margin:.5rem 0}
+#content #mcp .topic-explanation .setup>summary{font-size:.87rem;background:#edf4f8;color:#163d55;padding:.45rem .7rem}
+#content #mcp .toolFilters{display:flex;align-items:end;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+#content #mcp .toolFilters label{display:grid;gap:.2rem;font-size:.85rem;font-weight:600;max-width:100%;margin:0;min-width:0}
+#content #mcp .toolFilters label:first-child{width:100%}
+#content #mcp .toolFilters select,#content #mcp .toolFilters button{font:inherit;font-size:.87rem;border:1px solid #9bbac6;border-radius:.35rem;color:#153a51;background:white;min-width:0;max-width:100%;min-height:2.25rem;padding:0 .55rem}
+#content #mcp .toolFilters button{background:#006e68;border-color:#006e68;color:white;font-weight:600}
+#content #mcp .paneSide{container-type:inline-size;overflow-wrap:anywhere;line-height:1.46}
+#content #mcp .paneOutput{background:white}
+#content #mcp .chart p{font-size:.92rem}
+#content #mcp #out{padding:.45rem 0;margin:.65rem 0}
+#content #mcp #period{color:#193d55;font-size:.95rem}
+#content #mcp #bars .row{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:.5rem;align-items:center;margin:.67rem 0;font-size:.92rem;line-height:1.33;--bs-gutter-x:0;--bs-gutter-y:0}
+#content #mcp #bars .row>*{padding:0;margin:0;max-width:none;min-width:0;width:auto}
+#content #mcp #bars .row .bar{display:block;background:#00786f;height:.8rem;border-radius:.14rem;min-height:0}
+#content #mcp #bars .row .value{text-align:right;font-variant-numeric:tabular-nums}
+#content #mcp #bars .row:nth-child(2) .bar{background:#163b54}
+#content #mcp #bars .row:nth-child(2) .place{font-weight:bold}
+#content #mcp #trace{border-left:.25rem solid #163b54;padding-left:.8rem;margin:1rem 0}
+#content #mcp #trace p{margin:.3rem 0}
+#content #mcp .tabs{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.6rem}
+#content #mcp .tabs button{background:white;border:1px solid #7796a6;padding:.42rem .6rem;border-radius:.35rem;color:#153952;font:600 .85rem/1.35 system-ui}
+#content #mcp .tabs [aria-pressed=true]{background:#006e68;color:white}
+#content #mcp .cap{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;background:#dcebf3;padding:.45rem .65rem;border-radius:.4rem .4rem 0 0;color:#153952;font-size:.88rem}
+#content #mcp [data-copy]{font:600 .79rem/1.4 system-ui;color:#153952;background:white;border:1px solid #98b3c2;padding:.25rem .55rem;border-radius:.3rem}
+#content #mcp .topic-explanation pre{font:.83rem/1.46 'Liberation Mono',Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;padding:.7rem;background:#f4f8fa;color:#133751;max-width:100%;margin:.3rem 0 .65rem}
+#content #mcp .cap+pre{margin-top:0;border-radius:0 0 .4rem .4rem}
+#content #mcp :is(#call,#dataset,#mcp-request,#response){background:#112f43;color:#f4fbff;white-space:pre-wrap;margin:0 0 .7rem}
+#content #mcp #messages pre{font-size:.79rem;line-height:1.38}
+#content #mcp #response mark{background:#bce6fa;color:#091f32;border-radius:.14rem}
+#content #mcp :is(#dataset,#call){max-height:17rem;overflow:auto}
+#content #mcp .mcpLocal .splitBody{max-height:68dvh}
+#content #mcp .mcpReport .splitBody{max-height:76dvh}
+#content #mcp .atlasSplit[data-vertical] .splitBody{height:clamp(34rem,84dvh,59rem)!important;max-height:none}
+#content #mcp .atlasSplit[data-full] .splitBody{max-height:none;height:auto!important}
+#content.narrow #mcp .flow{grid-template-columns:100%;gap:.3rem}
+#content.narrow #mcp .flowNode{text-align:center;padding:.7rem}
+#content.narrow #mcp .flowNode .trigger{justify-content:center}
+#content.narrow #mcp .bridge{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:.3rem}
+#content.narrow #mcp .bridge b{width:100%}
+#content.narrow #mcp .flow i{display:inline-block;transform:rotate(90deg)}
+@container(max-width:25rem){
+ #content #mcp #bars .row{grid-template-columns:1fr auto;gap:.17rem}
+ #content #mcp #bars .row .bar{grid-area:2/1/3/3}
+ #content #mcp #bars .row .value{grid-area:1/2}
+}
+@container(max-width:49rem){
+ #content #mcp .flow{grid-template-columns:100%;gap:.3rem}
+ #content #mcp .flowNode{text-align:center;padding:.7rem}
+ #content #mcp .flowNode .trigger{justify-content:center}
+ #content #mcp .bridge{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:.3rem}
+ #content #mcp .bridge b{width:100%}
+ #content #mcp .flow i{display:inline-block;transform:rotate(90deg)}
+}
+@media(max-width:42rem){#content #mcp .mcpDiagram{padding:0 .8rem}}
+@media(max-width:27rem){
+ #quarto-header .navbar[lang="en"] .navbar-nav.me-auto{flex-wrap:nowrap;justify-content:space-between}
+ #quarto-header .navbar[lang="en"] .navbar-nav.me-auto>.nav-item{flex:1 0 auto;min-width:0}
+ #quarto-header .navbar[lang="en"] .navbar-nav.me-auto>.nav-item>.nav-link{padding-inline:.18rem!important}
+}
+#content #mcp .mcpLocal pre.source{font-size:.8rem;white-space:pre;overflow-x:auto;overflow-wrap:normal}

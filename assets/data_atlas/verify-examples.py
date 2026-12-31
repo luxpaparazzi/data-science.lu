@@ -47,7 +47,7 @@ def verify_python(example, label, queries):
     setup = example.get("setup", "")
     main = example["code"]
     tree = ast.parse(setup + "\n\n" + main, filename=label)
-    compile(tree, label, "exec")
+    compile(tree, label, "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT if example.get("top_level_await") else 0)
     if not example.get("teaches_import"):
         for node in ast.walk(ast.parse(main)):
             require(not isinstance(node, (ast.Import, ast.ImportFrom)), label,

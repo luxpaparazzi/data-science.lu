@@ -12,7 +12,7 @@ def topics(v):
         else:
             for item in v.values(): yield from topics(item)
 pages={v['id']:v for v in topics([c['root_pages'],c['chapters']])}
-assert set(pages)==set(c['reading_order']) and len(pages)==len(c['reading_order'])==266
+assert set(pages)==set(c['reading_order']) and len(pages)==len(c['reading_order'])==294
 assert not pages['data_disciplines']['examples'] and not pages['data_disciplines']['example_boxes']
 assert [k for k,p in pages.items() for e in p.get('examples',[]) if e['id']=='calc-1']==['project_healthcare']
 assert len(c['workflow_map']['stage_definitions'])==9

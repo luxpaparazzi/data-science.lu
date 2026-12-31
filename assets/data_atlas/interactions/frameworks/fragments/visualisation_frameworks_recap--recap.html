@@ -1,34 +1,7 @@
-<section>
-<h2 id="recap">Recap of Frameworks for data visualisation and new adventures</h2>
-<section class="chapterEnd">
-<h3>Chapter recap</h3>
-<p>Choose a <a href="#compare">UI tool</a> for consistent structure, a chart library for visual encoding and a <a href="#stack">reporting framework</a> when outputs share state. A responsive grid can move panels. A linked report also needs rules that decide which records each panel displays.</p>
-<details id="formula">
-<summary>Formula recap</summary>
-<div id="equations"></div></details>
-<h3>Explore other Atlas chapters and Demos</h3>
-<p><a href="https://www.data-science.lu/data-atlas/interactive_visualization/">Interactive Visualization</a> distinguishes filtering from highlighting. In the <a href="https://www.data-science.lu/demos/business_intelligence/">Luxembourg Population BI demo</a>, compare the map and municipal ranking after changing a filter. Check whether both views still refer to the same selection.</p>
-<h3>Subjects not currently covered in the DataAtlas</h3>
-<h4>Concepts</h4>
-<p>A panel can be narrow even when the browser is wide. A layout based only on the browser width may give that panel too many columns.</p>
-<h5>CSS container queries</h5>
-<p>A container query tests the space available inside a parent element. The same card can therefore use a compact layout in a sidebar and a wider layout in the report body.</p>
-<details>
-<summary>External resources</summary>
-<div class="resourceGrid">
-<section>
-<h3>Readings</h3>
-<small>Free</small><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries">CSS container queries · MDN</a>
-<p>Start with the size query to see which element supplies the width.</p></section></div></details>
-<h4>Methods and applications</h4>
-<p>A chart can need a redraw after a panel changes size. A browser window resize alone misses changes caused by opening a sidebar or moving a divider.</p>
-<h5>Observing an element with ResizeObserver</h5>
-<p>The browser can call a function whenever an observed element changes size. The function can pass the new dimensions to a chart renderer so that it recalculates the axes and marks.</p>
-<details>
-<summary>External resources</summary>
-<div class="resourceGrid">
-<section>
-<h3>Readings</h3>
-<small>Free</small><a href="https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver">ResizeObserver · MDN</a>
-<p>See how to observe an element and read its updated dimensions.</p></section></div></details></section>
-</section>
+<section><h2 id="recap">Recap of Frameworks for data visualisation and new adventures</h2><section class="chapterEnd"><h3>Chapter recap</h3><p>A <a href="#compare">UI toolkit</a> arranges elements. A chart library encodes data as marks. A <a href="#stack">reporting framework</a> can coordinate selections across views. A grid moves panels when the space changes. A chart inside a panel may also need to redraw its axes.</p><details id="formula"><summary>Formula recap</summary><div id="equations"></div></details>
+<h3>Explore other Atlas chapters and Demos</h3><p><a href="#responsive_svg">Responsive SVG</a> shows how a container query can change a chart layout when the panel narrows. <a href="https://www.data-science.lu/data-atlas/interactive_visualization/">Interactive Visualization</a> distinguishes filtering from highlighting.</p><p>In the <a href="https://www.data-science.lu/demos/business_intelligence/?lens=density&amp;focusPlace=0204&amp;focusYear=2026#compare-js">Luxembourg Population BI demo</a>, the map and ranking represent the same selection. Changing the measure from population to density changes the ordering even when the selected year stays fixed.</p>
+<h3>Subjects not currently covered in the DataAtlas</h3><h4>Concepts</h4><p>A dashboard panel can be present in the document while remaining outside the visible area. That distinction matters when many charts share a page.</p>
+<h5 id="intersection">Visibility and intersection</h5><p>An intersection observer reports when a panel crosses a visibility threshold relative to a viewport or scrolling region. A report can delay drawing an expensive chart until its panel approaches the visible area. A panel can move into view without changing size.</p>
+<details><summary>External resources</summary><p>Readings · Free　<a href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API">MDN — Intersection Observer API</a> explains how the root and threshold control notifications.</p></details>
+<h4>Methods and applications</h4><p>Opening a sidebar changes the space inside a report even when the browser window stays the same size.</p>
+<h5 id="resize-observer">Observing an element with ResizeObserver</h5><p>A resize observer can report the new dimensions of the chart container. The renderer then recalculates its axes and marks. If drawing also changes the measured container, the observer can fire again. A stable parent and a check for unchanged dimensions prevent redundant redraws.</p><details><summary>External resources</summary><p>Readings · Free　<a href="https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver">MDN — ResizeObserver</a> explains size notifications and how to avoid repeated resizing.</p></details></section></section>

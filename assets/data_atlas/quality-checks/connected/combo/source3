@@ -1,0 +1,156 @@
+#iot-routes .rt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.7rem;
+  align-items: end;
+  margin: 0.85rem 0 0.45rem;
+}
+#iot-routes .rt-controls label {
+  display: grid;
+  flex: 1 1 11rem;
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 650;
+  gap: 0.25rem;
+  color: #15394f;
+}
+#iot-routes .rt-controls :is(select, input) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 2.5rem;
+  padding: 0 0.45rem;
+  color: #17384e;
+  background: white;
+  border: 1px solid #728e9e;
+  border-radius: 0.32rem;
+  font:
+    normal 0.94rem/1.35 Arial,
+    sans-serif;
+}
+#iot-routes .rt-controls button {
+  min-height: 2.5rem;
+}
+#iot-routes table {
+  width: 100%;
+  border-spacing: 0.25rem;
+  table-layout: fixed;
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.35;
+  color: #193e54;
+}
+#iot-routes :is(th, td) {
+  padding: 0;
+  text-align: left;
+  border: 0;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+#iot-routes th {
+  padding: 0.4rem;
+  border-radius: 0.2rem;
+  background: #e6eff6;
+  font-weight: 650;
+}
+#iot-routes table button {
+  font:
+    600 0.85rem/1.25 Arial,
+    sans-serif;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  display: block;
+  min-height: 3.05rem;
+  padding: 0.38rem 0.25rem;
+  border-radius: 0.25rem;
+  background: #e4f4f1;
+  color: #075650;
+  border: 1px solid #a6d3cf;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#iot-routes table .rt-check {
+  background: #fff2da;
+  border-color: #e4c28a;
+  color: #714007;
+}
+#iot-routes table .rt-bridge {
+  background: #f2f3f6;
+  border-color: #c3ced4;
+  color: #344e62;
+}
+#iot-routes table button:hover {
+  border-color: #15394f;
+  text-decoration: underline;
+}
+#iot-routes table button[aria-expanded="true"] {
+  background: #15394f;
+  color: white;
+  border-color: #15394f;
+}
+#iot-routes table button span {
+  display: none;
+}
+#iot-routes .rt-notes td {
+  background: white;
+  padding: 0.7rem 0.85rem;
+  border-left: 0.23rem solid #067669;
+  line-height: 1.5;
+}
+#iot-routes .rt-notes strong {
+  color: #075b56;
+  font-size: 0.96rem;
+}
+#iot-routes .rt-notes dl {
+  margin: 0.5rem 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.3fr;
+  gap: 0.85rem;
+  font-size: 0.9rem;
+}
+#iot-routes .rt-notes dt {
+  font-weight: 680;
+  color: #15394f;
+}
+#iot-routes .rt-notes dd {
+  margin: 0.12rem 0 0;
+}
+@media (max-width: 46rem) {
+  #iot-routes table,
+  #iot-routes tbody,
+  #iot-routes .rt-notes,
+  #iot-routes .rt-notes td {
+    display: block;
+  }
+  #iot-routes thead {
+    display: none;
+  }
+  #iot-routes .rt-values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9.7rem, 100%), 1fr));
+    gap: 0.34rem;
+    margin: 0.5rem 0 0.36rem;
+  }
+  #iot-routes .rt-values th {
+    grid-column: 1/-1;
+  }
+  #iot-routes .rt-values td {
+    display: flex;
+  }
+  #iot-routes table button span {
+    display: block;
+    font-weight: 400;
+    font-size: 0.81rem;
+    margin-bottom: 0.3rem;
+  }
+  #iot-routes .rt-notes dl {
+    display: block;
+  }
+  #iot-routes .rt-notes dt {
+    margin-top: 0.55rem;
+  }
+}
+#iot-routes [hidden] {
+  display: none !important;
+}

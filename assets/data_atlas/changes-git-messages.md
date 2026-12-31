@@ -2,9 +2,11 @@
 
 ## v325 · 31.12.2026
 
-- Correct Atlas navigation, group landings and section ownership
-- Align header, sidebar, breadcrumbs and unique search results
-- Cover all chapters and named sections in navigation regression tests
+- feat(atlas): integrate 45 connected subjects and add 28 canonical routes
+- feat(navigation): group communication and hardware topics while preserving bookmarks
+- content(atlas): connect MQTT, MCP, pipeline recovery, responsive charts and population reports
+- fix(recaps): align framework and IoT exploration with subject-specific readings
+- test(atlas): verify schema 57, artwork, offline runtime and connected deep links
 
 ## v324 · 31.12.2026
 

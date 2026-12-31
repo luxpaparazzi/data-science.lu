@@ -10,12 +10,15 @@ const python = process.env.PYTHON ?? "python";
 const wrapper = path.join(repository, "atlas", "run-supplier-check.py");
 
 const checks = [
+  // The supplied ZIP sits beside the extracted package as assets/data_atlas.zip.
+  ["verify-delivery --strict", python, ["-B", wrapper, "verify-delivery.py", "--strict", "--archive", "../data_atlas.zip"]],
   ["build-review --check", python, ["-B", wrapper, "build-review.py", "--check"]],
-  ["verify-delivery", python, ["-B", wrapper, "verify-delivery.py"]],
+  ["verify-render-contract", python, ["-B", wrapper, "verify-render-contract.py"]],
+  ["verify-examples", python, ["-B", wrapper, "verify-examples.py"]],
+  ["verify-connected --browser", python, ["-B", wrapper, "verify-connected.py", "--browser"]],
   ["verify-v320", python, ["-B", wrapper, "verify-v320.py"]],
   ["verify-interactions.mjs", "node", ["quality-checks/verify-interactions.mjs"]],
   ["verify-standalone.mjs", "node", ["quality-checks/verify-standalone.mjs"]],
-  ["verify-navigation --browser", python, ["-B", wrapper, "verify-navigation.py", "--browser"]],
   ["verify-interactions-browser", python, ["-B", wrapper, "verify-interactions-browser.py"]],
   ["verify-portable", python, ["-B", wrapper, "verify-portable.py"]],
   ["stage-standalone", python, ["-B", wrapper, "stage-standalone.py", "{staged}"]],

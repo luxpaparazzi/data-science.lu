@@ -37,6 +37,7 @@
   <symbol id="home_assistant" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3zM12 21v-9m0 5-5-4m5 4 5-4"/></symbol>
   <symbol id="visualisation_frameworks" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
   <symbol id="hf_ecosystem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14.5a4.5 4.5 0 0 0 8 0M9 9.5v.5M15 9.5v.5"/></symbol>
+  <symbol id="hardware_embedded_systems" viewBox="0 0 24 24"><rect width="12" height="12" x="6" y="6" rx="1.5"/><rect width="4" height="4" x="10" y="10"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
   <symbol id="other-tools" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
   <symbol id="atlas" viewBox="0 0 64 64">
     <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">

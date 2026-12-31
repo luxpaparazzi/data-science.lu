@@ -506,9 +506,13 @@ for (const topic of topics) {
   }).join("");
   const tag = (key: string, value: string | number, attr = "property") =>
     `<meta ${attr}="${key}" content="${escapeHtml(String(value))}">`;
+  // Schema 57 records may carry their article text only in the connected revision.
+  const connectedText = (topic.explanation ? [] : [...(topic.connected?.paragraphs ?? []), topic.connected?.bridge])
+    .filter((text): text is string => Boolean(text))
+    .map((text) => text.replace(/<[^>]*>/g, " ").replace(/\[[\w-]+\|([^\]]+)\]/g, "$1").replace(/\s+/g, " ").trim());
   const paragraphs = [
     ...(topic.heading?.subtitles ?? []), topic.intro,
-    topic.explanation?.summary, ...(topic.explanation?.paragraphs ?? []),
+    topic.explanation?.summary, ...(topic.explanation?.paragraphs ?? []), ...connectedText,
   ].filter((text): text is string => Boolean(text));
   if (!paragraphs.length) paragraphs.push(seo.description);
   const graphic = topic.png_path

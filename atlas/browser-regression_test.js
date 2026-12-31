@@ -144,6 +144,14 @@ for (const name of ["chromium", "firefox"]) {
   });
 }
 
+// Firefox logs a console error when navigation aborts a pending third-party web-font download.
+// That abort is caused by the test leaving the page, not by the site, so only that exact case is ignored.
+function isNavigationAbortedFont(message, failedRequests) {
+  const source = message.match(/downloadable font: download failed .*source: (\S+?)"/)?.[1];
+  if (!source || new URL(source).origin === origin) return false;
+  return failedRequests.some((request) => request.url === source && request.error === "NS_BINDING_ABORTED");
+}
+
 async function withPage(name, viewport, run) {
   return await retryPreviewConnection(async () => {
     const context = await (await browserFor(name)).newContext({ viewport });
@@ -169,7 +177,7 @@ async function withPage(name, viewport, run) {
       } catch (error) {
         failure = error;
       }
-      const errors = [...pageErrors, ...consoleErrors];
+      const errors = [...pageErrors, ...consoleErrors.filter((message) => !isNavigationAbortedFont(message, failedRequests))];
       if (failure || errors.length) {
         const diagnostics = `${name} test failure:\n${failure?.stack || failure || "(console errors)"}\n` +
           `Page errors:\n${errors.join("\n")}\nFailed requests:\n${
@@ -1925,6 +1933,25 @@ for (const name of ["chromium", "firefox"]) {
   test(`${name}: opening Atlas topics aligns their sidebar entry`, async () => {
     const catalog = await readCatalogue();
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
+      // Diagnostic: record programmatic writes to the reader's scroll position with their callers.
+      await page.addInitScript(() => {
+        const descriptor = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop");
+        const log = globalThis.__atlasScrollLog = [];
+        Object.defineProperty(Element.prototype, "scrollTop", {
+          configurable: true,
+          get() { return descriptor.get.call(this); },
+          set(value) {
+            if (this.id === "content") {
+              const before = descriptor.get.call(this);
+              descriptor.set.call(this, value);
+              const caller = (new Error().stack || "").split("\n").slice(1, 4)
+                .map((line) => line.trim().replace(/https?:\/\/[^/]+/, "")).join(" < ");
+              log.push(`${Math.round(performance.now())}ms ${Math.round(before)}->${Math.round(value)}=${Math.round(descriptor.get.call(this))} ${caller}`);
+              if (log.length > 30) log.shift();
+            } else descriptor.set.call(this, value);
+          },
+        });
+      });
       for (const id of ["data_analytics_lifecycle", "data_visualization_principles",
         catalog.reading_order.at(-1), catalog.tools_navigation[0].landing]) {
         await open(page, `/data-atlas/${id}/`);
@@ -1955,6 +1982,7 @@ for (const name of ["chromium", "firefox"]) {
             scrollHeight: content.scrollHeight,
             sections: [...content.querySelectorAll(":scope > section[data-atlas-topic]")]
               .map((node) => `${node.dataset.atlasTopic}@${node.offsetTop}+${Math.round(node.offsetHeight)}`),
+            scrollWrites: globalThis.__atlasScrollLog?.slice(-12),
           };
           state.ok = state.active === id && state.heading && state.groupHeading !== null &&
             Math.abs(state.groupOffset) <= 2 && state.sectionOffset !== null && Math.abs(state.sectionOffset) <= 2;
@@ -2646,6 +2674,71 @@ test("standalone application runtime files are served with their declared paths 
   }
   assert.deepEqual(failures, [], "every standalone runtime file must be published");
 });
+
+for (const name of ["chromium", "firefox"]) {
+  // Schema 57 connected content: every record with connected passages must fit phone, tablet and desktop in both
+  // orientations, with its references resolved. Pages come from the catalogue, never from a fixed list.
+  test(`${name}: connected Atlas topics fit every viewport and resolve their references`, { timeout: 1800000 }, async () => {
+    const connected = atlasPages(await readCatalogue()).filter((topic) => topic.connected);
+    assert.ok(connected.length, "the catalogue must supply connected topics");
+    for (const viewport of [
+      { width: 390, height: 844 }, { width: 844, height: 390 }, { width: 820, height: 1180 },
+      { width: 1180, height: 820 }, { width: 1440, height: 900 },
+    ]) {
+      await withPage(name, viewport, async (page) => {
+        const problems = [];
+        for (const topic of connected) {
+          await open(page, topic.share.url_path);
+          const state = await page.evaluate((id) => {
+            const section = document.querySelector(`[data-atlas-topic="${id}"]`);
+            const content = document.querySelector("#content");
+            if (!section) return { missing: true };
+            const overflowing = [...section.querySelectorAll(".atlas-connected, .atlas-connected *")].filter((node) => {
+              const box = node.getBoundingClientRect();
+              if (!box.width) return false;
+              for (let parent = node.parentElement; parent && parent !== section; parent = parent.parentElement) {
+                if (/auto|scroll/.test(getComputedStyle(parent).overflowX)) return false;
+              }
+              return box.left < -1 || box.right > innerWidth + 1;
+            }).map((node) => `${node.tagName.toLowerCase()}${node.id ? `#${node.id}` : ""}`);
+            const pane = content.getBoundingClientRect();
+            // Outermost elements extending past the reading pane, for diagnosing overflow outside connected passages.
+            const widest = content.scrollWidth - content.clientWidth > 1 ? [...content.querySelectorAll("*")].filter((node) => {
+              const box = node.getBoundingClientRect();
+              const positioned = /absolute|fixed/.test(getComputedStyle(node).position);
+              for (let ancestor = node.parentElement; !positioned && ancestor && ancestor !== content; ancestor = ancestor.parentElement) {
+                if (/auto|scroll|hidden|clip/.test(getComputedStyle(ancestor).overflowX)) return false;
+              }
+              if (positioned) return box.right > pane.right + 1;
+              // Text or children running out of a box that itself fits (long words, URLs, commands).
+              if (box.width && box.right <= pane.right + 1 && getComputedStyle(node).overflowX === "visible" &&
+                  box.left + node.scrollWidth > pane.right + 1 && ![...node.children].some((child) =>
+                    child.getBoundingClientRect().right > pane.right + 1)) return true;
+              if (!box.width || box.right <= pane.right + 1) return false;
+              const parent = node.parentElement.getBoundingClientRect();
+              return parent.right <= pane.right + 1 || node.parentElement === content;
+            }).slice(0, 5).map((node) => `${node.closest("section[data-atlas-topic]")?.dataset.atlasTopic ?? ""} ` +
+              `${node.tagName.toLowerCase()}.${[...node.classList].join(".")} ${getComputedStyle(node).position} ` +
+              `right=${Math.round(Math.max(node.getBoundingClientRect().right, node.getBoundingClientRect().left + node.scrollWidth) - pane.right)} ` +
+              `"${node.textContent.trim().slice(0, 60)}"`) : [];
+            return {
+              pageOverflow: document.documentElement.scrollWidth - innerWidth,
+              contentOverflow: content.scrollWidth - content.clientWidth,
+              unresolved: [...section.querySelectorAll(".atlas-unresolved-link")].map((node) => node.textContent.trim()),
+              overflowing: overflowing.slice(0, 5),
+              widest,
+            };
+          }, topic.id);
+          if (state.missing) problems.push(`${topic.id}: section missing`);
+          else if (state.pageOverflow > 1 || state.contentOverflow > 1 || state.unresolved.length || state.overflowing.length) {
+            problems.push(`${topic.id}: ${JSON.stringify(state)}`);
+          }
+        }
+        assert.deepEqual(problems, [], `${viewport.width}×${viewport.height}: connected topics must fit and resolve`);
+      });
+    }
+  });
+}
 
 // Supplied v321 interactions (assets/data_atlas/interactions/). Inventory and topics come from
 // placements.json and the catalogue, never from fixed counts.

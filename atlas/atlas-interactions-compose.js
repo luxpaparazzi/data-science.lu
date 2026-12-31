@@ -160,7 +160,13 @@ export function topicText(topic) {
         if (text) parts.push(text);
       }
     } else if (Array.isArray(value)) value.forEach(visit);
-    else if (value && typeof value === "object") Object.values(value).forEach(visit);
+    else if (value && typeof value === "object") {
+      // Schema 57 connected revisions count only through the passages the renderer shows.
+      for (const [key, nested] of Object.entries(value)) {
+        if (key === "connected") visit([nested?.strip, nested?.paragraphs, nested?.bridge]);
+        else visit(nested);
+      }
+    }
   };
   visit(topic);
   return parts.join("\n");
@@ -360,7 +366,10 @@ export function composeInteractions(catalog, fragments) {
     if (Array.isArray(value)) value.forEach(collectTopics);
     else if (value && typeof value === "object") {
       if (typeof value.id === "string" && Array.isArray(value.implementation_sections)) topics.set(value.id, value);
-      Object.values(value).forEach(collectTopics);
+      // Skip schema 57 connected revisions and the connected_chapters preview index: same ids, not topics.
+      for (const [key, nested] of Object.entries(value)) {
+        if (key !== "connected" && key !== "connected_chapters") collectTopics(nested);
+      }
     }
   };
   const composed = structuredClone(catalog);

@@ -573,7 +573,7 @@ Deno.test("catalogue explanations are rendered", async () => {
       !html.includes("First &amp; second") || html.indexOf("First &amp; second") > html.indexOf("Last paragraph") ||
       !withoutSummary.includes("Project introduction") || withoutSummary.includes("concept-summary") ||
       render.explanation({}) !== "" ||
-      !reader.includes("const intro=concept+explanation(v)+demoContext(v,'prose')") ||
+      !reader.includes("const intro=concept+explanation(v)+connected+demoContext(v,'prose')") ||
       !reader.includes("+intro+lessonContext(v)+(benchmarkMarkup?.") ||
       !reader.includes("const projectContent=applied?projectBlock(v):''") ||
       !reader.includes("const boxed=exampleBoxes(v,i,workedCase,examplesById,exampleIndices,experimentMarkup)") ||
@@ -597,7 +597,7 @@ Deno.test("highlighted catalogue code is usable in static and browser rendering"
         const result = formatted(record[code], record[markup]);
         const escaped = record[code].replaceAll("&", "&amp;").replaceAll("<", "&lt;")
           .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-        if (result !== record[markup] && result !== escaped) {
+        if (result !== record[markup] && result !== escaped && /<(?!\/?span\b)|\b(style|on\w+)=/i.test(result)) {
           throw new Error(`Unsafe catalogue highlighting for ${code}`);
         }
       }
@@ -609,8 +609,13 @@ Deno.test("highlighted catalogue code is usable in static and browser rendering"
   if (formatted(code, code).includes("<script>") ||
       formatted("<", "&#60;") !== "&#60;" || formatted("&lt", "&lt") !== "&amp;lt" ||
       formatted("different", '<span class="k">text</span>') !== "different" ||
-      formatted("x", '<span class="k" onclick="alert(1)">x</span>') !== "x") {
+      formatted("x", '<span class="k" onclick="alert(1)">x</span>') !== "x" ||
+      formatted("x", '<span style="color: #000; background: url(x)">x</span>') !== "x") {
     throw new Error("Untrusted or mismatched highlighting must be escaped");
+  }
+  if (formatted("def f", '<span style="color: #007020; font-weight: bold">def</span><span style="color: #BBB"> </span>f') !==
+      '<span class="k">def</span><span class="w"> </span>f') {
+    throw new Error("Pygments inline styles must map to token classes for the site code theme");
   }
 });
 
@@ -835,7 +840,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
   const reader = await Deno.readTextFile("atlas/runtime/atlas-render-parts.js") +
     await Deno.readTextFile("atlas/runtime/atlas-code-format.js");
   const functions = ["resources", "documentation", "fold", "formatted", "exampleSnippet", "normalizeProse", "exampleIndex",
-    "examplesForIds", "examples", "references", "furtherCards", "renderTopic"]
+    "examplesForIds", "examples", "references", "furtherCards", "connectedPassages", "connectedStrip", "renderTopic"]
     .map((name) => {
       const source = reader.match(new RegExp(`function ${name}\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}`))?.[0];
       if (!source) throw new Error(`Missing reader function ${name}`);

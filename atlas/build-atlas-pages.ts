@@ -350,8 +350,11 @@ export async function buildAtlasPages(output: string, production = false) {
     reference_table?: unknown;
     diagram_terms?: unknown;
     worked_example?: unknown;
+    connected?: { paragraphs?: string[]; bridge?: string; search_aliases?: unknown };
     examples?: { title?: string }[];
   };
+  const stripMarkup = (html?: string) =>
+    html?.replace(/<[^>]*>/g, " ").replace(/\[[\w-]+\|([^\]]+)\]/g, "$1");
   // Sidebar labels from tools_navigation (for example "Smart Home & IoT") must find their destinations.
   const toolsNavigationLabels = new Map<string, string[]>();
   for (const cluster of (catalog.tools_navigation ?? []) as { label: string; landing: string; children: { id: string; label: string }[] }[]) {
@@ -384,6 +387,9 @@ export async function buildAtlasPages(output: string, production = false) {
         page.gap,
         page.intro,
         page.explanation,
+        page.connected?.paragraphs?.map(stripMarkup),
+        stripMarkup(page.connected?.bridge),
+        page.connected?.search_aliases,
         page.seo,
         page.notes,
         page.study_topics,

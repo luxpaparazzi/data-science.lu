@@ -54,6 +54,15 @@ export function atlasBreadcrumb(data, id) {
 export const navigationLabel = (value) => String(value ?? "").normalize("NFKC").toLowerCase()
   .replaceAll("&", "and").replace(/[\W_]+/gu, "");
 
+// A navigation group's overview is navigation_group_overview when supplied; otherwise (schema 57 onwards) a
+// chapterless root page read immediately before the group's first chapter landing, such as Data Disciplines.
+export function navigationGroupOverview(pages, chapter) {
+  if (chapter.navigation_group_overview) return chapter.navigation_group_overview;
+  const index = pages.findIndex((page) => page.id === chapter.landing);
+  const previous = index > 0 ? pages[index - 1] : null;
+  return previous && !previous.chapter ? previous.id : undefined;
+}
+
 export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", index = {}, state = {}) {
   const all = data.pages;
   const byId = new Map(all.map((page) => [page.id, page]));
@@ -129,6 +138,11 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
     const cluster = clusterFor.get(group.landing);
     if (cluster && cluster.landing !== group.landing) return "";
     if (cluster) {
+      // A landing child labelled like its cluster (for example "Smart Home & IoT") becomes the cluster summary
+      // itself instead of repeating the label as a nested entry.
+      const merged = cluster.children.find((child) => child.id === cluster.landing &&
+        navigationLabel(child.label) === navigationLabel(cluster.label));
+      const mergedPage = merged ? pageById(merged.id, "Tools landing") : null;
       const nested = cluster.children.map((child) => {
         const page = pageById(child.id, "Tools page");
         if (page.chapter !== chapter.id) throw new Error(`Missing Tools page: ${child.id}`);
@@ -136,12 +150,14 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
         if (child.id !== page.group) return pageBranch(page, child.label, level + 1);
         const others = children.filter((entry) => entry.group === page.group && !clusterFor.has(entry.id));
         const body = sectionLinks(page, level + 2) + others.map((entry) => pageBranch(entry, undefined, level + 2)).join("");
+        if (child === merged) return sectionLinks(page, level + 1) + others.map((entry) => pageBranch(entry, undefined, level + 1)).join("");
         if (!matches(page) && !body) return "";
         return disclosure(page.group, item(page, child.label, level + 1), body,
           isOpen("groups", page.group, page.id === activeId || others.some((entry) => entry.id === activeId)), level + 1);
       }).join("");
-      if (!nested) return "";
-      return disclosure(`tools-${cluster.landing}`, item(pageById(cluster.landing, "Tools landing"), cluster.label, level, { primary: false }),
+      if (!nested && !(mergedPage && matches(mergedPage))) return "";
+      return disclosure(`tools-${cluster.landing}`, item(mergedPage || pageById(cluster.landing, "Tools landing"),
+        merged ? merged.label : cluster.label, level, { primary: Boolean(merged) }),
         nested, isOpen("groups", `tools-${cluster.landing}`, clusterFor.get(current?.group) === cluster), level, "atlas-tool-cluster");
     }
     const landing = pageById(group.landing, "group landing");
@@ -186,7 +202,8 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
     const group = chapter.navigation_group;
     if (group && group !== previousGroup) {
       previousGroup = group;
-      const overview = chapter.navigation_group_overview ? pageById(chapter.navigation_group_overview, "navigation group overview") : null;
+      const overviewId = navigationGroupOverview(all, chapter);
+      const overview = overviewId ? pageById(overviewId, "navigation group overview") : null;
       pendingHeading = heading(overview || pageById(chapter.landing, "chapter landing"),
         group.toLowerCase() === "tools and reference" ? "Tools" : group);
       if (overview) overviewEntry = pageBranch(overview, overview.menu_title || "Overview", 1, "atlas-direct-chapter");

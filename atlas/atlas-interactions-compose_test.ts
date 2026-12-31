@@ -37,7 +37,8 @@ Deno.test("every supplied interaction placement resolves into its catalogue sect
   assertEquals(report.unresolvedLinks, []);
   const placements = source.interaction_placements;
   assertEquals(report.placements.length, placements.length);
-  const bodies = JSON.stringify(catalog);
+  // connected_chapters and per-record connected revisions are preview indexes; the native sections are composed.
+  const bodies = JSON.stringify(catalog, (key, value) => key === "connected" || key === "connected_chapters" ? undefined : value);
   assert(!bodies.includes("data-atlas-interaction=\\\""), "no unresolved interaction spans remain");
   for (const placement of placements) {
     // deno-lint-ignore no-explicit-any

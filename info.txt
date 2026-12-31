@@ -202,6 +202,10 @@ test in Chromium within seconds, serving edited CSS and JavaScript live from
 source; `--since-render` selects the checks affected by files edited since the
 last render.
 
+The same commands exist as fixed VS Code tasks in `.vscode/tasks.json`
+(Terminal > Run Task, labels `atlas: …`); the agent runs them with its task tool
+so that one approval can persist.
+
 Run `npm run validate`
 once when the implementation is complete. It performs the consolidated render
 and tests, starts or reuses the static preview, continues independent steps

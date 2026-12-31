@@ -261,6 +261,7 @@
         flow_maps: "flow_maps",
         "publishing-overview": "publishing-overview",
         smart_home_iot: "home_assistant",
+        hardware_embedded_systems: "hardware_embedded_systems",
         "other-tools": "other-tools",
       };
       toolsDropdown.parentElement.querySelectorAll(".dropdown-item[href]").forEach((item) => {

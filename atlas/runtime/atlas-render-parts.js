@@ -458,6 +458,66 @@ function linkedProse(v,text){
  }
  return html+esc(text.slice(start));
 }
+// Schema 57 connected article revisions (SITEBUILDER v325): supplied HTML whose local fragments and
+// [local-key|phrase] references resolve through connected_chapters.targets/routes in the context of their source.
+const connectedIndex=catalog.connected_chapters||{};
+const connectedIssues=[];
+const siteTopicUrl=/^https:\/\/www\.data-science\.lu\/data-atlas\/([^/?#]+)\/(?:#([^"]*))?$/;
+function connectedTarget(source,key){
+ const target=connectedIndex.targets?.[key];
+ const topicId=target?.topic||connectedIndex.routes?.[key]||(byId.has(key)?key:null);
+ const page=topicId?byId.get(topicId):null;
+ if(page){
+  const anchor=target?.anchor||undefined;
+  const snippet=anchor&&(page.connected?.snippets||[]).find(item=>item.id===anchor&&item.native_id);
+  const example=snippet&&(page.examples||[]).find(item=>item.id===snippet.native_id);
+  return example?{page,anchor:example.example_anchor||example.id,example:true}:{page,anchor};
+ }
+ // Fragments defined inside the source's own connected HTML, for example a recap's supplementary subjects.
+ const own=[source.connected?.strip,...(source.connected?.paragraphs||[]),source.connected?.bridge].join('');
+ if(new RegExp('\\bid="'+key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'"').test(own))return {page:source,anchor:key};
+ return null;
+}
+function connectedLink(source,key,innerHtml,anchorOverride){
+ const resolved=connectedTarget(source,key);
+ if(!resolved){
+  connectedIssues.push(source.id+': unresolved connected reference '+key);
+  return '<span class="atlas-unresolved-link">'+innerHtml+'</span>';
+ }
+ const anchor=anchorOverride??resolved.anchor;
+ const marker='\u0001';
+ const html=resolved.example&&exampleLink?exampleLink(resolved.page,anchor,marker):link(resolved.page,marker,anchor);
+ const parts=html.split(marker);
+ return parts.length===2?parts[0]+innerHtml+parts[1]:html.replace(marker,innerHtml.replace(/<[^>]*>/g,''));
+}
+function connectedHtml(source,html){
+ if(!html)return '';
+ return String(html)
+  .replace(/\[([\w-]+)\|([^\]]+)\]/g,(match,key,phrase)=>connectedLink(source,key,esc(phrase)))
+  .replace(/<a\b([^>]*)\bhref="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g,(match,before,href,after,inner)=>{
+   if(href.startsWith('#'))return connectedLink(source,decodeURIComponent(href.slice(1)),inner);
+   const site=href.match(siteTopicUrl);
+   if(site&&byId.has(site[1]))return connectedLink(source,site[1],inner,site[2]?decodeURIComponent(site[2]):undefined);
+   if(/^https?:\/\//.test(href)&&!/\btarget=/.test(before+after))return '<a'+before+'href="'+href+'"'+after+' target="_blank" rel="noopener noreferrer">'+inner+'</a>';
+   return match;
+  });
+}
+function connectedPassages(v){
+ const c=v.connected;
+ if(!c)return '';
+ // The connected revision supplements the canonical opening; never render a passage twice.
+ const plain=text=>normalizeProse(String(text||'').replace(/<[^>]*>/g,' ').replace(/\[[\w-]+\|([^\]]+)\]/g,'$1'));
+ const canonical=new Set([...(v.lead||[]),v.explanation?.summary,...(v.explanation?.paragraphs||[])].filter(Boolean).map(plain));
+ const paragraphs=(c.paragraphs||[]).filter(text=>!canonical.has(plain(text))).map(text=>{
+  const html=connectedHtml(v,text);
+  return /^\s*<(div|details|section|article|h\d|p|ul|ol|table)\b/i.test(html)?html:'<p>'+html+'</p>';
+ }).join('');
+ const bridge=c.bridge?'<p class="atlas-connected-bridge">'+connectedHtml(v,c.bridge)+'</p>':'';
+ return paragraphs||bridge?'<div class="atlas-connected">'+paragraphs+bridge+'</div>':'';
+}
+function connectedStrip(v){
+ return v.connected?.strip?connectedHtml(v,v.connected.strip):'';
+}
 function diagramChoices(v){
  if(!v.diagram_choices?.length)return '';
  return '<div class="diagramChoices">'+v.diagram_choices.map(choice=>{
@@ -751,7 +811,8 @@ function renderTopic(v,i){
  const files=applied?'':projectFiles(v);
  const concept=(v.concept_intro?'<p>'+esc(v.concept_intro)+'</p>':'')+
   (v.concept_figure?.path?'<figure class="conceptFigure">'+art(edition(v.concept_figure))+'</figure>':'');
- const intro=concept+explanation(v)+demoContext(v,'prose')+(v.tool_overview_html?sanitizeDuckBody(v.tool_overview_html,v):'')+projectSections(v)+projectResources(v);
+ const connected=connectedStrip(v)+connectedPassages(v);
+ const intro=concept+explanation(v)+connected+demoContext(v,'prose')+(v.tool_overview_html?sanitizeDuckBody(v.tool_overview_html,v):'')+projectSections(v)+projectResources(v);
  const boxed=exampleBoxes(v,i,workedCase,examplesById,exampleIndices,experimentMarkup);
  const boxesAt=boxed.at;
  const remainingExperiment=boxed.hasSimulation||v.intro||v.gap?'':experimentMarkup(v);
@@ -761,7 +822,7 @@ function renderTopic(v,i){
   className='intro';
   const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);
   const distinct=v.path&&[v.explanation?.summary,...(v.explanation?.paragraphs||[])].includes(v.intro)?'':'<p>'+esc(v.intro)+'</p>';
-  html=headline(v)+lead+(v.path?`<figure>${art(edition(v))}</figure>`+intro:'')+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+implementationSections(v,i,boxed.ids,examplesById,exampleIndices,boxesAt)+practice+files+publishingDemo(v)+architecture(v)+distinct+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
+  html=headline(v)+lead+(v.path?`<figure>${art(edition(v))}</figure>`+intro:connected)+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+implementationSections(v,i,boxed.ids,examplesById,exampleIndices,boxesAt)+practice+files+publishingDemo(v)+architecture(v)+distinct+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
   if(v.c.other_tools&&!v.g)html+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
   html+=notesFor(v,true)+toolSection(v)+references(v);
  }else if(v.gap){
@@ -771,8 +832,9 @@ function renderTopic(v,i){
    html=presentation.ending(v,v.c,topic=>references(topic,true));
    const date=headline(v).match(/<small class="atlas-date">[\s\S]*?<\/small>/)?.[0]||'';
    if(date)html=html.replace('</h1>','</h1>'+date);
+   if(connected)html=html.replace(/(<\/h1>(?:<small class="atlas-date">[\s\S]*?<\/small>)?)/,'$1'+connected);
   }else{
-   html=v.id===catalog.tool_directory.subject?headline(v)+lessonContext(v)+notesFor(v,true)+toolTable(catalog,all,v,true,link)+references(v):'<details class="more" data-tech="Go further" open>'+headline(v,'summary')+'<div class="nextstudy">'+lessonContext(v)+cards+notesFor(v,true)+references(v)+'</div></details>';
+   html=v.id===catalog.tool_directory.subject?headline(v)+lessonContext(v)+notesFor(v,true)+toolTable(catalog,all,v,true,link)+references(v):'<details class="more" data-tech="Go further" open>'+headline(v,'summary')+'<div class="nextstudy">'+connected+lessonContext(v)+cards+notesFor(v,true)+references(v)+'</div></details>';
   }
   if(boxed.html)html+=practice;
  }else{
@@ -790,5 +852,5 @@ function renderTopic(v,i){
  if(v.c?.formula_summary?.after_subject===v.id&&!all.some(page=>page.c===v.c&&page.chapter_end))html+=recap(v.c);
  return {className,html:renderReferenceAlternatives(html,catalog.reference_languages)};
 }
-return {renderTopic,resources,documentation,fold,examples,headline,recap,linkedProse,explanation,references,toolSection,furtherCards};
+return {renderTopic,resources,documentation,fold,examples,headline,recap,linkedProse,explanation,references,toolSection,furtherCards,connectedHtml,connectedIssues};
 }

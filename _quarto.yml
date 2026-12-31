@@ -39,6 +39,7 @@ project:
     - assets/profile_pic.png
     - assets/data_atlas/browser-labs
     - assets/data_atlas/business-intelligence-graphs
+    - assets/data_atlas/connected-graphs
     - assets/data_atlas/data-analysis-graphs
     - assets/data_atlas/data-analytics-graphs
     - assets/data_atlas/data-engineering-graphs
@@ -121,7 +122,7 @@ website:
       - text: "The data atlas"
         menu:
           - href: /data-atlas/data_fundamentals/
-            text: "Introduction & History"
+            text: "Introduction to the world of Data"
           - href: /data-atlas/data_disciplines/
             text: "Data Disciplines"
           - href: /data-atlas/data_science_introduction/
@@ -159,6 +160,8 @@ website:
             text: "Browser analytics"
           - href: "/data-atlas/publishing-overview/"
             text: "Web Publishing"
+          - href: "/data-atlas/hardware_embedded_systems/"
+            text: "Hardware & Embedded Systems"
           - href: "/data-atlas/smart_home_iot/"
             text: "Smart Home & IoT"
           - href: "/data-atlas/other-tools/"

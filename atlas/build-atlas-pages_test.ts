@@ -1,5 +1,5 @@
 import { createStaticAtlasRenderer } from "./atlas-static-render.js";
-import { atlasBreadcrumb, normalizeAtlasSearch, renderAtlasDirectoryLink, renderAtlasNavigation } from "./atlas-navigation.js";
+import { atlasBreadcrumb, navigationGroupOverview, normalizeAtlasSearch, renderAtlasDirectoryLink, renderAtlasNavigation } from "./atlas-navigation.js";
 import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { buildAtlasPages, exampleTechnologies, galleryIndexPages } from "./build-atlas-pages.ts";
 import { CATALOGUE_PATH, CATALOGUE_PUBLIC_URL, readCatalogue } from "./catalogue.js";
@@ -66,12 +66,17 @@ function assertCatalogueNavigation(nav: any, catalog: any, search: Record<string
   const categories = new Map<string, string>();
   for (const chapter of catalog.chapters) {
     if (!categories.has(chapter.navigation_group)) {
-      categories.set(chapter.navigation_group, chapter.navigation_group_overview ?? chapter.landing);
+      categories.set(chapter.navigation_group, navigationGroupOverview(nav.pages, chapter) ?? chapter.landing);
     }
     if (chapter.include_landing_in_list) shared.add(chapter.landing);
   }
   for (const id of categories.values()) shared.add(id);
-  for (const cluster of catalog.tools_navigation) shared.add(cluster.landing);
+  for (const cluster of catalog.tools_navigation) {
+    // A landing child labelled like its cluster is the cluster summary itself and appears once.
+    const merged = cluster.children.some((child: { id: string; label: string }) =>
+      child.id === cluster.landing && normal(child.label) === normal(cluster.label));
+    if (!merged) shared.add(cluster.landing);
+  }
   const empty = new Set<string>();
   const rows = navigationRows(renderAtlasNavigation(nav, order[0], empty));
   const seen = new Set<string>();
@@ -103,9 +108,17 @@ function assertCatalogueNavigation(nav: any, catalog: any, search: Record<string
       throw new Error(`${id} must be the only current sidebar destination`);
     }
   }
-  // v325 acceptance labels and search hits from the supplier's navigation check.
-  for (const [id, label] of [["smart_home_iot", "Introduction"], ["project_luxembourg_population", "Luxembourg Population"],
-    ["data_disciplines", "Overview"], ["flow_maps", "Flow maps & Flowmap City"]]) {
+  // Acceptance labels and search hits; Tools cluster landings take their catalogue tools_navigation label and
+  // chapter landings their chapter name unless include_landing_in_list lists them under their own name.
+  const smartHomeLabel = catalog.tools_navigation.flatMap((cluster: { children: { id: string; label: string }[] }) => cluster.children)
+    .find((child: { id: string }) => child.id === "smart_home_iot")?.label;
+  const projects = catalog.chapters.find((chapter: { landing: string }) => chapter.landing === "project_luxembourg_population");
+  const projectLabel = projects?.include_landing_in_list ? "Luxembourg Population" : projects?.name;
+  const flowMapsGroup = catalog.chapters.flatMap((chapter: { groups?: { name: string; landing: string; include_landing_in_list?: boolean }[] }) =>
+    chapter.groups ?? []).find((group: { landing: string }) => group.landing === "flow_maps");
+  const flowMapsLabel = flowMapsGroup && !flowMapsGroup.include_landing_in_list ? flowMapsGroup.name : "Flow maps & Flowmap City";
+  for (const [id, label] of [["smart_home_iot", smartHomeLabel], ["project_luxembourg_population", projectLabel],
+    ["data_disciplines", "Overview"], ["flow_maps", flowMapsLabel]]) {
     const current = /<a [^>]*aria-current="page"[^>]*>([^<]*)<\/a>/.exec(renderAtlasNavigation(nav, id, empty))?.[1];
     if (decodeHtml(current ?? "") !== label) throw new Error(`${id} current label is "${current}", expected "${label}"`);
   }
@@ -287,7 +300,10 @@ Deno.test("Data Disciplines and Tools have aligned sidebar headings", async () =
       !html.includes('>Shared methods</a></div>') ||
       !html.includes('data-nav-id="tools-overview"') ||
       html.includes('Tools and reference')) {
-    throw new Error("The discipline groups and Tools must be separate, ordered sidebar roots");
+    throw new Error("The discipline groups and Tools must be separate, ordered sidebar roots: " + JSON.stringify({
+      root, tools, finalDiscipline, sharedMethods: html.includes('>Shared methods</a></div>'),
+      toolsAndReference: html.includes('Tools and reference'),
+    }));
   }
   const toolsChapter = catalog.chapters.find((chapter: { id: string }) => chapter.id === "tools");
   for (const group of toolsChapter.groups) {

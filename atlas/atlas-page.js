@@ -53,10 +53,33 @@ const sections = new Map([[initial, content.querySelector("section")]]);
 let headingUpdateFrame;
 let preservingPrepend = 0;
 let readingInteraction = 0;
+let prependInteraction = 0;
 const sectionHeights = new WeakMap();
+// Scroll anchoring (#content disables native overflow-anchor): when content above the current topic changes size,
+// restore the remembered reading position (topic and offset within it). Restoring the reader's intent, rather than
+// adding measured differences, cannot double-count overlapping corrections or inherit an unsettled measurement,
+// which misaligned prepended topics in Firefox and Chromium.
+function restoreReadingPosition() {
+  const position = readingPosition;
+  const section = position?.index === current ? sections.get(current) : undefined;
+  if (!section?.isConnected) return false;
+  const target = section.offsetTop + position.offset;
+  if (Math.abs(content.scrollTop - target) >= 1) content.scrollTop = target;
+  return true;
+}
+function compensateResizeAbove() {
+  let changed = false;
+  for (const [index, section] of sections) {
+    if (index >= current || !section.isConnected) continue;
+    const height = section.getBoundingClientRect().height;
+    if (sectionHeights.has(section) && sectionHeights.get(section) !== height) changed = true;
+    sectionHeights.set(section, height);
+  }
+  return changed && restoreReadingPosition();
+}
 const headingResizeObserver = new ResizeObserver((entries) => {
   const anchor = sections.get(current);
-  let shift = 0;
+  let above = false;
   for (const { target } of entries) {
     if (!target.isConnected) {
       sectionHeights.delete(target);
@@ -65,12 +88,12 @@ const headingResizeObserver = new ResizeObserver((entries) => {
     const height = target.getBoundingClientRect().height;
     const previous = sectionHeights.get(target);
     sectionHeights.set(target, height);
-    if (!navigating && anchor && target !== anchor &&
-        (target.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING) && previous !== undefined) {
-      shift += height - previous;
+    if (anchor && target !== anchor && previous !== undefined && height !== previous &&
+        (target.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+      above = true;
     }
   }
-  if (shift) content.scrollTop += shift;
+  if (!navigating && above) restoreReadingPosition();
   scheduleHeadingUpdate();
 });
 function scheduleHeadingUpdate() {
@@ -496,7 +519,7 @@ async function initializeTopic(index, section) {
     addExamples(section, (copy) => data.examples[Number(copy.dataset.code)],
       { results: data.python }, { results: { examples: data.sql } });
     exampleData.set(index, data.examples);
-    if (anchor && index < current) content.scrollTop += positionInContent(anchor) - top;
+    if (anchor && index < current && !restoreReadingPosition()) content.scrollTop += positionInContent(anchor) - top;
     buttons.forEach((button) => { button.disabled = false; });
   } catch (error) {
     console.error("Could not initialize prototype examples", error);
@@ -619,7 +642,7 @@ async function load(direction) {
       if (direction < 0) {
         anchor = sections.get(first);
         top = positionInContent(anchor);
-        preservingPrepend++;
+        if (!preservingPrepend++) prependInteraction = readingInteraction;
         preserving = true;
         before.after(section);
         first = index;
@@ -631,12 +654,11 @@ async function load(direction) {
       refreshBoundaries();
       if (fresh) decorateTopic(index, section);
       if (anchor) {
-        content.scrollTop += positionInContent(anchor) - top;
+        if (navigating || !restoreReadingPosition()) content.scrollTop += positionInContent(anchor) - top;
         await topicInitializations.get(index);
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         if (version === generation && navigation === navigationId && interaction === readingInteraction && anchor.isConnected) {
-          content.scrollTop += positionInContent(anchor) - top;
-          // The resize observer must not compensate for this same height change again.
+          if (navigating || !restoreReadingPosition()) content.scrollTop += positionInContent(anchor) - top;
           sectionHeights.set(section, section.getBoundingClientRect().height);
         }
       }
@@ -831,7 +853,19 @@ document.addEventListener("click", (event) => {
 });
 content.addEventListener("scroll", () => {
   scheduleHeadingUpdate();
-  if (navigating || preservingPrepend) return;
+  if (navigating) return;
+  if (preservingPrepend) {
+    // Scroll events caused by the insertion's own corrections arrive after further layout changes and would record
+    // a wrong reading position; only a reader's scroll (wheel, touch, keys) updates it while a topic is inserted.
+    const section = sections.get(current);
+    if (readingInteraction !== prependInteraction && section?.isConnected) {
+      rememberPosition(current, Math.max(0, content.scrollTop - section.offsetTop));
+    }
+    return;
+  }
+  // Scroll events run before ResizeObserver callbacks: apply outstanding growth above the current topic first, or
+  // the stale layout makes the reader switch to the topic above and stop compensating.
+  if (compensateResizeAbove()) return;
   const reference = content.scrollTop + Math.min(24, content.clientHeight * 0.1);
   let index = first;
   while (index < last && sections.get(index + 1).offsetTop <= reference) index++;

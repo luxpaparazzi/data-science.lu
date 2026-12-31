@@ -1,0 +1,26 @@
+{
+  // Fixed commands for the agent's runTask tool: a task has no free-form arguments, so its approval can persist,
+  // unlike terminal commands with arguments. Keep labels stable; AGENTS.md lists them as the approved methods.
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "atlas: dev since-render", "type": "shell", "command": "npm run dev -- --since-render --browsers chromium,firefox", "problemMatcher": [] },
+    { "label": "atlas: dev unit", "type": "shell", "command": "npm run dev -- unit", "problemMatcher": [] },
+    { "label": "atlas: dev publication", "type": "shell", "command": "npm run dev -- publication menus", "problemMatcher": [] },
+    { "label": "atlas: browser navigation", "type": "shell", "command": "npm run dev -- browser:navigation --browsers chromium,firefox", "problemMatcher": [] },
+    { "label": "atlas: browser home", "type": "shell", "command": "npm run dev -- browser:home --browsers chromium,firefox", "problemMatcher": [] },
+    { "label": "atlas: browser interactions", "type": "shell", "command": "npm run dev -- browser:interactions --browsers chromium,firefox", "problemMatcher": [] },
+    { "label": "atlas: browser examples", "type": "shell", "command": "npm run dev -- browser:examples --browsers chromium,firefox", "problemMatcher": [] },
+    { "label": "atlas: browser demos", "type": "shell", "command": "npm run dev -- browser:demos --browsers chromium,firefox", "problemMatcher": [] },
+    { "label": "atlas: browser sharing", "type": "shell", "command": "npm run dev -- browser:sharing --browsers chromium,firefox", "problemMatcher": [] },
+    { "label": "atlas: browser execution", "type": "shell", "command": "npm run dev -- browser:execution --browsers chromium,firefox", "problemMatcher": [] },
+    { "label": "atlas: browser all", "type": "shell", "command": "npm run dev -- browser --browsers chromium,firefox", "problemMatcher": [] },
+    { "label": "atlas: test atlas", "type": "shell", "command": "npm run test:atlas", "problemMatcher": [] },
+    { "label": "atlas: test node", "type": "shell", "command": "npm run test:node", "problemMatcher": [] },
+    { "label": "atlas: test interactions", "type": "shell", "command": "npm run test:interactions", "problemMatcher": [] },
+    { "label": "atlas: test supplier", "type": "shell", "command": "npm run test:supplier", "problemMatcher": [] },
+    { "label": "atlas: live-sources", "type": "shell", "command": "npm run live-sources", "problemMatcher": [] },
+    { "label": "atlas: preview", "type": "shell", "command": "npm run preview", "problemMatcher": [] },
+    { "label": "atlas: validate", "type": "shell", "command": "npm run validate", "problemMatcher": [] },
+    { "label": "atlas: validate reuse", "type": "shell", "command": "npm run validate -- --reuse", "problemMatcher": [] }
+  ]
+}

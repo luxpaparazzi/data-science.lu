@@ -15,7 +15,8 @@ const pages = atlasPages(catalogue);
 for (const page of pages) {
   for (const example of page.examples || []) {
     for (const [markup, code] of [["highlighted", "code"], ["setuphtml", "setup"]]) {
-      if (example[markup] && formatted(example[code], example[markup]) !== example[markup]) {
+      const plain = formatted(example[code] ?? "", "");
+      if (example[markup] && example[markup] !== plain && formatted(example[code], example[markup]) === plain) {
         console.warn(`Atlas highlighting does not match the source; displaying plain code: ${page.id}: ${example.title} (${markup})`);
       }
     }

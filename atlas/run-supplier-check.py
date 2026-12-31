@@ -27,6 +27,9 @@ staged_runtime = repository / ".atlas-dev" / "atlas-runtime"
 if len(sys.argv) < 2:
     raise SystemExit("Name a script in assets/data_atlas/quality-checks")
 script = atlas_root / "quality-checks" / sys.argv[1]
+# A few supplier checks (for example verify-examples.py) live at the Atlas root.
+if not script.is_file() and "/" not in sys.argv[1] and "\\" not in sys.argv[1]:
+    script = atlas_root / sys.argv[1]
 if not script.is_file():
     raise SystemExit(f"Supplier check not found: {script}")
 arguments = [str(staged_runtime) if value == "{staged}" else value for value in sys.argv[2:]]

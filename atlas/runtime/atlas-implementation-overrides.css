@@ -41,3 +41,6 @@
 #content .implementationUnit .wearCode pre :is(.k, .kn, .ow, .kc) { color: #ff95ce; }
 #content .implementationUnit .wearCode pre :is(.s, .s1, .s2, .si, .sa, .sb) { color: #ffda8b; }
 #content .implementationUnit .wearCode pre :is(.nf, .nb, .nn, .mi, .mf) { color: #77efff; }
+/* The supplied screen-reader labels are absolutely positioned at their static place: inside horizontally scrolling
+   tables their containing block lies outside the scroller, so they widened the reading pane on phones. */
+#content .integratedUnit .sr6 { left: 0; top: 0; white-space: nowrap; }

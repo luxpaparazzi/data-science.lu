@@ -117,7 +117,28 @@ export function initializeExperiments(root, topics) {
   });
 }
 
+const LEGACY_BASE = "/assets/data_atlas/interactions/legacy/";
+
+// Mounts supplied legacy controls that the host does not implement itself (bindings.json "mount" modules).
+function mountLegacyControls(root, topic) {
+  for (const element of root.querySelectorAll?.("[data-atlas-legacy]") ?? []) {
+    const module = element.dataset?.atlasLegacy;
+    if (!module) continue;
+    if (!/^[a-z]+\.mjs$/.test(module)) {
+      console.error(`Ignoring invalid legacy control module ${module} for ${topic.id}`);
+      continue;
+    }
+    import(`${LEGACY_BASE}${module}`)
+      .then((control) => control.mount(element, topic))
+      .catch((error) => {
+        element.textContent = "This interactive check could not be loaded.";
+        console.error(`Legacy control ${module} failed for ${topic.id}`, error);
+      });
+  }
+}
+
 export function initializeIntegratedArticleControls(root, topic) {
+  mountLegacyControls(root, topic);
   const filter = root.querySelector(".integratedUnit #method52");
   if (filter) {
     const count = root.querySelector(".integratedUnit #count52");

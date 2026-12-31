@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 import { extname, resolve } from "node:path";
 import { after, before, test as nodeTest } from "node:test";
 import initSqlJs from "sql.js";
-import { atlasExampleResultKey, atlasPages } from "./runtime/atlas-catalog-deltas.js";
+import { atlasExampleResultKey, atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import { composeInteractions, loadInteractionFragments } from "./atlas-interactions-compose.js";
 import { executeSql } from "./runtime/atlas-sql-runtime.js";
 import {
   isTransientPreviewFailure, retryPreviewConnection, TransientPreviewError, waitForPreview,
@@ -188,8 +189,47 @@ async function withPage(name, viewport, run) {
   });
 }
 
+// In-flight requests per page, reported when a navigation cannot reach network idle.
+const pendingRequests = new WeakMap();
+function trackRequests(page) {
+  if (pendingRequests.has(page)) return pendingRequests.get(page);
+  const pending = new Set();
+  pendingRequests.set(page, pending);
+  // Child-frame documents (for example the topic SVG in <object>) never emit "requestfinished" in
+  // Chromium; their own subresources are still tracked.
+  const tracked = (request) => {
+    try {
+      return request.resourceType() !== "document" || request.frame() === page.mainFrame();
+    } catch {
+      return true;
+    }
+  };
+  page.on("request", (request) => { if (tracked(request)) pending.add(request); });
+  page.on("requestfinished", (request) => pending.delete(request));
+  page.on("requestfailed", (request) => pending.delete(request));
+  return pending;
+}
+
+// Chromium's per-frame "networkidle" event can stay unfired after late iframes even when no
+// request is in flight, so settle on the tracked requests: quiet for 500 ms within 30 s.
+async function settleNetwork(page, next) {
+  const pending = trackRequests(page);
+  if (page.url() === "about:blank") return;
+  const deadline = Date.now() + 30000;
+  let quietSince = pending.size ? 0 : Date.now();
+  while (!quietSince || Date.now() - quietSince < 500) {
+    if (Date.now() > deadline) {
+      throw new Error(`${page.url()} did not reach network idle before opening ${next}; pending: ` +
+        JSON.stringify([...pending].map((request) => `${request.method()} ${request.url()}`)));
+    }
+    await new Promise((done) => setTimeout(done, 50));
+    if (pending.size) quietSince = 0;
+    else if (!quietSince) quietSince = Date.now();
+  }
+}
+
 async function open(page, path) {
-  if (page.url() !== "about:blank") await page.waitForLoadState("networkidle");
+  await settleNetwork(page, path);
   const previous = new URL(page.url());
   const destination = new URL(path, origin);
   const response = await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
@@ -1441,6 +1481,8 @@ for (const [label, viewport] of [
         const example = topic.examples.find((item) => item.id === sampleId);
         const previous = new URL(page.url());
         const destination = new URL(`/data-atlas/${topicId}/#${example.example_anchor}`, origin);
+        // Leaving while neighbouring topics still load would abort their fetches.
+        await settleNetwork(page, destination.pathname);
         const response = await page.goto(destination.href, { waitUntil: "domcontentloaded" });
         if (response) assert.equal(response.status(), 200);
         else assert.equal(previous.origin + previous.pathname + previous.search,
@@ -1891,7 +1933,7 @@ for (const name of ["chromium", "firefox"]) {
       for (const { landing } of catalog.tools_navigation) {
         await open(page, `/data-atlas/${landing}/`);
         await waitForSidebarL1AtTop(page, landing);
-        await page.waitForFunction((id) => {
+        const toolsLandingState = (id) => {
           const tree = document.querySelector("#tree");
           const active = tree.querySelector('[aria-current="page"]');
           const heading = tree.querySelector(`[data-tree-group="tools-${id}"] > summary`);
@@ -1903,10 +1945,28 @@ for (const name of ["chromium", "firefox"]) {
           }
           const content = document.querySelector("#content");
           const section = content.querySelector(`:scope > section[data-atlas-topic="${id}"]`);
-          return active?.dataset.navId === id && heading && groupHeading &&
-            Math.abs(groupHeading.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2 &&
-            section && Math.abs(section.getBoundingClientRect().top - content.getBoundingClientRect().top) <= 2;
-        }, landing);
+          const state = {
+            active: active?.dataset.navId ?? null,
+            heading: Boolean(heading),
+            groupHeading: groupHeading?.textContent.trim().slice(0, 60) ?? null,
+            groupOffset: groupHeading ? groupHeading.getBoundingClientRect().top - tree.getBoundingClientRect().top : null,
+            sectionOffset: section ? section.getBoundingClientRect().top - content.getBoundingClientRect().top : null,
+            scrollTop: content.scrollTop,
+            scrollHeight: content.scrollHeight,
+            sections: [...content.querySelectorAll(":scope > section[data-atlas-topic]")]
+              .map((node) => `${node.dataset.atlasTopic}@${node.offsetTop}+${Math.round(node.offsetHeight)}`),
+          };
+          state.ok = state.active === id && state.heading && state.groupHeading !== null &&
+            Math.abs(state.groupOffset) <= 2 && state.sectionOffset !== null && Math.abs(state.sectionOffset) <= 2;
+          return state;
+        };
+        let state;
+        for (const deadline = Date.now() + 30000; Date.now() < deadline;) {
+          state = await page.evaluate(toolsLandingState, landing);
+          if (state.ok) break;
+          await page.waitForTimeout(100);
+        }
+        assert.ok(state.ok, `Tools landing ${landing} did not align its sidebar group and section: ${JSON.stringify(state)}`);
         const indents = await page.locator(`#tree [data-tree-group="tools-${landing}"]`).evaluate((cluster) => {
           const children = [...cluster.children].filter((child) => child.matches("a, details"));
           children.filter((child) => child.matches("details")).forEach((child) => { child.open = true; });
@@ -2560,27 +2620,79 @@ for (const name of ["chromium", "firefox"]) {
   });
 }
 
+test("standalone application runtime files are served with their declared paths and module types", async () => {
+  // interactions/standalone/units.json: owner documents and paths starting with
+  // Demo-Luxembourg-Population/ are relative to the Atlas root; the others to standalone/.
+  const units = JSON.parse(await readFile("assets/data_atlas/interactions/standalone/units.json", "utf8"));
+  const atlasRoot = "/assets/data_atlas/";
+  const standalone = `${atlasRoot}interactions/standalone/`;
+  const paths = new Set([`${standalone}index.mjs`, `${standalone}units.json`]);
+  for (const unit of Object.values(units)) {
+    if (unit.owner) paths.add(atlasRoot + unit.owner);
+    const files = [unit.decoder, unit.controller, unit.markup, unit.style, unit.map,
+      ...Object.values(unit.inputs ?? {}), ...(unit.dependencies ?? []), ...(unit.onActivation ?? [])];
+    for (const file of files) {
+      if (!file || file.endsWith("/")) continue;
+      paths.add(file.startsWith("Demo-Luxembourg-Population/") ? atlasRoot + file : standalone + file);
+    }
+  }
+  const failures = [];
+  for (const path of paths) {
+    const response = await fetch(origin + path, { cache: "no-store" });
+    await response.arrayBuffer();
+    const type = response.headers.get("content-type") ?? "";
+    if (!response.ok) failures.push(`${response.status} ${path}`);
+    else if (/\.m?js$/.test(path) && !/javascript/.test(type)) failures.push(`${type} ${path}`);
+  }
+  assert.deepEqual(failures, [], "every standalone runtime file must be published");
+});
+
 // Supplied v321 interactions (assets/data_atlas/interactions/). Inventory and topics come from
 // placements.json and the catalogue, never from fixed counts.
-const ENGINE_REQUEST = /cdn\.plot\.ly|pyodide|@huggingface|transformers|duckdb|atlas-sqlrooms\.js|atlas-roc-worker\.js/i;
+const ENGINE_REQUEST = /cdn\.plot\.ly|pyodide|@huggingface|duckdb|atlas-sqlrooms\.js|atlas-roc-worker\.js/i;
 
 async function interactionInventory() {
   const placements = JSON.parse(await readFile("assets/data_atlas/interactions/placements.json", "utf8"));
-  const paths = new Map(atlasPages(await readCatalogue()).map((topic) => [topic.id, topic.share.url_path]));
+  const catalogue = await readCatalogue();
+  const paths = new Map(atlasPages(catalogue).map((topic) => [topic.id, topic.share.url_path]));
+  // Same composition as the build: a placement whose fragment is fully represented by the
+  // catalogue text inserts no markup, so only placements with composed parts can be observed.
+  const deltas = JSON.parse(await readFile("atlas/runtime/atlas-git-output.json", "utf8"));
+  const { catalog: merged } = mergeAtlasDeltas(catalogue, deltas);
+  const fragments = await loadInteractionFragments(merged,
+    (path) => readFile(resolve("assets/data_atlas", path), "utf8"));
+  const { report } = composeInteractions(merged, fragments);
+  const integrated = new Set(report.placements.filter((item) => item.integratedFromCatalogue &&
+    !report.sharedLinks.some((link) => link.startsWith(`${item.id} →`))).map((item) => item.id));
   const topics = new Map();
   for (const placement of placements) {
+    if (integrated.has(placement.id)) continue;
     if (!topics.has(placement.topic)) topics.set(placement.topic, []);
     topics.get(placement.topic).push(placement.id);
   }
-  return { placements, paths, topics };
+  return { placements, paths, topics, integrated };
 }
 
 async function openInteractionTopic(page, paths, topic) {
   assert.ok(paths.has(topic), `${topic} must be a catalogue page`);
-  await open(page, paths.get(topic));
-  await page.waitForFunction((topic) =>
-    document.querySelector(`[data-atlas-topic="${topic}"]`)?.dataset.atlasInteractions === "ready",
-  topic, { timeout: 30000 });
+  const pageErrors = [];
+  const onError = (error) => pageErrors.push(error.message);
+  page.on("pageerror", onError);
+  try {
+    await open(page, paths.get(topic));
+    await page.waitForFunction((topic) =>
+      document.querySelector(`[data-atlas-topic="${topic}"]`)?.dataset.atlasInteractions === "ready",
+    topic, { timeout: 30000 });
+  } catch (error) {
+    const state = await page.evaluate((topic) => {
+      const section = document.querySelector(`[data-atlas-topic="${topic}"]`);
+      return { url: location.href, found: Boolean(section), interactions: section?.dataset.atlasInteractions,
+        errors: [...(section?.querySelectorAll(".atlas-interaction-error") ?? [])].map((node) => node.textContent) };
+    }, topic).catch((reason) => ({ unavailable: String(reason) }));
+    throw new Error(`${topic} interactions did not become ready: ${JSON.stringify({ ...state, pageErrors })}`, { cause: error });
+  } finally {
+    page.off("pageerror", onError);
+  }
   return page.locator(`[data-atlas-topic="${topic}"]`);
 }
 
@@ -2722,10 +2834,21 @@ for (const name of ["chromium", "firefox"]) {
       const frames = pairs.locator("section.atlas-framework iframe");
       assert.ok(await frames.count() > 0);
       assert.ok((await frames.evaluateAll((items) => items.map((item) => item.srcdoc.length))).every((size) => size > 0));
+      const effects = page.locator("#report_components--examples-effects");
+      const effectsState = await page.evaluate(() => {
+        const table = document.querySelector("#report_components--examples-effects");
+        return table && { count: document.querySelectorAll("#report_components--examples-effects").length,
+          closedDetails: table.closest("details:not([open])")?.querySelector(":scope > summary")?.textContent.trim() ?? null,
+          rows: table.querySelectorAll("tbody tr").length };
+      });
+      await reveal(effects);
       assert.ok(await page.locator("#report_components--examples-effects:visible tbody tr").count() > 0,
-        "the framework effects table fills when the examples render");
-      assert.equal(await page.locator("#report_components--examples-installs").isVisible(), true,
-        "the framework install commands appear when the examples render");
+        `the framework effects table fills when the examples render: ${JSON.stringify(effectsState)}`);
+      // The supplied fragment keeps the install commands in the closed "Dependencies and licences" fold.
+      const installs = page.locator("#report_components--examples-installs");
+      await reveal(installs);
+      assert.equal(await installs.isVisible(), true, "the framework install commands appear when the examples render");
+      assert.ok(await installs.locator("pre").count() > 0, "the install commands are filled");
       await page.locator("#report_components--examples-visual").selectOption("kpi");
       await page.waitForFunction(() => document.querySelector("#report_components--examples-pairs").dataset.rendered === "kpi");
       await page.locator("#report_components--examples-gallery").click();
@@ -2735,6 +2858,83 @@ for (const name of ["chromium", "firefox"]) {
         const pairs = document.querySelector("#report_components--examples-pairs");
         return pairs.dataset.rendered === "layout" && !pairs.classList.contains("grid");
       });
+    });
+  });
+
+  test(`${name}: supplied legacy clinic control highlights, filters and resets`, async () => {
+    const { paths } = await interactionInventory();
+    await withPage(name, { width: 1280, height: 900 }, async (page) => {
+      await open(page, paths.get("interactive_visualization"));
+      const check = page.locator('[data-atlas-topic="interactive_visualization"] [data-atlas-legacy="clinic.mjs"] .clinicCheck');
+      await check.waitFor({ state: "attached", timeout: 30000 });
+      await reveal(check);
+      const answer = check.locator("output");
+      assert.equal(await answer.innerText(), "All clinics · 200 visits · 26.5 min mean wait");
+      await check.getByRole("button", { name: "Highlight B" }).click();
+      assert.equal(await answer.innerText(), "B highlighted · all visits · 200 visits · 26.5 min mean wait");
+      await check.getByRole("button", { name: "Filter to B" }).click();
+      assert.equal(await answer.innerText(), "Only B · 80 visits · 30.0 min mean wait");
+      assert.equal(await check.locator("tr:not([hidden]) td").count(), 2, "filtering keeps only clinic B");
+      await check.getByRole("button", { name: "Reset" }).click();
+      assert.equal(await answer.innerText(), "All clinics · 200 visits · 26.5 min mean wait");
+      assert.equal(await check.locator("tr[hidden]").count(), 0);
+    });
+  });
+
+  test(`${name}: responsive design simulator matches the supplied reference and resets`, async () => {
+    const { paths } = await interactionInventory();
+    const expected = JSON.parse(await readFile("assets/data_atlas/interactions/responsive/expected.json", "utf8"));
+    await withPage(name, { width: 1280, height: 900 }, async (page) => {
+      const previews = [];
+      page.on("request", (request) => { if (/\/review\//.test(request.url())) previews.push(request.url()); });
+      const section = await openInteractionTopic(page, paths, "html_css_frameworks");
+      const host = section.locator(".atlas-responsive");
+      assert.equal(await host.count(), 1, "the simulator mounts once");
+      // The catalogue collapses this implementation section; open the fold before measuring.
+      await reveal(host);
+      await page.waitForFunction(() => document.querySelector(".atlas-responsive")?.shadowRoot
+        ?.querySelector("#stats6")?.textContent.includes("Card"));
+      const counts = await host.evaluate((element) => {
+        const root = element.shadowRoot;
+        return {
+          views: root.querySelectorAll("#screens .view").length,
+          measurements: root.querySelectorAll("#families [data-idx]").length,
+          lengths: root.querySelectorAll("#body tr").length,
+          patterns: root.querySelectorAll("#demos .example").length,
+          opening: root.querySelectorAll("section.opening").length,
+        };
+      });
+      assert.deepEqual(counts, { views: expected.views, measurements: expected.measurements,
+        lengths: expected.lengths, patterns: expected.patterns, opening: 0 });
+      const initial = () => host.evaluate((element) => [0, 1, 2, 3, 4, 5, 6].map((i) =>
+        element.shadowRoot.getElementById(`stats${i}`)?.textContent.replace(/\s+/g, " ").trim()));
+      const before = await initial();
+      expected.initial.forEach((reading, i) =>
+        assert.ok(before[i]?.startsWith(reading), `view ${i}: ${JSON.stringify(before)}`));
+      const zoomState = await host.evaluate((element) => {
+        const zoom = element.shadowRoot.getElementById("zoom");
+        const chain = [];
+        for (let node = zoom; node; node = node.parentElement ?? node.getRootNode()?.host) {
+          const style = getComputedStyle(node);
+          if (node.hidden || style.display === "none" || style.visibility !== "visible" ||
+            (node.tagName === "DETAILS" && !node.open && node !== zoom)) {
+            chain.push(`${node.tagName.toLowerCase()}#${node.id}.${[...node.classList].join(".")} ` +
+              `hidden=${node.hidden} display=${style.display} visibility=${style.visibility}`);
+          }
+        }
+        const rect = zoom.getBoundingClientRect();
+        return { chain, rect: [rect.width, rect.height], hostRect: [element.offsetWidth, element.offsetHeight] };
+      });
+      assert.ok(zoomState.rect[0] > 0 && zoomState.rect[1] > 0 && !zoomState.chain.length,
+        `the page zoom control must be visible: ${JSON.stringify(zoomState)}`);
+      await host.locator("#zoom").fill("200");
+      await page.waitForFunction((first) => document.querySelector(".atlas-responsive").shadowRoot
+        .querySelector("#stats0").textContent.replace(/\s+/g, " ").trim() !== first, before[0]);
+      await host.locator("#reset").click();
+      assert.deepEqual(await initial(), before, "Reset simulator restores the initial readings");
+      assert.equal(await section.locator('[data-interaction-unit="responsive"]:visible').count(), 1,
+        "only the supplementary note of the composed fragment stays visible");
+      assert.deepEqual(previews, [], "the review document is never requested");
     });
   });
 

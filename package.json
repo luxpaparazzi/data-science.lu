@@ -5,9 +5,13 @@
     "test:interactions": "node atlas/run-deno-tests.mjs atlas/atlas-interactions-compose_test.ts",
     "test:atlas": "node atlas/run-deno-tests.mjs atlas/atlas-interactions-compose_test.ts atlas/atlas-frame_test.ts atlas/publish-atlas_test.ts atlas/build-atlas-pages_test.ts _translations/build-notebooks_test.ts",
     "inspect:interactions": "set ATLAS_INTERACTION_DUMP=.atlas-dev/interactions&& set ATLAS_INTERACTION_REPORT=.atlas-dev/interaction-report.json&& node atlas/run-deno-tests.mjs atlas/atlas-interactions-compose_test.ts",
-    "test:node": "node --test atlas/atlas-sql_test.js atlas/atlas-shared-data_test.js",
+    "test:node": "node --test atlas/atlas-sql_test.js atlas/atlas-shared-data_test.js atlas/filesystem-mcp_test.mjs",
     "test:browser": "node --test atlas/browser-regression_test.js",
-    "test:supplier": "cd assets/data_atlas && python -B quality-checks/build-review.py --check && python -B quality-checks/verify-v320.py && node quality-checks/verify-interactions.mjs && python -B ../../atlas/run-supplier-browser-check.py",
+    "test:supplier": "node atlas/run-supplier-checks.mjs",
+    "dev": "node atlas/dev-check.mjs",
+    "live-sources": "node atlas/live-sources.mjs record",
+    "preview": "node atlas/preview-server.mjs ensure",
+    "indexnow:preview": "node atlas/indexnow/submit.js --local-preview _site",
     "validate": "set ATLAS_VALIDATE_NO_GIT=1&& quarto run atlas/validate-site.ts --no-execute"
   },
   "dependencies": {
@@ -17,6 +21,7 @@
     "twitter-text": "3.1.0"
   },
   "devDependencies": {
+    "@j0hanz/filesystem-mcp": "2.23.0",
     "@sqlrooms/duckdb": "0.29.0",
     "@sqlrooms/room-store": "0.29.0",
     "apache-arrow": "17.0.0",

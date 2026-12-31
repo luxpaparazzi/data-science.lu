@@ -24,8 +24,8 @@ export const BROWSER_ENGINES = ["chromium", "firefox"];
 
 // Ordered: the first matching pattern classifies a browser test. Every test must match one group.
 export const BROWSER_GROUPS = [
-  { name: "interactions", description: "Supplied v321 interactive experiences (ROC, Plotly, SQLRooms, Frameworks, Hugging Face, IoT)",
-    pattern: /supplied interaction/i },
+  { name: "interactions", description: "Supplied interactive experiences (ROC, Plotly, SQLRooms, Frameworks, Hugging Face, IoT, Responsive design), legacy controls and standalone runtime files",
+    pattern: /supplied interaction|standalone application|legacy clinic|responsive design simulator/i },
   { name: "home", description: "Homepage, header, footer, About and Blog layout",
     pattern: /homepage|compact header|About and Blog|blog categories|global footer/i },
   { name: "demos", description: "Demos, studies and integrated catalogue applications",

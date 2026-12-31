@@ -16,13 +16,43 @@ Maintain the multilingual Quarto website and its Data Atlas integration. Keep vi
 ## Working method
 
 1. State the scope, inspect local changes and identify affected components, dependencies, additions, removals and routes. Never overwrite unrelated changes or delete originals. Preserve newer corrections. Resolve routine implementation choices autonomously. For substantial work estimate duration and update it when circumstances change materially. Clearly announce major steps and provide regular progress updates describing completed work, current work, remaining work and blockers.
-2. Read, search and edit actual project files directly with built-in VS Code workspace tools; do not ask the owner for separate permission for ordinary workspace access or move sources elsewhere to edit them. Use source-control views for inspection and built-in browser tools where available. An isolated copy is a test environment, not the project workspace: keep its purpose and path distinct and preserve the original files. Respect any actual permission controls. Never inspect ordinary sources through shell commands, inline scripts, history, logs, hidden exports, generated substitutes or guessed paths.
-3. Reserve terminal use for necessary builds, tests, previews and explicitly requested Git work. Never run repository Git commands automatically; perform only the specific Git operations explicitly requested by the owner. Immediately before each command, briefly explain what it does and why it is needed. Use existing validator diagnostics before separate environment probes. Explain unavoidable approvals beforehand. Respect permission controls and never retry equivalent commands to elicit approval. Run builds and tests only through the stable `package.json` scripts (`npm run test:interactions`, `test:atlas`, `test:node`, `test:browser`, `test:supplier`, `validate`) so the owner can approve each once. Never use ad-hoc inline commands such as `node -e` or `python -c` to inspect files or data; read JSON and sources with the file tools. Add or extend a named script when a new recurring check is genuinely needed.
-   - Create and edit workspace files directly without asking. Never write temporary diagnostic scripts (in `%TEMP%` or elsewhere), never run one-off Playwright/Node/Python probes, and never use shell pipelines (`curl`, `Get-Content`, `Select-String`) to inspect rendered pages or logs. Diagnose browser failures with the built-in browser tools; if they are unavailable, add precise diagnostic detail to the failing assertion message in the existing regression suite and rerun it via its npm script. Read validator logs with the file view and search tools.
-4. Limit reviews and changes to the request and its dependencies. Use descriptive names, separate responsibilities and comment non-obvious decisions. Avoid unrelated audits, refactoring, unnecessary dependencies and parallel implementations.
+2. Before every operation, choose the method in this order: (a) a built-in workspace or browser tool, or Filesystem MCP for file management; (b) an existing `npm run` script from the table below; (c) only when both are genuinely insufficient, propose one new named npm script, explaining the missing capability, and wait for approval. Never experiment with alternative commands, shell pipelines, inline code, temporary scripts or other execution methods because they are available or convenient. A permission request must result from a genuinely missing capability, never from an unnecessary choice of method; never retry an equivalent command to obtain approval. This applies to file operations, searches, diagnostics, testing, validation, browser automation and cleanup.
+3. Briefly explain each command immediately before running it. Run repository Git commands only when the owner explicitly requests that specific operation. Respect actual permission controls and never use computer-control tools.
+
+### Approved operations
+
+| Need | Approved method |
+|---|---|
+| Read, search, list files | Built-in view, grep and glob tools (also for logs and JSON). Never `Get-Content`, `Select-String`, `dir`, `node -e` or `python -c`. |
+| Create or edit files | Built-in create and edit tools, directly and without asking. An isolated copy is a test environment, not the workspace. |
+| Create directories, move, rename or retire files | Filesystem MCP (`filesystem` server in `.vscode/mcp.json`) `create` with `directories`, `stat` and `move` (see "Workspace file management"). Never use `New-Item`, `Remove-Item`, `Move-Item`, `del`, `rename` or other shell file operations, and never bundle file operations into another command. |
+| Inspect pages, layout, console, network | Built-in browser tools on `http://127.0.0.1:18765/`. Never `curl`, `Invoke-WebRequest` or one-off Playwright, Node or Python probes. |
+| Fast development checks (no render) | `npm run dev -- <group or --list, --grep, --browsers, --since-render, --changed>` |
+| Refresh live-source manifest | `npm run live-sources` |
+| Ensure the static preview | `npm run preview` |
+| Unit and composer tests | `npm run test:atlas`, `npm run test:interactions`, `npm run inspect:interactions`, `npm run test:node` |
+| Browser regression suite | `npm run test:browser` |
+| Supplier quality checks | `npm run test:supplier [-- name filters]` |
+| IndexNow read-only preview | `npm run indexnow:preview` |
+| Consolidated render and validation | `npm run validate`, then `npm run validate -- --reuse` after a fix |
+| Dependencies (only after manifest changes or missing-dependency failures) | `npm install`; browsers once with `npx playwright install --only-shell chromium firefox` |
+
+Run every command exactly as `npm run <script>` or `npm run <script> -- <arguments>`: no pipes, redirects, `$env:` prefixes, chained commands, timing wrappers or log files in `%TEMP%`. Read output from the tool result or from logs that scripts write themselves inside the ignored `.atlas-dev/`, using the file tools. Reuse open browser pages instead of opening new ones. Never compute checksums, timings or versions unless the owner asks. Diagnose browser failures with the browser tools; when that is impossible, add precise diagnostic detail to the failing assertion in the existing regression suite and rerun its script. When a recurring need is not covered, add a named script to `package.json`, record it in this table and explain the approval it needs once.
+
+### Workspace file management
+
+Filesystem MCP (`@j0hanz/filesystem-mcp`, pinned exactly in `package.json`, configured in `.vscode/mcp.json`) is the owner-approved standard for file management (2026-12-31). Its per-tool approvals persist in VS Code. Use native view, grep, glob, create and edit tools for reading and editing; use Filesystem MCP for creating directories, moving, renaming and retiring files. Do not introduce custom file-management scripts.
+
+- The server is confined to the workspace; `assets/data_atlas/`, `.git/` and `node_modules/` are read-only roots and must stay protected. Changes to `.vscode/mcp.json`, the pinned version or these protections require the owner's explicit approval. `npm run test:node` (`atlas/filesystem-mcp_test.mjs`) verifies the confinement and protections.
+- Retire obsolete files only after confirming nothing references them: move them into a new `.atlas-dev/trash/<UTC timestamp>/` batch, preserving their repository-relative paths, so they remain recoverable after MCP's temporary undo expires.
+- Never overwrite during moves or renames: `stat` every destination first and pick a free path; the server's overwrite confirmation is a last-resort safeguard, not a workflow.
+- Permanent deletion (`delete`) only with the owner's explicit approval. Bulk operations above 10 files, or any with potentially significant data loss, require the owner's explicit approval first.
+- Report moved, renamed and retired files with their trash batch in the summary. Never empty the trash; the owner does that in the VS Code Explorer.
+
+Limit reviews and changes to the request and its dependencies. Use descriptive names, separate responsibilities and comment non-obvious decisions. Avoid unrelated audits, refactoring, unnecessary dependencies and parallel implementations.
 
 Give explicit explanations of findings, failures and status, including what happened and why. Whenever reporting a failure or error, describe it in plain terms: the failing step or test, the affected page or file, the actual message, its cause and the intended fix.
-Keep unfinished work active across replies and interruptions. A failure or unfinished dependency is not a reason to end the task: continue independent work and fix the dependency where possible. Report a blocker only when no safe next step remains; never mark unresolved or unverified work complete. Never end a turn merely to report progress or ask whether to continue: give progress updates inline and keep working until the request is complete or genuinely blocked.
+Keep unfinished work active across replies and interruptions. A failure or unfinished dependency is not a reason to end the task: continue independent work and fix the dependency where possible. Report a blocker only when no safe next step remains; never mark unresolved or unverified work complete. Never end a turn merely to report progress or ask whether to continue: give progress updates inline and keep working until the request is complete or genuinely blocked. When the owner asks for status, answer briefly and continue the active work in the same turn.
 
 Never use computer-control tools or take control of the owner's desktop, applications or windows.
 
@@ -44,7 +74,7 @@ Use CSS, not JavaScript, for presentation that CSS can handle directly, includin
 
 - During implementation, batch related corrections and use source checks and focused tests against applicable existing output. Never render for each test or correction, or just to satisfy a prerequisite. A preview of older files cannot verify new changes; defer those checks until the single consolidated render after implementation is complete.
 - Iterate on presentation defects (CSS, layout, client-side scripts) in the browser, not through the validator. Start with the fastest check that can confirm the reported issue and fix failures before running broader checks. Measure at the reported viewport, neighbouring sizes and relevant breakpoints. Report measurements, and screenshots when useful, to the owner within minutes. Run the consolidated validator only once the owner-visible issue is resolved in that loop. Publication, SEO and IndexNow checks cannot be affected by presentation-only changes and are no reason to rerun it.
-- Documentation-only or validation-only changes require only affected checks. For shared browser workflow changes, run `node --test atlas\browser-regression_test.js` once against the existing rendered website; the suite automatically ensures the static preview and verifies its routes and module MIME. Add focused workflow tests as needed. Do not separately duplicate coverage in a combined rendered update.
+- Documentation-only or validation-only changes require only affected checks. For shared browser workflow changes, run `npm run test:browser` once against the existing rendered website; the suite automatically ensures the static preview and verifies its routes and module MIME. Add focused workflow tests as needed. Do not separately duplicate coverage in a combined rendered update.
 - Before a full render, confirm all requested implementation tasks are complete, no known corrections remain, feasible pre-render checks passed and full validation is necessary without a valid success for the same implementation. One component is not a completed request. Review affected changes for shared mechanisms, justified dimensions, redundant code, CSS conflicts, accessibility, responsive behaviour, authoritative data and regressions.
 
 ### Development checks
@@ -52,13 +82,13 @@ Use CSS, not JavaScript, for presentation that CSS can handle directly, includin
 Use `atlas\dev-check.mjs` for feedback in seconds or minutes during development. It never renders. Browser groups (`home`, `navigation`, `sharing`, `demos`, `examples`, `execution`) run in Chromium by default against the existing preview. Edited CSS and JavaScript are served live from source through `.atlas-dev/live-sources.json`, so the page contains the actual modifications without a render. Changes the manifest cannot map (Quarto sources, templates, catalogue, generators) need the final render.
 
 ```powershell
-node atlas\dev-check.mjs --list
-node atlas\dev-check.mjs browser:home --grep "share one scale"
-node atlas\dev-check.mjs --since-render
-node atlas\dev-check.mjs browser:home --browsers chromium,firefox
+npm run dev -- --list
+npm run dev -- browser:home --grep "share one scale"
+npm run dev -- --since-render
+npm run dev -- browser:home --browsers chromium,firefox
 ```
 
-Select checks by the change: start with one test via `--grep`, widen to its group, then other affected groups. `--since-render` and `--changed <paths>` derive the selection from `atlas\validation-plan.js`. Run unit, publication, SEO, IndexNow and Atlas example checks only when their inputs change. The validator re-records the live-source manifest after each render; otherwise run `node atlas\live-sources.mjs record`.
+Select checks by the change: start with one test via `--grep`, widen to its group, then other affected groups. `--since-render` and `--changed <paths>` derive the selection from `atlas\validation-plan.js`. Run unit, publication, SEO, IndexNow and Atlas example checks only when their inputs change. The validator re-records the live-source manifest after each render; otherwise run `npm run live-sources`.
 
 ### Final validation
 
@@ -72,13 +102,13 @@ Rendering, serving and testing are separate operations:
 - **Serving:** before browser tests, the validator ensures that the reusable static server serves `_site` at `http://127.0.0.1:18765/`. It starts the server after rendering when absent, reuses it only when its health endpoint confirms the expected server and root, and waits for readiness. The server reads current files from disk, uses correct MIME types, disables caching, and may remain running while `_site` is rebuilt. If another process occupies the port, identify it before taking action; never terminate unrelated processes. Leave the preview running for manual testing.
 - **Testing:** browser tests verify generated routes, a JavaScript module's response type and browser functionality. Do not use `curl` or `Invoke-WebRequest` to inspect pages; they never start a server or render the site.
 
-Run the consolidated validator once, explicitly disabling repository Git diagnostics:
+Run the consolidated validator once; the script disables repository Git diagnostics itself:
 
 ```powershell
-$env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute
+npm run validate
 ```
 
-Rerun after a fix with `$env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute --reuse`.
+Rerun after a fix with `npm run validate -- --reuse`.
 The static server serves the current `_site` files directly, so it needs no restart or republishing step after a render. Once the completed update is available at the stable preview, send this notice with the preview link, what to try and any outstanding checks; do not wait for browser checks. Never announce readiness during replacement. Let the automated checks finish and check uncovered routes and behaviours only.
 
 ```text
@@ -128,7 +158,7 @@ Include required infographic sources, `infograph.css`, `png/`, `portrait/`, `sha
 
 Review root `atlas-explorers.js`, `atlas-explorers.css`, `split-view.js`, `split-view.css`, `snippet-editor.js` and `example-groups.js` selectively. Never overwrite maintained implementations automatically. Trace consumers before replacing dependencies. Keep working assets until equivalents and public URLs pass rendered checks. Record exceptions by path, consumer and reason. Report unknown dependencies. Review incoming demo and study HTML, CSS and JavaScript selectively. Preserve educational behaviour, state and newer fixes. Never drop functionality to satisfy an exclusion.
 
-Consult `website-changes/` only for clarification. Never apply supplied patches or installers. The permitted supplier-side checks are `python -B assets\data_atlas\quality-checks\verify-delivery.py` (installation integrity of the extracted directory only, without archive arguments or source modifications) and the supplied interaction and release checks run through `npm run test:supplier` (its browser step runs the unchanged supplier script through `atlas/run-supplier-browser-check.py`, which corrects the Windows `.mjs` MIME mapping; it needs Python Playwright with Chromium). Do not execute other supplier-side quality checks. Leave offline reader maintenance, validation, input recomputation, editorial checks and artwork generation to the author. Do not use the offline reader for routine comparison or report omitted author tests as limitations.
+Consult `website-changes/` only for clarification. Never apply supplied patches or installers. The permitted supplier-side checks run through `npm run test:supplier` (`atlas/run-supplier-checks.mjs`; pass name filters such as `npm run test:supplier -- navigation` for a subset). It runs, unchanged and read-only from the Atlas root: `build-review.py --check`, `verify-delivery.py`, `verify-v320.py`, `verify-interactions.mjs`, `verify-standalone.mjs`, `verify-navigation.py --browser`, `verify-interactions-browser.py`, `verify-portable.py`, `stage-standalone.py` into the ignored `.atlas-dev/atlas-runtime`, `verify-standalone.py` against that staged runtime and `verify-report-editor.py`. Python checks go through `atlas/run-supplier-check.py`, which corrects the Windows `.mjs` MIME mapping; browser checks need Python Playwright with Chromium. A failing check does not stop the others; the summary lists each result. Do not execute other supplier-side quality checks. Leave offline reader maintenance, validation, input recomputation, editorial checks and artwork generation to the author. Do not use the offline reader for routine comparison or report omitted author tests as limitations.
 
 ### Generation and routing
 
@@ -140,6 +170,9 @@ Use generic rules for every matching record. Derive structure, counts, headings,
 - Schema 56 fields: render `implementation_sections`, `interactive_preview` and `fixedPreview`/`data-preview` with existing components; use `portrait.png_path` only where a separate portrait export is supplied; honour `browser_load_policy`. `interaction_units` and `interaction_placements` (mirrored by `interactions/placements.json`/`.csv`) are the authoritative inventory of supplied interactive experiences; resolve every placement by its stable `data-atlas-interaction` ID, `topic`, `action` (interactive controls, Python example or supplementary reading) and fragment span. Never hide or drop a placement; report unresolved ones by placement ID.
 - Interactions: `atlas/atlas-interactions-compose.js` composes each placement's supplied markup fragment into its topic at build time (IDs scoped as `<placement>-<local>` with `data-local-id`; links rebased; unresolved placements fail the build). `atlas/runtime/atlas-interactions.js` (with `atlas-interactions.css` and `atlas-roc-worker.js`) mounts the supplied `interactions/<unit>/controller.mjs` and `config.json` per unit, keeps saved outputs visible, and loads Plotly.js, Pyodide, SQLRooms/DuckDB-Wasm or model downloads only on explicit buttons that disclose their size. The SQLRooms React component is bundled by `atlas/build-sharing.ts` to `/assets/atlas-sqlrooms.js`. Publish controllers, configs, inputs, examples and licences; never publish the interactions README, `index.mjs`, placement inventories, `runtime/`, fragments, reference results or complete offline review documents and their navigation. Adapt supplied controllers rather than reconstructing calculations; a release is complete only when every placement renders populated and verified against the supplied reference values. If editorial configuration or reusable source material is missing, name exactly what the Atlas author must supply.
 - New chapters, recaps and interactive examples arrive as catalogue records and must appear through the generic pipeline without topic-specific code.
+- Responsive design (`responsive` unit): mount the supplied `responsive/controller.mjs` `mount(host, config, markup, styles)` once into a shadow-root host with `simulator.css`, passing `config.markup` without its opening section and external-resources footer (the catalogue section already supplies them). Keep only composed text unique to the fragment visible, forward in-page links into the shadow root, register the returned cleanup and never request `review/` documents. Verify the initial readings and counts in `responsive/expected.json`.
+- Legacy bindings (`interactions/legacy/bindings.json`): keep working host implementations in `atlas/runtime/atlas-experiments.js`; mount supplied `legacy/<module>.mjs` `mount(root, topic)` only for controls the host lacks, through an empty `data-atlas-legacy="<module>"` element placed where the supplier reader puts it, with the bound catalogue fields in the topic data.
+- Standalone applications (`interactions/standalone/`): `index.mjs`, `boot.mjs`, `host.html`, `units.json`, modules, `units/`, `shared/` and `images/` are public runtime and resolve their relative paths under `/assets/data_atlas/`; owner documents and demo shells (including `Demo-Luxembourg-Population/demo.js` with the BI/ML editors importing `editor.mjs`) stay at their existing destinations. Keep `standalone/README.md`, `standalone/expected.json`, `legacy/README.md`, `legacy/bindings.json` and `legacy/standalone.json` unpublished; use `legacy/standalone.json` only as a migration map. The browser suite checks that every `units.json` path is served with the correct module type.
 
 Tests derive expectations from the installed catalogue: never assert fixed topic, chapter, recap or example counts, page lists or example placements that a release can change. Acceptance values named in `SITEBUILDER.md` may be asserted for the release that introduces them.
 
@@ -151,7 +184,7 @@ Generate affected menus, directories and cards once before Quarto reads configur
 
 - Use `site_atlas_menu` and `site_tools_menu` for main dropdown labels and targets. Preserve descriptive SEO titles. Homepage destinations are `/data-atlas/`, `/demos/` and `/studies/`. The main Data Atlas heading opens Data Fundamentals with an independent dropdown toggle.
 - Use `demo_pages` and `study_pages` respectively for menus and cards in catalogue order. Use `directory_pages` for overview metadata. Resolve relationships by ID, `public_path` for public routes and `source_path` for local sources. Use `menu_title` with `name` fallback, `directory_description`, `open_graph.image_path`, `open_graph.image_alt` and optional `dataset_note`. Preserve short Tools labels separately from SEO titles. Preserve `seo.title`, localised routes, Testing links and legacy redirects. Report duplicate IDs or destinations.
-- Verify affected rendered menus, sidebar branches, toolbar, breadcrumbs, previous/next controls, cards and search against the catalogue and supplement. Check labels, order, destinations, active states and opening/closing with keyboard, mouse and touch on desktop and phone. Support English, French and German, preserve language choice, provide explicit English fallback and hide flags where no translations exist.
+- Verify affected rendered menus, sidebar branches, toolbar, breadcrumbs, previous/next controls, cards and search against the catalogue and supplement. Check labels, order, destinations, active states and opening/closing with keyboard, mouse and touch on desktop and phone. Support English, French and German, preserve language choice, provide explicit English fallback and hide flags where no translations exist. English is the default language: English pages that have translations always display and mark English and reset the remembered choice; the remembered French or German choice only labels navigation on English-only pages.
 
 ### Layout and reader
 
@@ -161,6 +194,7 @@ Centre the wide sidebar, toolbar and content within the shared maximum width. Pr
 
 - Use `reading_order` for continuous scrolling and sidebar order, including Introduction to the world of Data, Data Disciplines starting with Overview, Shared methods and subsequent groups. Follow `tools_navigation` for subordinate Tools: a cluster child is either a separate Tools group or a page of the cluster's own group (for example Frameworks for data visualisation, Hugging Face, Smart Home & IoT); each child gets one sidebar entry with its catalogue label, in catalogue order. Start breadcrumbs with “Disciplines” except in Tools. Retain “Data Disciplines” in the sidebar.
 - Give each topic one sidebar home. Category headings open the first page. Respect clickable `heading_target` without duplicate children. Data Analytics links directly. Titles navigate and expand without closing other branches. Provide separate keyboard-operable disclosure controls only for parents. Keep related shortcuts contextual.
+- Generate the sidebar, breadcrumbs and search from the catalogue in `atlas/atlas-navigation.js`: group and chapter summaries use `group.name`/`chapter.name`; `navigation_group_overview` and chapter `include_landing_in_list` landings and `tools_navigation` cluster landings may also appear as plain shared links, while every page keeps exactly one primary entry and only the active destination carries `aria-current`. Never show a child with its parent's label, list each named section once under its owning page, and deduplicate search hits by destination while keeping distinct section anchors. `assertCatalogueNavigation` in `atlas/build-atlas-pages_test.ts` enforces these invariants against the installed catalogue.
 - Preserve Time Series sections, contextual Data Visualization links, reference table and independent plots. Follow the Tools hierarchy for Publishing, recaps and directory. Retain overview clinic report, explorer and benchmark links.
 - Keep topic search in the toolbar and cookie preferences at the content end. Display preferences for SQL, Python, Git, Tools and External sources stay visible, wrap inline after their label, control corresponding disclosures and persist across topics and visits.
 - Atlas fullscreen hides only the site header. Keep the toolbar and restore navigation through its logo. Code-pair fullscreen isolates the pair and controls. Escape restores prior view and focus.
@@ -246,7 +280,7 @@ Use `_translations/analytics.html` with Quarto express consent. Block Google Ana
 
 Locally the consolidated validator also runs the IndexNow tests and a read-only preview against the latest published state. It does not submit URLs. GitHub renders the locally validated site without repeating the full regression or browser suites.
 
-The validator sets `ATLAS_VALIDATE_NO_GIT=1` internally for its child processes and skips repository Git diagnostics; also set it explicitly before each full run. It may query the GitHub API for the latest deployment and confirmed IndexNow submissions. Run local Git operations only when explicitly requested by the owner.
+The validator sets `ATLAS_VALIDATE_NO_GIT=1` internally for its child processes and skips repository Git diagnostics; `npm run validate` sets it before the run. It may query the GitHub API for the latest deployment and confirmed IndexNow submissions. Run local Git operations only when explicitly requested by the owner.
 
 Reading job logs may require `GH_TOKEN` or `GITHUB_TOKEN` with Actions read access. Without it the report explicitly says the submission details are unavailable.
 
@@ -263,24 +297,25 @@ Use the following commands only for a specific failure, uncovered check or expli
 ### Standalone IndexNow diagnostic
 
 ```powershell
-node atlas/indexnow/submit.js --local-preview _site
+npm run indexnow:preview
 ```
 
 ### Focused Deno tests
 
 ```powershell
-& 'C:\Program Files\Quarto\bin\tools\x86_64\deno.exe' test --allow-read --allow-write --allow-run atlas\atlas-frame_test.ts _translations\build-notebooks_test.ts atlas\publish-atlas_test.ts
+npm run test:atlas
+npm run test:interactions
 ```
-
-For a narrower change, use the same Deno command with only the relevant test file or files.
 
 ### SQL execution tests
 
 ```powershell
-node --test atlas\atlas-sql_test.js atlas\atlas-shared-data_test.js
+npm run test:node
 ```
 
 ### Worktree and whitespace checks
+
+Only when the owner explicitly requests these Git operations:
 
 ```powershell
 git --no-pager status --short
@@ -289,6 +324,6 @@ git --no-pager -c core.safecrlf=false diff --check
 
 ### Local preview
 
-Use only `http://127.0.0.1:18765/`. The normal validation workflow starts or reuses the static server with `node atlas\preview-server.mjs ensure` after rendering and before browser tests. It serves `_site` from disk with development caching disabled and correct HTML, JavaScript, CSS, SVG, JSON, WASM, binary, image and font MIME types. The launcher verifies the server identity and root, identifies any other process occupying the port, never terminates processes, waits for readiness and leaves the preview available for manual testing.
+Use only `http://127.0.0.1:18765/`. The normal validation workflow starts or reuses the static server after rendering and before browser tests; `npm run preview` ensures it on demand. It serves `_site` from disk with development caching disabled and correct HTML, JavaScript, CSS, SVG, JSON, WASM, binary, image and font MIME types. The launcher verifies the server identity and root, identifies any other process occupying the port, never terminates processes, waits for readiness and leaves the preview available for manual testing.
 
 Inspect the preview with the built-in browser tools, not `curl.exe` or `Invoke-WebRequest`. Reserve `quarto preview --port 18765 --no-browser` for interactive development when automatic rendering is explicitly wanted; it is not a prerequisite for consolidated validation and may invoke the renderer during startup.

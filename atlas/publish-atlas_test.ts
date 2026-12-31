@@ -124,7 +124,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }
     for (const path of ["README.md", "index.mjs", "placements.csv", "placements.json", "runtime/offline.js",
       "roc/fragments/roc.html", "roc/reference/08.js", "roc/controller.mjs", "roc/config.json",
-      "inputs/population.json", "frameworks/LICENSES.txt"]) {
+      "inputs/population.json", "frameworks/LICENSES.txt", "standalone/README.md", "standalone/expected.json",
+      "standalone/index.mjs", "standalone/units.json", "standalone/boot.mjs", "legacy/README.md",
+      "legacy/bindings.json", "legacy/standalone.json", "legacy/clinic.mjs"]) {
       await write(`_site/assets/data_atlas/interactions/${path}`, "interaction file");
     }
     await write("assets/data_atlas/Demo-Luxembourg-Population/share-demo.mjs", "export const share = true;");
@@ -264,10 +266,12 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     const interactionExists = (path: string) => Deno.stat(`${root}/_site/assets/data_atlas/interactions/${path}`)
       .then(() => true, () => false);
     for (const path of ["README.md", "index.mjs", "placements.csv", "placements.json", "runtime",
-      "roc/fragments", "roc/reference"]) {
+      "roc/fragments", "roc/reference", "standalone/README.md", "standalone/expected.json", "legacy/README.md",
+      "legacy/bindings.json", "legacy/standalone.json"]) {
       if (await interactionExists(path)) throw new Error(`interactions/${path} must stay unpublished`);
     }
-    for (const path of ["roc/controller.mjs", "roc/config.json", "inputs/population.json", "frameworks/LICENSES.txt"]) {
+    for (const path of ["roc/controller.mjs", "roc/config.json", "inputs/population.json", "frameworks/LICENSES.txt",
+      "standalone/index.mjs", "standalone/units.json", "standalone/boot.mjs", "legacy/clinic.mjs"]) {
       if (!await interactionExists(path)) throw new Error(`interactions/${path} must remain public`);
     }
     const sourceDemoScript = await Deno.readTextFile(`${root}/assets/data_atlas/demos/self-service-bi/demo.js`);

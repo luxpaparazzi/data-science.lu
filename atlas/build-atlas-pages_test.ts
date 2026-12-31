@@ -4,6 +4,127 @@ import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { buildAtlasPages, exampleTechnologies, galleryIndexPages } from "./build-atlas-pages.ts";
 import { CATALOGUE_PATH, CATALOGUE_PUBLIC_URL, readCatalogue } from "./catalogue.js";
 
+type NavigationRow = { key: string; label: string; path: string[]; parents: string[]; category: string };
+const decodeHtml = (value: string) => value.replace(/<[^>]*>/g, "").replaceAll("&lt;", "<").replaceAll("&gt;", ">")
+  .replaceAll("&quot;", '"').replaceAll("&amp;", "&").trim();
+const linkKey = (href: string) => {
+  const [path, anchor] = href.split("#");
+  return anchor ? decodeURIComponent(anchor) : path.replace(/^\/(?:data-atlas|__atlas-prototype)\//, "").replace(/\/$/, "");
+};
+
+// Mirrors the supplier's verify-navigation.py browser walk: every link with the summaries of the disclosures that
+// contain it (excluding the disclosure whose summary holds the link) and the destinations of those summaries.
+function navigationRows(html: string): NavigationRow[] {
+  const rows: NavigationRow[] = [];
+  const stack: { summary: string; summaryKey: string; inSummary: boolean; summaryStart: number }[] = [];
+  let link: { key: string; start: number; frames: typeof stack } | null = null;
+  // Category headings are not disclosures, but entries beneath different headings occupy different positions.
+  let category = "";
+  let inCategory = false;
+  for (const match of html.matchAll(/<(\/?)(details|summary|a|div)\b([^>]*)>/g)) {
+    const [, close, name, attrs] = match;
+    const end = match.index! + match[0].length;
+    const top = stack.at(-1);
+    if (name === "div") {
+      if (!close && attrs.includes('class="atlas-tree-group"')) inCategory = true;
+    } else if (name === "details") {
+      if (close) stack.pop();
+      else stack.push({ summary: "", summaryKey: "", inSummary: false, summaryStart: 0 });
+    } else if (name === "summary" && top) {
+      if (close) {
+        top.inSummary = false;
+        top.summary = decodeHtml(html.slice(top.summaryStart, match.index));
+      } else Object.assign(top, { inSummary: true, summaryStart: end });
+    } else if (name === "a" && !close) {
+      const key = linkKey(/href="([^"]*)"/.exec(attrs)?.[1] ?? "");
+      if (top?.inSummary && !top.summaryKey) top.summaryKey = key.split("#")[0];
+      link = { key, start: end, frames: stack.filter((frame) => !frame.inSummary) };
+    } else if (name === "a" && link) {
+      const label = decodeHtml(html.slice(link.start, match.index));
+      if (inCategory) [category, inCategory] = [label, false];
+      rows.push({ key: link.key, label, category,
+        path: link.frames.map((frame) => frame.summary), parents: link.frames.map((frame) => frame.summaryKey) });
+      link = null;
+    }
+  }
+  return rows;
+}
+
+// deno-lint-ignore no-explicit-any
+function assertCatalogueNavigation(nav: any, catalog: any, search: Record<string, string>) {
+  const normal = (value: string) => value.normalize("NFKC").toLowerCase().replaceAll("&", "and").replace(/[\W_]+/gu, "");
+  const order: string[] = catalog.reading_order;
+  const ids = new Set(order);
+  const sections = new Map<string, [string, string]>();
+  for (const page of nav.pages) {
+    for (const section of page.sections) {
+      if (sections.has(section.anchor) || ids.has(section.anchor)) throw new Error(`Duplicate section anchor ${section.anchor}`);
+      sections.set(section.anchor, [page.id, section.title]);
+    }
+  }
+  const shared = new Set<string>();
+  const categories = new Map<string, string>();
+  for (const chapter of catalog.chapters) {
+    if (!categories.has(chapter.navigation_group)) {
+      categories.set(chapter.navigation_group, chapter.navigation_group_overview ?? chapter.landing);
+    }
+    if (chapter.include_landing_in_list) shared.add(chapter.landing);
+  }
+  for (const id of categories.values()) shared.add(id);
+  for (const cluster of catalog.tools_navigation) shared.add(cluster.landing);
+  const empty = new Set<string>();
+  const rows = navigationRows(renderAtlasNavigation(nav, order[0], empty));
+  const seen = new Set<string>();
+  const counts = new Map<string, number>();
+  for (const row of rows) {
+    const label = normal(row.label);
+    if (!label || row.path.some((entry) => normal(entry) === label)) {
+      throw new Error(`Navigation label repeats an ancestor: ${JSON.stringify(row)}`);
+    }
+    const position = JSON.stringify([row.category, row.path, label]);
+    if (seen.has(position)) throw new Error(`Duplicate navigation entry: ${JSON.stringify(row)}`);
+    seen.add(position);
+    counts.set(row.key, (counts.get(row.key) ?? 0) + 1);
+    const owner = sections.get(row.key);
+    if (owner && (row.parents.at(-1) !== owner[0] || row.label !== owner[1])) {
+      throw new Error(`Section ${row.key} must be "${owner[1]}" beneath ${owner[0]}: ${JSON.stringify(row)}`);
+    }
+  }
+  const visited = [...new Set(rows.map((row) => row.key).filter((key) => ids.has(key)))];
+  if (JSON.stringify(visited) !== JSON.stringify(order)) throw new Error("Sidebar order must follow reading_order");
+  for (const [key, count] of counts) {
+    if (count !== (shared.has(key) ? 2 : 1)) throw new Error(`${key} appears ${count} times in the sidebar`);
+  }
+  const missing = [...sections.keys()].filter((anchor) => !counts.has(anchor));
+  if (missing.length) throw new Error(`Missing named sections: ${missing.join(", ")}`);
+  for (const id of order) {
+    const current = [...renderAtlasNavigation(nav, id, empty).matchAll(/<a [^>]*aria-current="page"[^>]*>([^<]*)<\/a>/g)];
+    if (current.length !== 1 || !current[0][0].includes(`data-nav-id="${id}"`)) {
+      throw new Error(`${id} must be the only current sidebar destination`);
+    }
+  }
+  // v325 acceptance labels and search hits from the supplier's navigation check.
+  for (const [id, label] of [["smart_home_iot", "Introduction"], ["project_luxembourg_population", "Luxembourg Population"],
+    ["data_disciplines", "Overview"], ["flow_maps", "Flow maps & Flowmap City"]]) {
+    const current = /<a [^>]*aria-current="page"[^>]*>([^<]*)<\/a>/.exec(renderAtlasNavigation(nav, id, empty))?.[1];
+    if (decodeHtml(current ?? "") !== label) throw new Error(`${id} current label is "${current}", expected "${label}"`);
+  }
+  for (const [query, wanted] of [["Smart Home & IoT", "smart_home_iot"], ["Data Fundamentals", "data_fundamentals"],
+    ["SQL", "sql-overview"], ["Responsive design", "responsive-design"], ["Device compatibility", "smart_home_iot-part-5"],
+    ["Hugging Face", "hf_ecosystem"], ["History and pagination", "web_api_data_import-part-3"]]) {
+    const hits = navigationRows(renderAtlasNavigation(nav, order[0], empty, normalizeAtlasSearch(query), search))
+      .map((row) => row.key);
+    if (new Set(hits).size !== hits.length) throw new Error(`Duplicate search results for "${query}": ${hits.join(", ")}`);
+    if (!hits.includes(wanted)) throw new Error(`Search "${query}" must find ${wanted}: ${hits.join(", ")}`);
+  }
+  for (const id of order) {
+    const labels = atlasBreadcrumb(nav, id).map((entry: { name: string }) => normal(entry.name));
+    if (labels.some((label: string, position: number) => position && label === labels[position - 1])) {
+      throw new Error(`Breadcrumb for ${id} repeats a label: ${labels.join(" / ")}`);
+    }
+  }
+}
+
 Deno.test("gallery data retains all plot examples and their owning pages", async () => {
   const source = await readCatalogue();
   const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
@@ -275,7 +396,7 @@ Deno.test("page-based Tools clusters nest landing sections beneath the landing e
     ],
   };
   const html = renderAtlasNavigation(navigation, "hub", new Set());
-  const nested = html.match(/<details data-tree-group="tools-hub-sections" open><summary data-nav-level="3"><a[^>]*data-nav-id="hub"[^>]*>Hub<\/a><\/summary><a[^>]*data-nav-level="4"[^>]*href="\/data-atlas\/hub\/#part">Part<\/a><\/details>/);
+  const nested = html.match(/<details data-tree-group="hub" open><summary data-nav-level="3"><a[^>]*data-nav-id="hub"[^>]*>Hub<\/a><\/summary><a[^>]*data-nav-level="4"[^>]*href="\/data-atlas\/hub\/#part">Part<\/a><\/details>/);
   if (!nested || html.indexOf('data-nav-id="leaf"') < html.indexOf("#part")) {
     throw new Error(`Landing sections must be nested under the landing entry: ${html}`);
   }
@@ -438,6 +559,7 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
     if (!sharedJson) throw new Error("Missing shared Atlas navigation data");
     const shared = JSON.parse(sharedJson);
     const nav = shared.navigation;
+    assertCatalogueNavigation(nav, catalog, JSON.parse(await Deno.readTextFile(`${root}/search.json`)));
     const expectedPlots = renderer.pages.flatMap((page: { examples?: { section?: string; id: string }[] }) =>
       (page.examples ?? []).filter((example) => example.section === "plot").map((example) => example.id));
     const builtPlots = shared.galleryPages.flatMap((page: { examples: { id: string }[] }) =>

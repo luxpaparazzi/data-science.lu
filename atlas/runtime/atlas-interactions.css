@@ -50,6 +50,15 @@
   color: #6b1712;
   font-size: 0.9rem;
 }
+/* Responsive design: the supplied controller renders into .atlas-responsive; the composed shells stay hidden. */
+[data-interaction-unit="responsive"]:not(p.note) {
+  display: none;
+}
+.atlas-responsive {
+  display: block;
+  margin: 1rem 0;
+  max-width: 100%;
+}
 .atlas-interaction-copybuffer {
   position: fixed;
   inset: 0 auto auto 0;

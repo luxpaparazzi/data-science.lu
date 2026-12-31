@@ -1001,8 +1001,45 @@ async function initSqlRooms(group) {
   });
 }
 
+// ---------------------------------------------------------------- Responsive design
+// The supplied controller renders the measurement guide, CSS examples and seven-screen simulator
+// into a shadow root with its own stylesheet (interactions/README.md). The catalogue section
+// already shows the introduction, diagrams and readings, so the opening section and the external
+// resources are removed from the mounted markup and the composed shells are hidden.
+async function initResponsive(group) {
+  const [data, styles, module] = await Promise.all([
+    config("responsive"), fetchText("responsive/simulator.css"), controller("responsive")]);
+  const template = document.createElement("template");
+  template.innerHTML = data.markup;
+  template.content.querySelector("section.opening")?.remove();
+  for (const details of template.content.querySelectorAll(":scope > details")) {
+    if (details.querySelector(":scope > footer")) details.remove();
+  }
+  const markup = [...template.content.childNodes]
+    .map((node) => node.nodeType === Node.ELEMENT_NODE ? node.outerHTML : node.textContent).join("");
+  const kept = (part) => part.matches("p.note");
+  const anchor = group.parts.find((part) => !kept(part) && !part.matches("figure"));
+  if (!anchor) throw new Error("Missing responsive design placement");
+  const host = element("div", { className: "atlas-responsive", id: `${group.id}-host` });
+  anchor.before(host);
+  const cleanup = module.mount(host, data, markup, styles);
+  cleanups.add(cleanup);
+  for (const part of group.parts) {
+    if (!kept(part)) part.hidden = true;
+  }
+  // Links inside the catalogue text address the composed ids; follow them into the shadow root.
+  group.section.addEventListener("click", (event) => {
+    const link = event.target.closest(`a[href^="#${CSS.escape(group.id)}-"]`);
+    const target = link && host.shadowRoot?.getElementById(link.hash.slice(group.id.length + 2));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ block: "start" });
+  });
+}
+
 const UNITS = {
   iot: initIot,
+  responsive: initResponsive,
   "hugging-face": initHuggingFace,
   frameworks: initFrameworks,
   plotly: initPlotly,

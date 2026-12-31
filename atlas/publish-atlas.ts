@@ -884,7 +884,13 @@ for (const unit of interactionEntries) {
     continue;
   }
   if (!unit.isDirectory) continue;
-  for (const name of ["fragments", "reference"]) {
+  // standalone/index.mjs is the public v324 entry point; only its documentation, reference
+  // results and the legacy lookup and migration inventories stay private.
+  const privateEntries = {
+    standalone: ["README.md", "expected.json"],
+    legacy: ["README.md", "bindings.json", "standalone.json"],
+  }[unit.name] ?? [];
+  for (const name of ["fragments", "reference", ...privateEntries]) {
     try {
       await Deno.remove(`${path}/${name}`, { recursive: true });
     } catch (error) {

@@ -1,20 +1,34 @@
-# Tutorial: Kubuntu on Hyper-V with NVIDIA GPU Acceleration
+# Kubuntu on Hyper-V: Desktop Integration and NVIDIA GPU Acceleration
 
-**Full-screen KDE, Windows desktop integration, and RTX 4070–accelerated OpenGL**  
-GWM.lu · 31 December 2026
+**A step-by-step guide to a full-screen KDE desktop and GPU-accelerated OpenGL in a Windows-hosted virtual machine**  
+Reference setup documented: 31 December 2026
 
-This tutorial takes a newly installed Kubuntu Hyper-V VM through two tasks: enabling an integrated desktop through Hyper-V Enhanced Session, then making Linux applications and KDE use the host's NVIDIA GPU through Mesa D3D12.
+Have you installed Kubuntu in Hyper-V, but found that the desktop feels sluggish, the display does not fit your screen, or Windows–Linux clipboard integration is missing? Does `glxinfo -B` report `llvmpipe` and `Accelerated: no`, even though your Windows computer has a capable NVIDIA graphics card?
 
-The completed installation produced this result inside its Enhanced Session:
+This tutorial walks through a configuration that addresses two separate parts of that problem: **desktop integration through Hyper-V Enhanced Session**, and **hardware-accelerated OpenGL through an NVIDIA GPU partition**. It is intended for readers who want a complete KDE desktop inside a normal Hyper-V virtual machine, whether for software development, everyday Linux applications, or a separate Linux workspace.
+
+The VM remains a Kubuntu installation managed through Hyper-V Manager. The procedure does not convert it to WSL, replace KDE, or require project-specific development software. It uses WSL's graphics libraries as part of the GPU bridge, not a WSL distribution as the desktop.
+
+## Is this tutorial for you?
+
+The closest match is a **Generation 2 Kubuntu VM on a Windows Hyper-V host with an NVIDIA GPU**. You can already boot the VM, but want better full-screen integration and a rendering path that uses the GPU instead of the CPU-based LLVMpipe renderer.
+
+The walkthrough starts after Kubuntu has been installed. It covers SSH access, Enhanced Session, avoiding competing graphical logins, assigning the GPU, installing the Linux driver and graphics libraries, and applying the working renderer to KDE. If Enhanced Session is already working, compare its configuration with steps 1–3 rather than overwriting working settings unnecessarily; the GPU-specific work starts in step 4.
+
+**The reference hardware is an RTX 4070.** The exact software versions are listed below. Readers with a similar NVIDIA setup can use this as a starting point, but different GPU models, kernels, desktop environments, or xRDP versions still need their own compatibility checks. This is not a universal GPU-passthrough recipe for every Linux distribution or graphics card.
+
+The demonstrated OpenGL result was:
 
 ```text
 Accelerated: yes
 OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 4070)
 ```
 
-The approach keeps Kubuntu as a normal Hyper-V VM. It does not convert it to WSL or replace KDE.
+A successful application test is the first milestone. The final step separately checks whether KDE's compositor is using the accelerated renderer too.
 
-> **Scope:** This is a rebuild tutorial based on the successful installation, not an instruction to rerun everything on the working VM. GPU acceleration here uses a community kernel module. The versions below identify the demonstrated configuration; compatibility with other kernels, GPUs, or newer packages is not established by this guide.
+> **Project background:** This tutorial was developed while creating a Linux development platform for **GWM.lu**. That project provided the practical setting for the work; the instructions themselves are not specific to GWM.lu and do not require its applications, accounts, or files.
+
+> **Scope:** This is a rebuild tutorial based on a working installation, not an instruction to rerun everything on an already configured VM. The GPU path uses a community kernel module. The reference configuration identifies what was demonstrated; compatibility with other kernels, GPUs, or newer packages is not established by this guide.
 
 ## Before you begin
 
@@ -24,8 +38,6 @@ Start with a **Generation 2 Kubuntu VM** that boots normally, has network access
 
 | Component | Configuration used |
 |---|---|
-| VM name | `Kubuntu` |
-| Linux user | `plean` |
 | Host GPU | NVIDIA GeForce RTX 4070 |
 | Guest distribution | Kubuntu / Ubuntu 26.04-series |
 | Linux kernel | `7.0.0-56-generic` |
@@ -34,7 +46,28 @@ Start with a **Generation 2 Kubuntu VM** that boots normally, has network access
 | Mesa | `26.2.4` |
 | GPU module installer | `staralt/dxgkrnl-dkms`, revision `02565c9` |
 
-Use your own VM name and Linux username where applicable. The Windows blocks define `$vm = 'Kubuntu'`; the file-copy block defines `$linuxUser = 'plean'`. Linux commands use `$HOME`, so run them as your normal user, **not from a root login**.
+### Adapt the example names to your machine
+
+The commands use the following examples. Replace them where indicated; no particular VM name or Linux username is required.
+
+| Setting | Example used in the commands | Where to adapt it |
+|---|---|---|
+| Hyper-V VM name | `Kubuntu` | `$vm` in step 4 and the `vmconnect.exe` command |
+| Linux username | `linuxuser` | `$linuxUser` in step 6; use your existing normal account |
+| NVIDIA GPU model | `NVIDIA GeForce RTX 4070` | `$gpuName` in step 6; use the exact Windows-reported name |
+| GPU PCI identifier | `VEN_10DE&DEV_2786` | `$gpuIdPattern` in step 4; this default identifies the reference RTX 4070 |
+| VM address | Your VM's current IPv4 address | Enter it when the copy script prompts |
+
+For a different NVIDIA GPU, identify its values in **Windows PowerShell** before adapting the two GPU selectors:
+
+```powershell
+Get-CimInstance Win32_VideoController | Format-Table Name, PNPDeviceID
+Get-VMHostPartitionableGpu | Select-Object Name
+```
+
+The selected GPU must appear in the partitionable-GPU output. These checks identify the host device; they do not prove that the Linux driver supports a different model. Keep the two selectors pointed at the same physical GPU, especially on hosts that also have integrated graphics.
+
+Linux commands use `$HOME`, so run them as your normal user, **not from a root login**. The account name `linuxuser` is only an example; do not create an extra account for this tutorial.
 
 ### Know which terminal to use
 
@@ -232,7 +265,7 @@ Save your open work and shut down Kubuntu:
 sudo poweroff
 ```
 
-## 4. Configure Hyper-V and attach the RTX 4070
+## 4. Configure Hyper-V and attach the NVIDIA GPU
 
 ### 4.1 Enable Enhanced Session on the host
 
@@ -249,7 +282,7 @@ These host controls allow VMConnect to offer an enhanced connection when the gue
 
 **Windows — Administrator PowerShell, with Kubuntu off**
 
-The block below selects the RTX 4070 by its PCI identifier, sets the GPU address-space options used in the working setup, and enables the Hyper-V socket transport. The virtual TPM is not changed. [7]
+The block below selects the NVIDIA GPU using `$gpuIdPattern`, sets the GPU address-space options used in the reference setup, and enables the Hyper-V socket transport. The default identifier matches the demonstrated RTX 4070; use the matching identifier from your own host if you are adapting the guide. The virtual TPM is not changed. [7]
 
 As in the recorded host setup, new and automatic checkpoints are disabled for this VM; existing checkpoints are not deleted.
 
@@ -258,18 +291,19 @@ Your existing **startup RAM, maximum RAM, and Dynamic Memory policy are preserve
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
-    $vm = 'Kubuntu'
+    $vm = 'Kubuntu'  # Your existing Hyper-V VM name.
+    $gpuIdPattern = 'VEN_10DE&DEV_2786'  # Reference RTX 4070; adapt if needed.
 
     if ((Get-VM -Name $vm).State -ne 'Off') {
         throw 'Shut down Kubuntu normally before continuing.'
     }
 
-    # Select the RTX 4070 rather than the Intel integrated GPU.
+    # Select a specific NVIDIA GPU, not an arbitrary or integrated adapter.
     $gpu = @(Get-VMHostPartitionableGpu |
-        Where-Object { $_.Name -match 'VEN_10DE&DEV_2786' })
+        Where-Object { $_.Name -match $gpuIdPattern })
 
     if ($gpu.Count -ne 1) {
-        throw 'Could not uniquely identify the RTX 4070. No settings changed.'
+        throw 'Could not uniquely identify the selected NVIDIA GPU. Check $gpuIdPattern. No settings changed.'
     }
 
     $existing = @(Get-VMGpuPartitionAdapter -VMName $vm)
@@ -318,14 +352,16 @@ Your existing **startup RAM, maximum RAM, and Dynamic Memory policy are preserve
 }
 ```
 
-**Expected:** Kubuntu is running, its transport is `HvSocket`, and its GPU instance path contains `VEN_10DE&DEV_2786`.
+**Expected:** your VM is running, its transport is `HvSocket`, and its GPU instance path contains the identifier you selected (`VEN_10DE&DEV_2786` in the RTX 4070 example).
 
 The `1GB` and `16GB` MMIO settings are device address-space windows, not guest RAM assignments. Attaching a GPU partition does not yet prove that Linux can use it; the next steps supply the missing driver and libraries. [7]
 
 ### 4.3 Connect to the integrated desktop
 
+Use your VM's name in place of `Kubuntu` when it differs:
+
 ```powershell
-vmconnect.exe localhost Kubuntu /edit
+vmconnect.exe localhost "Kubuntu" /edit
 ```
 
 Select your desired resolution or full-screen display in the Enhanced Session dialog. Enable clipboard redirection in the local-resource options as needed. [6]
@@ -400,12 +436,13 @@ The kernel module needs the WSL D3D12/DXCore runtime and the Linux userspace com
 
 **Windows — Administrator PowerShell, with Kubuntu running**
 
-The block finds the active RTX 4070 driver directory and the graphics runtime, then copies them through SSH. It prompts for the same IPv4 address used in PuTTY. Change `$linuxUser` if your account has another name.
+The block finds the active driver directory for the selected NVIDIA GPU and the graphics runtime, then copies them through SSH. Set `$linuxUser` to your existing Linux account and `$gpuName` to the exact Windows-reported name of the GPU assigned in step 4. It prompts for the same IPv4 address used in PuTTY.
 
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
-    $linuxUser = 'plean'
+    $linuxUser = 'linuxuser'  # Replace with your existing Linux username.
+    $gpuName = 'NVIDIA GeForce RTX 4070'  # Exact name of the GPU from step 4.
 
     Get-Command ssh.exe, scp.exe -ErrorAction Stop | Out-Null
 
@@ -427,10 +464,10 @@ The block finds the active RTX 4070 driver directory and the graphics runtime, t
     }
 
     $nvidia = @(Get-CimInstance Win32_VideoController |
-        Where-Object { $_.Name -eq 'NVIDIA GeForce RTX 4070' })
+        Where-Object { $_.Name -eq $gpuName })
 
     if ($nvidia.Count -ne 1) {
-        throw 'Could not uniquely identify the RTX 4070.'
+        throw 'Could not uniquely identify the selected NVIDIA GPU. Check $gpuName.'
     }
 
     $driver = [regex]::Match(
@@ -523,7 +560,7 @@ The block finds the active RTX 4070 driver directory and the graphics runtime, t
 
 No ordinary NVIDIA Linux kernel driver is added. The copied libraries complete the userspace bridge to the GPU already assigned by Hyper-V.
 
-## 7. Prove that OpenGL uses the RTX 4070
+## 7. Verify that OpenGL uses the assigned NVIDIA GPU
 
 **Kubuntu — Konsole inside Enhanced Session, without `sudo`**
 
@@ -535,7 +572,7 @@ env -u LIBGL_ALWAYS_SOFTWARE -u LIBGL_ALWAYS_INDIRECT LD_LIBRARY_PATH="/usr/lib/
 
 It selects the Mesa D3D12 driver and NVIDIA adapter for this command only. [11]
 
-**Required result:**
+**Required result:** `Accelerated: yes` and a D3D12 renderer identifying your assigned NVIDIA GPU. The reference RTX 4070 produced:
 
 ```text
 Device: D3D12 (NVIDIA GeForce RTX 4070)
@@ -543,7 +580,7 @@ Accelerated: yes
 OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 4070)
 ```
 
-These lines were observed in the successful installation.
+These lines were observed in the reference installation. For another compatible model, the GPU name will differ; the important distinction is a hardware D3D12 renderer rather than `llvmpipe`.
 
 **If the renderer still says `llvmpipe`, or the command fails, stop here.** Do not force KDE to use the GPU until this test passes. Run the test in the actual desktop, not in PuTTY or a root shell.
 
@@ -582,7 +619,7 @@ source "$HOME/.config/plasma-workspace/env/gpu-pv.sh"
 glxinfo -B | grep -E 'Accelerated:|OpenGL renderer string:'
 ```
 
-Expected—and observed in the installation:
+Expected for the reference GPU—and observed during the installation:
 
 ```text
     Accelerated: yes
@@ -624,7 +661,7 @@ d3d12
 NVIDIA
 ```
 
-The application test should report `Accelerated: yes` and `D3D12 (NVIDIA GeForce RTX 4070)`.
+The application test should report `Accelerated: yes` and a D3D12 renderer naming your NVIDIA GPU (`D3D12 (NVIDIA GeForce RTX 4070)` in the reference setup).
 
 For **KDE compositing** to be hardware-accelerated, its own report must also identify that NVIDIA/D3D12 renderer and say `Compositing is active`. An active compositor alone is not enough; it can also run on software rendering.
 
@@ -644,7 +681,7 @@ KDE / OpenGL applications
     → copied WSL and NVIDIA libraries
     → /dev/dxg and dxgkrnl
     → Hyper-V GPU partition
-    → NVIDIA RTX 4070
+    → assigned NVIDIA GPU
 ```
 
 Enhanced Session still delivers the desktop to Windows through xRDP and HvSocket. **Accelerated rendering does not automatically mean NVIDIA hardware encoding for xRDP**, nor does this tutorial configure CUDA, Vulkan, or browser-specific video acceleration.
@@ -702,7 +739,7 @@ The guest contains copied files, not a live synchronization with Windows. After 
 
 ## References
 
-These references are retained from the setup guide and its source conversation. The measured result for this machine comes from the supplied command output; documentation explains the interfaces, not compatibility with every future release.
+The references below document the components and interfaces used in the walkthrough. The demonstrated results come from the reference installation; these sources do not establish compatibility with every GPU model or future software release.
 
 1. [Microsoft — WSL basic commands][1]
 2. [xRDP 0.10.1 — configuration template][2]

@@ -13,4 +13,14 @@
 .tsLab output { display: block; color: #154767; font-weight: 600; }
 .tsPlot { overflow-x: auto; }
 .tsLab svg { display: block; width: 100%; min-width: 31rem; max-width: 52rem; margin: .5rem auto; }
+.clinicCheck { padding: .75rem; border-radius: .42rem; border: 1px solid #c8dfe3; background: #fff; margin: .75rem 0; }
+.clinicCheck button { margin: .3rem .28rem .3rem 0; min-height: 2.5rem; padding: .4rem .65rem; font: inherit; font-size: .95rem; cursor: pointer; }
+.clinicCheck button[aria-pressed="true"] { background: #026861; color: #fff; }
+.clinicCheck button:focus-visible { outline: 3px solid #19578b; outline-offset: -3px; }
+.clinicCheck output { display: block; color: #193e59; font-variant-numeric: tabular-nums; font-weight: bold; }
+.clinicData { width: 100%; max-width: 39rem; font-size: .95rem; background: #fff; text-align: center; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: .6rem 0; }
+.clinicData caption { text-align: left; padding: .3rem 0; font-weight: 650; }
+.clinicData :is(th, td) { padding: .32rem .15rem; border-bottom: 1px solid #c8dfe3; text-align: center; }
+.clinicData th { background: #e5f2f3; color: #144453; }
+.clinicData .selected :is(td, th) { background: #c9ebdf; font-weight: 700; color: #054f42; border-bottom: 2px solid #08746a; }
 @media print { .atlas-experiment { display: none; } }

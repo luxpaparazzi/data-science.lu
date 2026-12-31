@@ -24,6 +24,10 @@
   };
   const pages = ["index.html", "data-disciplines.html", "stats-foundations.html", "machine-learning-foundations.html", "data-science-foundations.html", "data-engineering-foundations.html", "business-intelligence-foundations.html", "data-analysis-foundations.html", "data-analytics.html", "data-visualization.html", "experiments.html", "about.html", "blog.html", "python.html", "sql.html", "demos/business_intelligence/index.html", "demos/machine_learning/index.html", "studies/luxembourg-population/index.html"];
   const preferenceKey = "site-language";
+  // An English page that has translations is an explicit English choice; the remembered
+  // language only labels navigation on pages that exist in English alone.
+  const hasTranslation = Object.values(window.localizedPages).some((pages) => pages.includes(path));
+  if (pageLanguage === "en" && hasTranslation) window.localStorage.setItem(preferenceKey, "en");
   const preferredLanguage = window.localStorage.getItem(preferenceKey);
   const active = pageLanguage !== "en" && labels[pageLanguage] ? pageLanguage :
     labels[preferredLanguage] ? preferredLanguage : "en";
@@ -402,7 +406,7 @@
   const languageLinks = { English: "en", Français: "fr", Deutsch: "de" };
   const selector = navbar.querySelector(".navbar-nav.ms-auto");
   selector?.classList.add("language-selector");
-  if (selector) selector.hidden = !Object.values(window.localizedPages).some((pages) => pages.includes(path));
+  if (selector) selector.hidden = !hasTranslation;
   selector?.querySelectorAll("a.nav-link").forEach((link) => {
     const target = languageLinks[link.textContent.trim()];
     if (!target) return;

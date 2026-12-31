@@ -787,7 +787,14 @@ Deno.test("navigation remembers the selected language across English fallbacks",
   const directGerman = render("/de/new%20page.html", "de");
   if (directGerman.selector.hidden || directGerman.french.href !== "https://example.com/new%20page.html" ||
       directGerman.german.href !== "https://example.com/de/new%20page.html" ||
-      render("/new%20page.html", "en").home.href !== "https://example.com/de/index.html") {
+      render("/stats-foundations.html", "en").home.href !== "https://example.com/de/index.html") {
     throw new Error("Direct translated page did not set the language preference");
+  }
+  const englishTranslated = render("/new%20page.html", "en");
+  if (englishTranslated.english.getAttribute("aria-current") !== "true" ||
+      englishTranslated.german.getAttribute("aria-current") !== null ||
+      englishTranslated.home.href !== "https://example.com/" ||
+      render("/stats-foundations.html", "en").stats.label.textContent !== "Statistics") {
+    throw new Error("An English page with translations must stay English and reset the remembered language");
   }
 });

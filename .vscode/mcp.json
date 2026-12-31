@@ -1,0 +1,21 @@
+{
+  "servers": {
+    "filesystem": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/node_modules/@j0hanz/filesystem-mcp/dist/index.js",
+        "--confine-roots",
+        "--root-boundary",
+        "${workspaceFolder}",
+        "--read-only-root",
+        "${workspaceFolder}/assets/data_atlas",
+        "--read-only-root",
+        "${workspaceFolder}/.git",
+        "--read-only-root",
+        "${workspaceFolder}/node_modules",
+        "${workspaceFolder}"
+      ]
+    }
+  }
+}

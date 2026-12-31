@@ -742,7 +742,9 @@ function renderTopic(v,i){
     if(!renderNarrative)throw new Error(`Narrative renderer is unavailable for ${v.id}`);
     explanationHtml=renderNarrative(worked,{omitSummary:Boolean(repeatedSummary)});
    }else explanationHtml=explanation(worked,Boolean(repeatedSummary));
-   const body=figure+explanationHtml+exampleContext;
+   // Supplier legacy binding (interactions/legacy/bindings.json): clinic.mjs mounts into this empty element.
+   const legacyClinic=v.clinic_actions?'<div class="exampleChecks" data-atlas-legacy="clinic.mjs"></div>':'';
+   const body=figure+explanationHtml+exampleContext+legacyClinic;
    return '<details class="fold workedExample" '+groupMarker+'><summary>'+workedSummary(group,v)+'</summary>'+body+'</details>';
   },
  }:null;

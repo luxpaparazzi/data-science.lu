@@ -196,18 +196,28 @@ browser test.
 ### Validation
 
 During development, use fast checks that never render:
-`node atlas\dev-check.mjs --list` shows the checks and browser groups;
-`node atlas\dev-check.mjs browser:home --grep "<test name>"` runs one browser
+`npm run dev -- --list` shows the checks and browser groups;
+`npm run dev -- browser:home --grep "<test name>"` runs one browser
 test in Chromium within seconds, serving edited CSS and JavaScript live from
 source; `--since-render` selects the checks affected by files edited since the
 last render.
 
-Run `$env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute`
+Run `npm run validate`
 once when the implementation is complete. It performs the consolidated render
 and tests, starts or reuses the static preview, continues independent steps
 after a failure and prints a summary with durations. After fixing a failure,
-add `--reuse` to reuse the render and rerun only failed or affected steps.
-See `AGENTS.md` for the validation workflow.
+run `npm run validate -- --reuse` to reuse the render and rerun only failed or
+affected steps. See `AGENTS.md` for the validation workflow.
+
+### File management
+
+Folders are created and files moved, renamed or retired through Filesystem MCP
+(@j0hanz/filesystem-mcp, pinned in package.json, configured in
+.vscode/mcp.json). It is confined to the workspace with assets/data_atlas/,
+.git/ and node_modules/ read-only; `npm run test:node` checks this. Obsolete
+files are moved into .atlas-dev/trash/<UTC timestamp>/ with their relative
+paths preserved and are restored by moving them back. Nothing is overwritten;
+permanent deletion and batches above 10 files need the owner's approval.
 
 The loopback homepage omits the live ad slot: AdSense can reserve space there
 without serving an ad. The browser suite tests the consent-gated slot separately

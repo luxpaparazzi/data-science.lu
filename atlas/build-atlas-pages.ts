@@ -135,6 +135,7 @@ export async function buildAtlasPages(output: string, production = false) {
       temperature_series?: number[];
       transport_comparison?: string[][];
       compatibility_matrix?: unknown;
+      clinic_actions?: unknown;
       open_graph: unknown;
       twitter: unknown;
       pinterest: unknown;
@@ -161,6 +162,7 @@ export async function buildAtlasPages(output: string, production = false) {
       temperature_series: topic.temperature_series,
       transport_comparison: topic.transport_comparison,
       compatibility_matrix: topic.compatibility_matrix,
+      clinic_actions: topic.clinic_actions,
       share_path: topic.share_path,
       open_graph: topic.open_graph,
       twitter: topic.twitter,
@@ -257,6 +259,8 @@ export async function buildAtlasPages(output: string, production = false) {
         name: string;
         landing: string;
         navigation_group?: string;
+        navigation_group_overview?: string;
+        include_landing_in_list?: boolean;
         show_groups?: boolean;
         lesson_groups?: {
           id: string;
@@ -275,6 +279,8 @@ export async function buildAtlasPages(output: string, production = false) {
       name: chapter.name,
       landing: chapter.landing,
       navigation_group: chapter.navigation_group,
+      navigation_group_overview: chapter.navigation_group_overview,
+      include_landing_in_list: chapter.include_landing_in_list,
       show_groups: chapter.show_groups,
       lesson_groups: chapter.lesson_groups ?? [],
       groups: chapter.groups?.map((group) => ({
@@ -294,8 +300,8 @@ export async function buildAtlasPages(output: string, production = false) {
         gap?: { topics?: { id: string; title: string }[] };
         study_topics?: { id: string; title: string; menu_title?: string }[];
         section_topic_aliases?: string[];
-        duckdb_sections?: { anchor?: string; menu_title?: string }[];
-        implementation_sections?: { anchor?: string; menu_title?: string }[];
+        duckdb_sections?: { anchor?: string; menu_title?: string; title?: string }[];
+        implementation_sections?: { anchor?: string; menu_title?: string; title?: string }[];
         plot_gallery?: { role: string; anchor: string; title: string };
       },
     ) => ({
@@ -310,7 +316,7 @@ export async function buildAtlasPages(output: string, production = false) {
       section_topic_aliases: page.section_topic_aliases ?? [],
       sections: [...(page.duckdb_sections ?? []), ...(page.implementation_sections ?? [])]
         .filter((section) => section.anchor && section.menu_title)
-        .map((section) => ({ anchor: section.anchor, title: section.menu_title })),
+        .map((section) => ({ anchor: section.anchor, title: section.menu_title, heading: section.title })),
       plot_gallery: page.plot_gallery,
     })),
   };
@@ -346,6 +352,13 @@ export async function buildAtlasPages(output: string, production = false) {
     worked_example?: unknown;
     examples?: { title?: string }[];
   };
+  // Sidebar labels from tools_navigation (for example "Smart Home & IoT") must find their destinations.
+  const toolsNavigationLabels = new Map<string, string[]>();
+  for (const cluster of (catalog.tools_navigation ?? []) as { label: string; landing: string; children: { id: string; label: string }[] }[]) {
+    for (const child of cluster.children) {
+      toolsNavigationLabels.set(child.id, child.id === cluster.landing ? [child.label, cluster.label] : [child.label]);
+    }
+  }
   const search = Object.fromEntries(
     renderer.pages.map((
       page: SearchTopic,
@@ -375,6 +388,7 @@ export async function buildAtlasPages(output: string, production = false) {
         page.notes,
         page.study_topics,
         page.menu_title,
+        toolsNavigationLabels.get(page.id),
         page.heading,
         page.search_aliases,
         page.purposes,

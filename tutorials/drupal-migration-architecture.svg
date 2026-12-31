@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="646" viewBox="0 0 880 646" role="img" aria-labelledby="title desc">
+  <title id="title">From a live Drupal website to a local development environment</title>
+  <desc id="desc">The live Ubuntu server contains Drupal files and a database. The files are archived as ZIP and the database exported as SQL, then transferred with SFTP. On a Windows host, Hyper-V runs an Ubuntu VM with Docker and DDEV. The web container runs Nginx, PHP-FPM and Drupal, connected to a separate database container. The application and media are stored separately from persistent database storage. The production website is not changed.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="sqlArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      text { font-family: 'DejaVu Sans', 'Segoe UI', Arial, sans-serif; fill: #172b43; }
+      .stage-title { font-size: 19px; font-weight: 700; }
+      .stage-number { font-size: 14px; font-weight: 700; fill: white; text-anchor: middle; }
+      .node-title { font-size: 18px; font-weight: 700; }
+      .node-desc { font-size: 15px; fill: #475569; }
+      .note { font-size: 13px; fill: #475569; }
+      .stage-sub { font-size: 14px; fill: #475569; text-anchor: end; }
+      .icon { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <g id="folder" class="icon"><path d="M2 7V4a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M2 8h20"/></g>
+    <g id="database" class="icon"><ellipse cx="12" cy="4.5" rx="9" ry="3.5"/><path d="M3 4.5v15c0 2 4 3.5 9 3.5s9-1.5 9-3.5v-15M3 12c0 2 4 3.5 9 3.5s9-1.5 9-3.5"/></g>
+    <g id="archive" class="icon"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M12 2v3m-2 2h2m0 2h2m-4 2h2m0 2h2m-4 2h2"/><rect x="10" y="17" width="4" height="3" rx=".5"/></g>
+    <g id="file" class="icon"><path d="M5 2h10l5 5v15H5zM15 2v6h5M8 12h9M8 16h9"/></g>
+    <g id="terminal" class="icon"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="m6 8 4 4-4 4m7 0h5"/></g>
+    <g id="drive" class="icon"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="M2 14h20m-15 3h1m4 0h1"/></g>
+  </defs>
+  <rect x="0" y="0" width="880" height="646" rx="17" fill="#ffffff"/>
+
+  <!-- 01: source -->
+  <rect x="16" y="12" width="848" height="132" rx="15" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="45" cy="39" r="15" fill="#334e68"/>
+  <text x="45" y="44" class="stage-number">1</text>
+  <text x="69" y="45" class="stage-title">Live website</text>
+  <text x="840" y="44" class="stage-sub">Remote Ubuntu / Linux server</text>
+  <rect x="36" y="62" width="384" height="66" rx="9" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="460" y="62" width="384" height="66" rx="9" fill="#fff" stroke="#cbd5e1"/>
+  <g transform="translate(53 81) scale(1.05)" stroke="#334e68"><use xlink:href="#folder"/></g>
+  <text x="91" y="87" class="node-title">Drupal application</text>
+  <text x="91" y="109" class="node-desc">Code, dependencies &amp; uploads</text>
+  <g transform="translate(477 81) scale(1.05)" stroke="#334e68"><use xlink:href="#database"/></g>
+  <text x="515" y="87" class="node-title">Production database</text>
+  <text x="515" y="109" class="node-desc">MySQL or MariaDB</text>
+
+  <!-- Migration flow, two aligned lanes -->
+  <path d="M228 145 V174 M652 145 V174" fill="none" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- 02: transfer -->
+  <rect x="16" y="178" width="848" height="130" rx="15" fill="#fff8eb" stroke="#edd9b4"/>
+  <circle cx="45" cy="205" r="15" fill="#99621b"/>
+  <text x="45" y="210" class="stage-number">2</text>
+  <text x="69" y="211" class="stage-title">Download a copy</text>
+  <text x="840" y="210" class="stage-sub">SFTP / WinSCP</text>
+  <rect x="36" y="228" width="384" height="64" rx="9" fill="#fff" stroke="#e9d8bd"/>
+  <rect x="460" y="228" width="384" height="64" rx="9" fill="#fff" stroke="#e9d8bd"/>
+  <g transform="translate(53 248) scale(1.05)" stroke="#99621b"><use xlink:href="#archive"/></g>
+  <text x="91" y="253" class="node-title">ZIP archive</text>
+  <text x="91" y="274" class="node-desc">Application and media files</text>
+  <g transform="translate(477 248) scale(1.05)" stroke="#99621b"><use xlink:href="#file"/></g>
+  <text x="515" y="253" class="node-title">SQL dump</text>
+  <text x="515" y="274" class="node-desc">Database structure and content</text>
+
+  <path d="M228 309 V338 M652 309 V338" fill="none" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="246" y="329" class="note">Extract</text>
+  <text x="670" y="329" class="note">Import</text>
+
+  <!-- 03: target -->
+  <rect x="16" y="342" width="848" height="269" rx="15" fill="#e9f7f4" stroke="#9ccdc4"/>
+  <circle cx="45" cy="369" r="15" fill="#0f766e"/>
+  <text x="45" y="374" class="stage-number">3</text>
+  <text x="69" y="375" class="stage-title">Local development</text>
+  <text x="840" y="374" class="stage-sub">Windows PC · Hyper-V · Ubuntu VM</text>
+
+  <!-- Docker boundary -->
+  <rect x="28" y="389" width="824" height="119" rx="11" fill="#d5eee9" stroke="#a8d7ce"/>
+  <text x="43" y="410" font-size="13" font-weight="700" fill="#0f625c">DOCKER + DDEV</text>
+  <text x="837" y="410" class="note" text-anchor="end">Local HTTPS via DDEV router</text>
+  <rect x="36" y="419" width="348" height="77" rx="9" fill="#fff" stroke="#9ccdc4"/>
+  <rect x="496" y="419" width="348" height="77" rx="9" fill="#fff" stroke="#9ccdc4"/>
+  <g transform="translate(52 442) scale(1.1)" stroke="#0f766e"><use xlink:href="#terminal"/></g>
+  <text x="91" y="445" class="node-title">Web container</text>
+  <text x="91" y="465" class="node-desc">Nginx · PHP-FPM · Drupal</text>
+  <text x="91" y="483" class="note">Composer and Drush</text>
+  <g transform="translate(512 442) scale(1.1)" stroke="#0f766e"><use xlink:href="#database"/></g>
+  <text x="550" y="445" class="node-title">Database container</text>
+  <text x="550" y="465" class="node-desc">MariaDB or MySQL</text>
+  <text x="550" y="483" class="note">Separate local database</text>
+  <path d="M391 463 H489" fill="none" stroke="#0f766e" stroke-width="2" marker-start="url(#sqlArrow)" marker-end="url(#sqlArrow)"/>
+  <text x="440" y="450" font-size="13" font-weight="700" fill="#0f625c" text-anchor="middle">SQL</text>
+
+  <!-- Persistent storage outside the replaceable containers -->
+  <path d="M210 496 V536 M670 496 V536" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="4 4"/>
+  <text x="224" y="524" class="note">Bind mounts</text>
+  <text x="684" y="524" class="note">Volume</text>
+  <rect x="36" y="536" width="348" height="58" rx="9" fill="#fff" stroke="#9ccdc4"/>
+  <rect x="496" y="536" width="348" height="58" rx="9" fill="#fff" stroke="#9ccdc4"/>
+  <g transform="translate(52 553) scale(1.05)" stroke="#0f766e"><use xlink:href="#folder"/></g>
+  <text x="91" y="559" font-size="16" font-weight="700">Project storage</text>
+  <text x="91" y="579" class="node-desc">Application code + separate media</text>
+  <g transform="translate(512 553) scale(1.05)" stroke="#0f766e"><use xlink:href="#drive"/></g>
+  <text x="550" y="559" font-size="16" font-weight="700">Persistent Docker volume</text>
+  <text x="550" y="579" class="node-desc">Local database files</text>
+
+  <!-- Footer -->
+  <circle cx="209" cy="629" r="4" fill="#0f766e"/>
+  <text x="220" y="634" font-size="14" fill="#334e68">Independent local copy · Live website remains unchanged</text>
+</svg>

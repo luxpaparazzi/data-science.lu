@@ -10,7 +10,7 @@
   .editor { position: relative; flex: 1; min-height: 0; }
   pre, textarea {
     box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 9px;
-    border: 0; font: 12px/1.35 monospace; letter-spacing: normal; tab-size: 4;
+    border: 0; font: 13px/1.35 monospace; letter-spacing: normal; tab-size: 4;
     white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-gutter: stable;
   }
   pre { color: #f8f8f2; overflow: hidden; pointer-events: none; }

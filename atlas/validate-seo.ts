@@ -103,6 +103,18 @@ for (const disallow of [
   }
 }
 
+// Longest matching rule of the `User-agent: *` group wins; Allow wins ties (RFC 9309).
+const wildcardRules = robots.split(/\r?\n(?:\s*\r?\n)+/)
+  .find((group) => /^\s*User-agent:\s*\*\s*$/im.test(group))?.split(/\r?\n/)
+  .map((line) => line.match(/^\s*(Allow|Disallow):\s*(\S*)\s*$/i))
+  .filter((match): match is RegExpMatchArray => Boolean(match?.[2]))
+  .map((match) => ({ allow: match[1].toLowerCase() === "allow", path: match[2] })) ?? [];
+function robotsBlockingRule(pathname: string) {
+  const winner = wildcardRules.filter((rule) => pathname.startsWith(rule.path))
+    .sort((a, b) => b.path.length - a.path.length || Number(b.allow) - Number(a.allow))[0];
+  return winner && !winner.allow ? `Disallow: ${winner.path}` : undefined;
+}
+
 for (const url of urls) {
   const parsed = new URL(url);
   if (!parsed.pathname.endsWith("/") && await exists(`${root}${decodeURIComponent(parsed.pathname)}/index.html`)) {
@@ -238,6 +250,8 @@ for (const image of images) {
   for (const image of imageObjects) {
     const path = localFile(image.url);
     if (!await exists(path)) fail(`Missing structured image: ${image.url}`);
+    const blockedBy = robotsBlockingRule(new URL(image.url).pathname);
+    if (blockedBy) fail(`Structured image blocked by robots.txt (${blockedBy}): ${image.url}`);
     if (image.width === undefined || image.height === undefined) continue;
     if (path.endsWith(".png")) {
       const bytes = await Deno.readFile(path);

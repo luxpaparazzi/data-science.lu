@@ -29,6 +29,11 @@ export async function executePython(ready, code, sampleFiles, requiredFiles = []
     if (needsSampleFiles(code, requiredFiles)) {
       restoreSampleNetwork = installSampleFiles(pyodide, globals, sampleFiles, code);
     }
+    if (requiredFiles.length) {
+      // Catalogue scripts may locate their companion files with Path(__file__); the script sits beside the first declared file.
+      const staged = `${pyodide.FS.cwd()}/${requiredFiles[0].path}`;
+      globals.set("__file__", `${staged.slice(0, staged.lastIndexOf("/"))}/example.py`);
+    }
     if (/\b(?:import plotly|from plotly)\b/.test(code)) {
       pyodide.runPython(`
 import plotly.basedatatypes as __atlas_plotly_module__

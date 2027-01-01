@@ -141,31 +141,20 @@ Deno.test("browser eligibility follows the catalogue flag", async () => {
   }
 });
 
-Deno.test("setup popup stays within the viewer and closes when its anchor scrolls away", async () => {
+Deno.test("docked Setup editor fits its content within a viewport-relative limit", async () => {
   const source = await Deno.readTextFile("atlas/runtime/atlas-examples.js");
   const body = source.match(/const positionPopup = \(\) => \{([\s\S]*?)\n    \};/)?.[1];
-  if (!body) throw new Error("Missing setup popup positioning");
-  const position = new Function("activePopup", "popupFrame", "popupEntry", "doc", body);
-  const bounds = { top: 680, bottom: 700, right: 375 };
-  const active = { summary: { getBoundingClientRect: () => bounds }, details: { open: true } };
-  const frame = {
-    hidden: false,
-    style: { top: "", left: "", width: "", height: "" },
-    contentDocument: { querySelector: () => ({ offsetHeight: 24 }) },
+  if (!body) throw new Error("Missing Setup editor sizing");
+  const size = new Function("activePopup", "popupFrame", "popupEntry", "doc", body);
+  const heightFor = (scrollHeight: number, innerHeight: number) => {
+    const frame = { hidden: false, style: { height: "" }, contentDocument: { querySelector: () => ({ offsetHeight: 24 }) } };
+    size({}, frame, { editor: { scrollHeight } }, { defaultView: { innerHeight } });
+    return Number.parseFloat(frame.style.height);
   };
-  const editor = { editor: { scrollHeight: 200 } };
-  const document = { defaultView: { innerWidth: 390, innerHeight: 712 } };
-  position(active, frame, editor, document);
-  const { top, left, width, height } = Object.fromEntries(
-    Object.entries(frame.style).map(([key, value]) => [key, Number.parseFloat(value)]),
-  );
-  if (top < 10 || top + height > 702 || left < 10 || left + width > 380 || top + height >= bounds.top) {
-    throw new Error("Popup should fit above an anchor near the bottom of the viewer");
-  }
-  bounds.top = -1000;
-  bounds.bottom = -980;
-  position(active, frame, editor, document);
-  if (active.details.open) throw new Error("Popup should close when its anchor is scrolled out of view");
+  if (heightFor(100, 900) !== 128) throw new Error("Short Setup should fit its content");
+  if (heightFor(2000, 900) !== 405) throw new Error("Long Setup should stop at 45% of the viewport");
+  if (heightFor(2000, 200) !== 144) throw new Error("Setup should keep a usable minimum height");
+  if (heightFor(10, 900) !== 72) throw new Error("Empty Setup should keep the toolbar height");
 });
 
 Deno.test("fullscreen editor line numbers follow edits and scrolling", async () => {

@@ -1,8 +1,16 @@
 .atlasSplit{min-width:0;max-width:100%;margin:.65rem 0;background:#f6fafb;color:#15394d;border:1px solid #d5e5e9;border-radius:8px;box-sizing:border-box}
-.atlasSplit .splitControls{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;padding:6px;background:#e8f3f5}
-.atlasSplit .splitControls button{font:600 13px/1.35 system-ui;color:#16455b;background:white;border:1px solid #aecbd1;padding:6px 10px;border-radius:5px;cursor:pointer}
-.atlasSplit .splitControls button:last-child{background:#154359;color:white}
-.atlasSplit .splitControls button:focus-visible,.atlasSplit .splitGrip:focus-visible{outline:3px solid #d59010;outline-offset:-2px}
+.atlasSplit .splitControls{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.31rem;padding:.44rem;color:#143d52;background:#eff6f7;border-bottom:thin solid #cddfe3;border-radius:7px 7px 0 0;font:600 .875rem/1.4 system-ui,sans-serif}
+.atlasSplit .splitControls .views{display:flex;flex-wrap:wrap;align-items:center;gap:.31rem;margin-left:auto}
+.atlasSplit .splitControls .views:not(:first-child)::before{content:"";height:1.38rem;border-left:thin solid #a9c2c9;margin-inline:.15rem}
+.atlasSplit .splitControls button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.31rem;min-height:2.2rem;min-width:2.2rem;margin:0;padding:.44rem;border:0;border-radius:.38rem;background:transparent;color:inherit;font:inherit;cursor:pointer;box-shadow:none}
+.atlasSplit .splitControls button:hover{background:#dcebed}
+.atlasSplit .splitControls svg{width:1.19rem;height:1.19rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.atlasSplit .splitControls .paneOff{display:none}
+.atlasSplit .splitControls [aria-pressed=false]{color:#5b7885}
+.atlasSplit .splitControls [aria-pressed=false] .paneOff{display:inline}
+.atlasSplit .splitControls .views button[aria-label]:is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;top:110%;right:0;z-index:25;padding:.4rem .6rem;border-radius:.38rem;background:#143d52;color:white;font:600 .78rem/1.3 system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+.atlasSplit .splitControls button:focus-visible,.atlasSplit .splitControls select:focus-visible{outline:.15rem solid #b87500;outline-offset:1px}
+.atlasSplit .splitGrip:focus-visible{outline:3px solid #d59010;outline-offset:-2px}
 .atlasSplit .splitBody:not([hidden]){display:grid!important;grid-template-columns:minmax(0,var(--share,50fr)) 14px minmax(0,var(--rest,50fr))!important;gap:0!important;align-items:stretch!important;margin:0!important;padding:0!important;max-width:100%;min-width:0}
 .atlasSplit .splitBody>.paneSide{min-width:0!important;min-height:0;max-width:100%;overflow:auto;box-sizing:border-box;padding:.6rem;grid-row:auto!important;grid-column:auto!important}
 .atlasSplit .splitBody>.paneSide[hidden],.atlasSplit .splitBody>[hidden]{display:none!important}

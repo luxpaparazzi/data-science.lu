@@ -150,7 +150,7 @@ globalThis.AtlasPresentation=(()=>{
   }
   header.querySelector('b').after(options);
   editor?.addEventListener('input',event=>{if(event.isTrusted){options.disabled=true;if(interpretation)interpretation.textContent='The text describes the saved example. Reset to restore it.'}});
-  options.onchange=()=>{choose(+options.value);if(reset)reset.hidden=options.value==='4'};
+  options.onchange=()=>{choose(+options.value);if(reset)reset.disabled=options.value==='4'};
   header.addEventListener('click',e=>{if(e.target.matches('.editSnippet'))options.disabled=true});
   reset?.addEventListener('click',()=>{options.disabled=false;choose(4)});
  }

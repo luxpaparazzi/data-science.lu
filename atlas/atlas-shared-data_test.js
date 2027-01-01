@@ -122,6 +122,23 @@ test("web import examples run against the browser sample adapter", async () => {
   }
 });
 
+test("v326 browser examples stage their files beside __file__ and match the saved output", async () => {
+  const ids = ["raspberry_pi-sample-35", "iot_data_pipelines-sample-30", "iot_data_pipelines-sample-29"];
+  const examples = atlasPages(await readCatalogue()).flatMap((page) => page.examples || [])
+    .filter((entry) => ids.includes(entry.id));
+  assert.equal(examples.length, ids.length);
+  const ready = loadPyodide();
+  for (const example of examples) {
+    assert.equal(example.browser_runnable, true, example.id);
+    const files = Object.fromEntries(await Promise.all(example.required_files.map(async ({ path }) =>
+      [path.slice("sample_data/".length), await readFile(`assets/data_atlas/${path}`)])));
+    const result = await executePython(ready, `${example.setup}\n\n${example.code}`, files,
+      example.required_files, example.required_packages);
+    assert.equal(result.error, undefined, example.id);
+    assert.equal(result.stdout.join("\n").trim(), example.saved_text.trim(), example.id);
+  }
+});
+
 test("the population reshape preserves keyed values in Pyodide", async () => {
   const catalog = await readCatalogue();
   const example = atlasPages(catalog).flatMap((page) => page.examples || [])

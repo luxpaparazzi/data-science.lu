@@ -154,16 +154,24 @@
     finish({ stdout: [], stderr: [], value: "", figures: [], error });
   };
 
+  const ICON_PATHS = {
+    reset: "M3 4v6h6 M3 10a9 9 0 1 1 2 8",
+    copy: "M9 8h11v13H9z M15 5V3H4v13h2",
+    info: "M12 17v-6m0-4v.5 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",
+  };
+  const setIcon = (button, name) => {
+    button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${ICON_PATHS[name]}"/></svg>`;
+  };
+
   const createController = (doc) => {
-    const addRunHint = (group, run, getHint) => {
+    const addRunHint = (group, run, getHint, describe) => {
       const wrapper = doc.createElement("span");
       wrapper.className = "atlas-run-hint";
       const info = doc.createElement("button");
       info.type = "button";
       info.className = "atlas-run-info";
-      info.textContent = "i";
+      setIcon(info, "info");
       info.setAttribute("aria-label", "Example information");
-      info.title = "Example information";
       info.setAttribute("aria-expanded", "false");
       const tooltip = doc.createElement("span");
       tooltip.className = "atlas-run-tooltip";
@@ -178,7 +186,8 @@
       const update = () => {
         if (!group.isConnected) { hintUpdates.delete(update); return; }
         const pending = getHint();
-        tooltip.textContent = pending || "Use the pane controls to adjust the code and results view.";
+        // Download sizes stay out of the Run label and disappear once the runtime is loaded.
+        tooltip.textContent = [describe, pending && `Downloads on first Run: ${pending}`].filter(Boolean).join(" ");
         wrapper.toggleAttribute("data-pending", Boolean(pending));
         if (run) {
           if (pending) run.setAttribute("aria-describedby", tooltip.id);
@@ -246,31 +255,21 @@
     let popupReady;
     let popupEntry;
     let activePopup;
+    let setupId = 0;
+    // The single lazy Setup editor is docked inline above both panes of the active example.
     const positionPopup = () => {
-      if (!activePopup || !popupFrame || popupFrame.hidden) return;
-      const bounds = activePopup.summary.getBoundingClientRect();
-      const win = doc.defaultView;
-      if (bounds.bottom <= 0 || bounds.top >= win.innerHeight) {
-        activePopup.details.open = false;
-        return;
-      }
-      const width = Math.min(544, win.innerWidth - 20);
-      popupFrame.style.width = `${width}px`;
+      if (!activePopup || !popupFrame || popupFrame.hidden || !popupEntry) return;
+      const toolbar = popupFrame.contentDocument?.querySelector(".toolbar");
+      if (!toolbar) return;
       popupFrame.style.height = "72px";
-      const editor = popupEntry.editor;
-      const toolbar = popupFrame.contentDocument.querySelector(".toolbar");
-      const height = Math.min(Math.max(editor.scrollHeight + toolbar.offsetHeight + 4, 72), 384, win.innerHeight - 20);
-      const left = Math.max(10, Math.min(bounds.right - width, win.innerWidth - width - 10));
-      const top = bounds.bottom + height + 4 <= win.innerHeight - 10
-        ? Math.max(10, bounds.bottom + 4) : bounds.top - height - 4 >= 10
-          ? bounds.top - height - 4 : Math.max(10, win.innerHeight - height - 10);
-      Object.assign(popupFrame.style, { width: `${width}px`, height: `${height}px`, left: `${left}px`, top: `${top}px` });
+      const limit = Math.max(144, Math.round(doc.defaultView.innerHeight * 0.45));
+      const height = Math.min(Math.max(popupEntry.editor.scrollHeight + toolbar.offsetHeight + 4, 72), limit);
+      popupFrame.style.height = `${height}px`;
     };
     const loadPopup = (parent) => {
       if (!popupFrame) {
         popupFrame = doc.createElement("iframe");
         popupFrame.className = "atlas-setup-popup";
-        popupFrame.id = "atlas-setup-popup";
         popupFrame.hidden = true;
       }
       if (!popupReady || popupFrame.parentElement !== parent) {
@@ -305,8 +304,8 @@
             const closePopup = () => {
               if (!activePopup) return;
               const current = activePopup;
-              current.details.open = false;
-              current.summary.focus();
+              current.close();
+              current.button.focus({ preventScroll: true });
             };
             close.addEventListener("click", closePopup);
             popupDoc.addEventListener("keydown", (event) => {
@@ -324,30 +323,47 @@
       }
       return popupReady;
     };
+    const setupButton = (label, slot) => {
+      const button = doc.createElement("button");
+      button.type = "button";
+      button.className = "setup atlas-setup-toggle";
+      button.textContent = label;
+      button.setAttribute("aria-expanded", "false");
+      slot.className = "atlas-setup-slot";
+      slot.id = `atlas-setup-${++setupId}`;
+      slot.hidden = true;
+      button.setAttribute("aria-controls", slot.id);
+      return button;
+    };
+    // Setup opens above both panes, directly below the example toolbar.
+    const placeSetup = (button, slot) => {
+      const bar = button.closest(".atlas-bar");
+      if (bar && slot.previousElementSibling !== bar) bar.after(slot);
+    };
     const setupDisclosure = (label, value, language, readOnly, onChange, onError) => {
-      const details = doc.createElement("details");
-      details.className = "atlas-sample-setup";
-      const summary = doc.createElement("summary");
-      summary.textContent = label;
-      summary.setAttribute("aria-controls", "atlas-setup-popup");
-      details.append(summary);
-      const control = { details, summary, value, language, readOnly, onChange };
-      details.addEventListener("toggle", async () => {
-        if (!details.open) {
+      const slot = doc.createElement("div");
+      const button = setupButton(label, slot);
+      const control = { button, slot, value, language, readOnly, onChange, open: false };
+      const setOpen = async (open) => {
+        control.open = open;
+        button.setAttribute("aria-expanded", String(open));
+        if (!open) {
+          slot.hidden = true;
           if (activePopup === control) {
             activePopup = undefined;
             if (popupFrame) popupFrame.hidden = true;
           }
           return;
         }
-        if (activePopup && activePopup !== control) activePopup.details.open = false;
+        if (activePopup && activePopup !== control) activePopup.close();
         activePopup = control;
+        placeSetup(button, slot);
+        slot.hidden = false;
         try {
-          await loadPopup(doc.fullscreenElement || doc.body);
-          if (activePopup !== control || !details.open) return;
+          await loadPopup(slot);
+          if (activePopup !== control || !control.open) return;
           popupFrame.title = `${readOnly ? "Original code" : "Editable setup"}: ${label}`;
           popupFrame.hidden = false;
-          popupFrame.style.height = "72px";
           popupEntry.editor.value = control.value;
           popupEntry.editor.readOnly = readOnly;
           popupEntry.editor.setAttribute("aria-label", popupFrame.title);
@@ -355,43 +371,55 @@
           popupEntry.language = language;
           highlight(popupEntry);
           positionPopup();
-          popupEntry.editor.focus();
+          popupEntry.editor.focus({ preventScroll: true });
         } catch (error) {
           console.error("Could not open the setup editor", error);
           onError(`Could not open setup: ${error}`);
-          details.open = false;
+          setOpen(false);
         }
-      });
+      };
+      control.close = () => { if (control.open) setOpen(false); };
+      button.addEventListener("click", () => setOpen(!control.open));
       return control;
     };
-    doc.addEventListener("scroll", positionPopup, true);
+    // Read-only listings keep their pre-rendered Setup and show it in the same position.
+    const staticSetup = (details) => {
+      const slot = doc.createElement("div");
+      const button = setupButton("Setup", slot);
+      const pre = details.querySelector(":scope > pre");
+      if (pre) slot.append(pre);
+      details.remove();
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", String(open));
+        placeSetup(button, slot);
+        slot.hidden = !open;
+      });
+      return button;
+    };
     doc.defaultView.addEventListener("resize", positionPopup);
-    doc.addEventListener("pointerdown", (event) => {
-      if (activePopup && !activePopup.details.contains(event.target) && event.target !== popupFrame) {
-        activePopup.details.open = false;
-      }
-    });
-    doc.addEventListener("fullscreenchange", () => {
-      if (activePopup) activePopup.details.open = false;
-    });
 
-    function attachReset(header, editor, setup, run, cancel, restoreOutput) {
-      const initialText = editor.value;
-      const initialSetup = setup?.value;
+    const makeReset = () => {
       const reset = doc.createElement("button");
       reset.type = "button";
       reset.className = "atlas-reset-example";
-      reset.textContent = "Reset example";
-      reset.title = "Restore the supplied code, Setup and result for this example";
-      reset.hidden = true;
+      setIcon(reset, "reset");
+      reset.setAttribute("aria-label", "Reset example");
+      reset.disabled = true;
+      return reset;
+    };
+    function attachReset(header, editor, setup, run, cancel, restoreOutput) {
+      const initialText = editor.value;
+      const initialSetup = setup?.value;
+      const reset = makeReset();
       header.insertBefore(reset, run);
       const update = () => {
         const changed = editor.value !== initialText || setup?.value !== initialSetup;
-        reset.hidden = !changed;
+        reset.disabled = !changed;
         if (!cancel.hidden) {
           cancel.click();
           if (changed) {
-            const notice = header.closest(".snippet").querySelector(".atlas-run-notice");
+            const notice = editor.closest(".snippet")?.querySelector(".atlas-run-notice");
             if (notice) {
               notice.hidden = false;
               notice.textContent = "Code changed during the run. Run again for the new result.";
@@ -412,7 +440,7 @@
             popupEntry.editor.value = initialSetup;
             highlight(popupEntry);
           }
-          setup.details.open = false;
+          setup.close();
         }
         editor.value = initialText;
         editor.scrollTop = editor.scrollLeft = 0;
@@ -482,8 +510,56 @@
       const externalRuntime = language === "Python" && /\bpyspark\b/.test(`${example.setup || ""}\n${example.code}`);
       let runControl;
       let getRunHint = () => "";
+      let runtimeInfo = "";
+      let copySource = () => [example.setup, example.code].filter(Boolean).join("\n\n");
+      let copyFallback = () => "Copy failed";
       const panel = doc.createElement("div");
       panel.className = "atlas-example-output";
+      // One toolbar per example, following assets/Atlas-Buttons.html:
+      // label, then Setup, Reset, Copy, Run and Information, then the shared view controls.
+      const assembleBar = (bar) => {
+        bar.classList.add("atlas-bar");
+        bar.setAttribute("role", "group");
+        bar.setAttribute("aria-label", "Example controls");
+        const label = header.querySelector(":scope > b");
+        const actions = doc.createElement("span");
+        actions.className = "actions";
+        const take = (selector) => [...header.querySelectorAll(`:scope > :is(${selector})`)];
+        const staticInputs = snippet.querySelector("details.inputs");
+        const setup = take(".atlas-setup-toggle");
+        if (!setup.length && staticInputs) setup.push(staticSetup(staticInputs));
+        else staticInputs?.remove();
+        actions.append(...setup, ...take(".atlas-reset-example"), copy,
+          ...take(".atlas-example-action"), ...take(".atlas-stop"));
+        const notes = [...header.children].filter((child) => child !== label);
+        bar.prepend(label, actions);
+        if (header !== bar) header.remove();
+        if (notes.length) {
+          const box = doc.createElement("div");
+          box.className = "atlas-example-notes";
+          box.append(...notes);
+          bar.after(box);
+        }
+        if (runControl) addRunHint(actions, runControl, getRunHint, runtimeInfo);
+        const copyLabel = example.setup?.trim() ? "Copy setup and code" : "Copy code";
+        setIcon(copy, "copy");
+        copy.removeAttribute("aria-live");
+        copy.setAttribute("aria-label", copyLabel);
+        let copyTimer;
+        copy.addEventListener("click", async (event) => {
+          event.stopPropagation();
+          let state = "Copied";
+          try {
+            await navigator.clipboard.writeText(copySource());
+          } catch (error) {
+            console.error("Could not copy the example", error);
+            state = copyFallback(error);
+          }
+          copy.setAttribute("aria-label", state);
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(() => copy.setAttribute("aria-label", copyLabel), 2000);
+        });
+      };
       const attachOutput = () => {
         const split = doc.defaultView?.atlasSplit;
         if (!split) throw new Error("Atlas split-view controls are unavailable");
@@ -504,31 +580,9 @@
         body.append(left, panel);
         snippet.append(body);
         split.attach(body, left, panel, snippet);
-        fullscreen.remove();
         snippet.classList.add("sampleEditor");
-        const toolbar = snippet.querySelector(".splitControls");
-        const [codeToggle, resultToggle, fullToggle] = toolbar.querySelectorAll("button");
-        toolbar.prepend(header);
-        const group = doc.createElement("div");
-        group.className = "atlas-example-secondary";
-        group.setAttribute("role", "group");
-        group.setAttribute("aria-label", "Example view controls");
-        const updateToggles = () => {
-          codeToggle.setAttribute("aria-pressed", String(snippet.dataset.only !== "result"));
-          resultToggle.setAttribute("aria-pressed", String(snippet.dataset.only !== "code"));
-          codeToggle.title = codeToggle.textContent;
-          resultToggle.title = resultToggle.textContent;
-        };
-        codeToggle.addEventListener("click", updateToggles);
-        resultToggle.addEventListener("click", updateToggles);
-        updateToggles();
-        group.append(codeToggle, resultToggle);
-        const reset = header.querySelector(".atlas-reset-example");
-        if (reset) group.append(reset);
-        toolbar.append(group);
-        addRunHint(group, runControl, getRunHint);
-        fullToggle.title = "Toggle full screen";
-        group.append(fullToggle);
+        const bar = snippet.querySelector(":scope > .splitControls");
+        assembleBar(bar);
         if (sources.childElementCount) snippet.append(sources);
         if (localSource) snippet.append(localSource);
         if (browserEmbed) snippet.append(browserEmbed);
@@ -536,7 +590,7 @@
           output.classList.add("savedOutput");
           const presentation = doc.defaultView?.AtlasPresentation;
           if (!presentation) throw new Error("Atlas presentation controls are unavailable");
-          presentation.installGroups(header, example);
+          presentation.installGroups(bar, example);
         }
       };
       const output = doc.createElement("div");
@@ -546,28 +600,22 @@
       runNotice.className = "atlas-run-notice";
       runNotice.setAttribute("role", "status");
       runNotice.hidden = true;
-      const fullscreen = doc.createElement("button");
-      fullscreen.type = "button";
-      fullscreen.textContent = "⛶";
-      fullscreen.setAttribute("aria-label", "Expand code and output");
-      fullscreen.title = "Expand code and output";
-      header.append(fullscreen);
-      fullscreen.addEventListener("click", async () => {
-        try {
-          if (doc.fullscreenElement === snippet) await doc.exitFullscreen();
-          else await snippet.requestFullscreen();
-        } catch (error) {
-          console.error("Could not expand example", error);
-          const notice = doc.createElement("p");
-          notice.textContent = `Could not expand example: ${error}`;
-          output.append(notice);
-        }
-      });
-      doc.addEventListener("fullscreenchange", () => {
-        const label = doc.fullscreenElement === snippet ? "Exit fullscreen" : "Expand code and output";
-        fullscreen.setAttribute("aria-label", label);
-        fullscreen.title = label;
-      });
+      const stopButton = () => {
+        const cancel = doc.createElement("button");
+        cancel.type = "button";
+        cancel.className = "atlas-stop";
+        cancel.textContent = "Stop";
+        cancel.hidden = true;
+        return cancel;
+      };
+      const runButton = (label, className = "atlas-example-action atlas-run-button") => {
+        const run = doc.createElement("button");
+        run.type = "button";
+        run.className = className;
+        run.textContent = "Run";
+        run.setAttribute("aria-label", label);
+        return run;
+      };
 
       const registration = example.id === "duckdb-registration" && example.runner === "duckdb-register-csv" && example.browser_runnable === true;
       if (registration || (language === "SQL" && example.dialect === "DuckDB" && example.runner === "duckdb-wasm" && example.browser_runnable !== false)) {
@@ -610,26 +658,22 @@
           setupControl = setupDisclosure("Setup", originalSetup, "sql", false, () => {
             status.hidden = false;
             status.textContent = "Edited setup · Run SQL to refresh the result.";
-            reset.hidden = editor.value === original && setupControl.value === originalSetup;
+            reset.disabled = editor.value === original && setupControl.value === originalSetup;
           }, (error) => { status.hidden = false; status.textContent = error; });
-          header.insertBefore(setupControl.details, copy);
+          header.insertBefore(setupControl.button, copy);
         }
-        const run = doc.createElement("button");
-        run.type = "button";
-        run.className = `runDuck atlas-example-action${registration ? "" : " atlas-run-button"}`;
+        const runLabel = "Register CSV and check rows";
+        const run = registration
+          ? runButton(runLabel, "runDuck atlas-example-action")
+          : runButton(`Run DuckDB SQL: ${title}`, "runDuck atlas-example-action atlas-run-button");
+        if (registration) run.textContent = runLabel;
         runControl = run;
-        const runLabel = registration ? "Register CSV and check rows" : "▶ Run";
-        run.textContent = runLabel;
-        run.setAttribute("aria-label", registration ? runLabel : `Run DuckDB SQL: ${title}`);
+        runtimeInfo = "Runs in your browser with DuckDB-Wasm.";
         run.dataset.demo = registration ? "csv" : example.duckdb_demo;
-        const reset = doc.createElement("button");
-        reset.type = "button";
-        reset.className = "atlas-reset-example";
-        reset.textContent = "Reset example";
-        reset.hidden = true;
-        header.insertBefore(run, fullscreen);
+        const reset = makeReset();
+        header.append(run);
         getRunHint = () => !duckLab && snippet.dataset.runtimeSize
-          ? `Download DuckDB: ${snippet.dataset.runtimeSize} MB.` : "";
+          ? `DuckDB ${snippet.dataset.runtimeSize} MB` : "";
         header.insertBefore(reset, run);
         panel.append(live, status);
         const showRows = (rows) => {
@@ -678,16 +722,16 @@
           status.hidden = false;
           status.textContent = registration ? "The registration check is available only for the original listing." : "Edited SQL · Run SQL to refresh the result.";
           if (registration) run.hidden = editor.value !== original;
-          reset.hidden = editor.value === original && (!setupControl || setupControl.value === originalSetup);
+          reset.disabled = editor.value === original && (!setupControl || setupControl.value === originalSetup);
         });
         reset.addEventListener("click", () => {
           editor.value = original;
           if (setupControl) {
             setupControl.value = originalSetup;
-            setupControl.details.open = false;
+            setupControl.close();
           }
           editor.scrollTop = editor.scrollLeft = 0;
-          reset.hidden = true;
+          reset.disabled = true;
           run.hidden = false;
           clearResult();
           highlight(entry);
@@ -695,19 +739,12 @@
           status.hidden = false;
           status.textContent = "Original SQL restored.";
         });
-        copy.addEventListener("click", async (event) => {
-          event.stopPropagation();
-          try {
-            await navigator.clipboard.writeText([setupControl?.value, editor.value].filter(Boolean).join("\n\n"));
-            copy.textContent = "Copied";
-          } catch (error) {
-            console.error("Could not copy edited DuckDB SQL", error);
-            editor.focus();
-            editor.select();
-            copy.textContent = "Selected";
-          }
-          setTimeout(() => { copy.textContent = "Copy"; }, 2000);
-        });
+        copySource = () => [setupControl?.value, editor.value].filter(Boolean).join("\n\n");
+        copyFallback = () => {
+          editor.focus();
+          editor.select();
+          return "Selected";
+        };
         run.addEventListener("click", async () => {
           if (registration && editor.value !== original) return;
           if (activeDuck) {
@@ -793,7 +830,7 @@
           setupControl = setupDisclosure("Setup", setup, "python", !runnable,
             () => { if (!externalRuntime) { runNotice.textContent = "Setup changed; output is out of date."; runNotice.hidden = false; } },
             (error) => { runNotice.textContent = error; runNotice.hidden = false; });
-          header.insertBefore(setupControl.details, copy);
+          header.insertBefore(setupControl.button, copy);
         }
         const editor = doc.createElement("textarea");
         editor.className = "atlas-code-editor";
@@ -822,15 +859,8 @@
           if (!externalRuntime) { runNotice.textContent = "Code changed; output is out of date."; runNotice.hidden = false; }
         });
         const currentCode = () => [setupControl?.value, editor.value].filter(Boolean).join("\n\n");
-        const run = doc.createElement("button");
-        run.type = "button";
-        run.className = "atlas-example-action atlas-run-button";
-        run.textContent = "▶ Run";
-        run.setAttribute("aria-label", `Run Python example: ${example.title}`);
-        const cancel = doc.createElement("button");
-        cancel.type = "button";
-        cancel.textContent = "Stop";
-        cancel.hidden = true;
+        const run = runButton(`Run Python example: ${example.title}`);
+        const cancel = stopButton();
         const unavailableReason = externalRuntime
           ? "This example requires PySpark and a local JVM. Run it locally."
           : example.browser_reason
@@ -845,6 +875,7 @@
           header.insertAdjacentElement("afterend", reason);
         } else {
           runControl = run;
+          runtimeInfo = "Runs in your browser with Pyodide.";
           header.append(run);
           getRunHint = () => {
             const missing = (example.required_packages || []).filter((name) => !pythonPackages.has(name.toLowerCase()));
@@ -937,26 +968,23 @@
           });
         });
         cancel.addEventListener("click", () => stop("Execution stopped."));
-        copy.addEventListener("click", async (event) => {
-          event.stopPropagation();
-          try {
-            await navigator.clipboard.writeText(currentCode());
-            copy.textContent = "Copied";
-          } catch (error) {
-            console.error("Could not copy edited Python code", error);
-            runNotice.textContent = `Could not copy setup and code: ${error}`;
-            runNotice.hidden = false;
-            copy.textContent = "Copy failed";
-          }
-          setTimeout(() => { copy.textContent = "Copy"; }, 2000);
-        });
+        copySource = currentCode;
+        copyFallback = (error) => {
+          runNotice.textContent = `Could not copy setup and code: ${error}`;
+          runNotice.hidden = false;
+          return "Copy failed";
+        };
         if (runnable) {
           attachReset(header, editor, setupControl, run, cancel, () => {
             restoreOriginal();
             runNotice.hidden = true;
           });
         }
-        if (externalRuntime) return;
+        if (externalRuntime) {
+          // PySpark examples have no result pane, so the code header itself becomes the toolbar.
+          assembleBar(header);
+          return;
+        }
       } else if (example.language === "Git" && example.runner === "isomorphic-git" &&
                  example.browser_runnable === true && example.git_lab &&
                  example.code === example.git_lab.commands) {
@@ -974,21 +1002,12 @@
         wrapper.append(pre, editor);
         installLineNumbers(snippet, wrapper, editor, pre);
         codeSizeObserver.observe(wrapper);
-        const run = doc.createElement("button");
-        run.type = "button";
-        run.className = "atlas-example-action atlas-run-button";
+        const run = runButton(`Run Git commands: ${example.title}`);
         runControl = run;
-        run.textContent = "▶ Run";
-        run.setAttribute("aria-label", `Run Git commands: ${example.title}`);
-        const cancel = doc.createElement("button");
-        cancel.type = "button";
-        cancel.textContent = "Stop";
-        cancel.hidden = true;
-        const edit = doc.createElement("button");
-        edit.type = "button";
-        edit.textContent = "Edit";
-        edit.addEventListener("click", () => editor.focus());
-        header.insertBefore(edit, copy);
+        runtimeInfo = example.git_lab.transfer === "simulated"
+          ? "Runs in an isolated Git workspace in your browser. Remote operations are simulated."
+          : "Runs in an isolated Git workspace in your browser.";
+        const cancel = stopButton();
         header.append(run, cancel);
         if (example.git_lab.transfer === "simulated") {
           const label = doc.createElement("span");
@@ -1072,19 +1091,12 @@
           restoreOriginal();
           notice.hidden = true;
         });
-        copy.addEventListener("click", async (event) => {
-          event.stopPropagation();
-          try {
-            await navigator.clipboard.writeText(editor.value);
-            copy.textContent = "Copied";
-          } catch (error) {
-            console.error("Could not copy edited Git commands", error);
-            notice.textContent = `Could not copy Git commands: ${error}`;
-            notice.hidden = false;
-            copy.textContent = "Copy failed";
-          }
-          setTimeout(() => { copy.textContent = "Copy"; }, 2000);
-        });
+        copySource = () => editor.value;
+        copyFallback = (error) => {
+          notice.textContent = `Could not copy Git commands: ${error}`;
+          notice.hidden = false;
+          return "Copy failed";
+        };
       } else if (example.language === "SQL" && example.dialect === "SQLite" && example.browser_runnable !== false) {
         const result = sql.results?.examples?.[example.site?.resultKey];
         const setup = example.setup?.trim() ? example.setup : undefined;
@@ -1133,14 +1145,15 @@
           setupControl = setupDisclosure("Setup", setup, "sql", false,
             () => { runNotice.textContent = "Setup changed; output is out of date."; runNotice.hidden = false; },
             (error) => { runNotice.textContent = error; runNotice.hidden = false; });
-          header.insertBefore(setupControl.details, copy);
+          header.insertBefore(setupControl.button, copy);
         }
+        // Sample data stays available beside the example sources, not in the code toolbar.
         const download = doc.createElement("a");
-        download.className = "atlas-download";
+        download.className = "atlas-download exampleInput";
         download.href = `/${database}`;
-        download.textContent = "Download data";
+        download.textContent = "Download sample database";
         download.setAttribute("download", "");
-        header.insertBefore(download, copy);
+        sources.append(download);
         const title = example.title;
         header.querySelector("b").textContent = `${title} · SQLite`;
 
@@ -1197,19 +1210,13 @@
             }
           }
         };
-        const run = doc.createElement("button");
-        run.type = "button";
-        run.className = "atlas-example-action atlas-run-button";
+        const run = runButton(`Run SQLite example: ${title}`);
         runControl = run;
-        run.textContent = "▶ Run";
-        run.setAttribute("aria-label", `Run SQLite example: ${title}`);
-        const cancel = doc.createElement("button");
-        cancel.type = "button";
-        cancel.textContent = "Stop";
-        cancel.hidden = true;
+        runtimeInfo = "Runs in your browser with SQLite on a fresh copy of the sample database.";
+        const cancel = stopButton();
         header.append(run, cancel);
         getRunHint = () => !sqliteReady && snippet.dataset.runtimeSize
-          ? `Download SQLite: ${snippet.dataset.runtimeSize} MB.` : "";
+          ? `SQLite ${snippet.dataset.runtimeSize} MB` : "";
         const finishSql = (message) => {
           if (!activeSql) return;
           const current = activeSql;
@@ -1270,25 +1277,17 @@
           showSqlResult(result);
           runNotice.hidden = true;
         });
-        copy.addEventListener("click", async (event) => {
-          event.stopPropagation();
-          try {
-            await navigator.clipboard.writeText([setupControl?.value, main.editor.value].filter(Boolean).join("\n\n"));
-            copy.textContent = "Copied";
-          } catch (error) {
-            console.error("Could not copy edited SQLite code", error);
-            if (setupControl?.value) {
-              runNotice.textContent = `Could not copy setup and query: ${error}`;
-              runNotice.hidden = false;
-              copy.textContent = "Copy failed";
-            } else {
-              main.editor.focus();
-              main.editor.select();
-              copy.textContent = "Selected";
-            }
+        copySource = () => [setupControl?.value, main.editor.value].filter(Boolean).join("\n\n");
+        copyFallback = (error) => {
+          if (setupControl?.value) {
+            runNotice.textContent = `Could not copy setup and query: ${error}`;
+            runNotice.hidden = false;
+            return "Copy failed";
           }
-          setTimeout(() => { copy.textContent = "Copy"; }, 2000);
-        });
+          main.editor.focus();
+          main.editor.select();
+          return "Selected";
+        };
       } else {
         if (example.saved_text || example.site?.output) {
           const text = doc.createElement("pre");

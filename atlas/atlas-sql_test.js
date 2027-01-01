@@ -86,9 +86,10 @@ test("example toolbar keeps interpretations and runtime hints with saved and liv
     const info = python.getByRole("button", { name: "Example information" });
     assert.match(await pane.innerText(), /saved[\s\S]*Python interpretation/);
     assert.match(await python.locator(".atlas-run-tooltip").innerText(), /Python: 12 MB; Packages: pandas/);
-    assert.equal(await run.evaluate((node) => getComputedStyle(node).backgroundColor), "rgb(0, 109, 104)");
+    assert.equal(await run.evaluate((node) => getComputedStyle(node).backgroundColor), "rgb(0, 110, 100)");
+    assert.equal(await run.innerText(), "Run");
     assert.equal(await info.count(), 1);
-    const toggle = python.locator(".atlas-example-secondary > button").first();
+    const toggle = python.locator(".views > button").first();
     assert.equal(await toggle.getAttribute("aria-pressed"), "true");
     await toggle.click();
     assert.equal(await toggle.getAttribute("aria-pressed"), "false");
@@ -100,7 +101,7 @@ test("example toolbar keeps interpretations and runtime hints with saved and liv
     assert.equal(await info.count(), 1);
     assert.equal(await python.locator(".atlas-run-hint").getAttribute("data-pending"), null);
     const second = page.locator(".snippet").nth(3);
-    assert.equal(await second.locator(".atlas-run-tooltip").textContent(), "Packages: numpy");
+    assert.match(await second.locator(".atlas-run-tooltip").textContent(), /Downloads on first Run: Packages: numpy$/);
     await python.locator("textarea.atlas-code-editor").fill("print(2)");
     await python.getByRole("button", { name: "Reset example" }).click();
     assert.match(await pane.innerText(), /saved[\s\S]*Python interpretation/);
@@ -117,11 +118,20 @@ test("example toolbar keeps interpretations and runtime hints with saved and liv
     assert.equal(await registration.locator(".paneCode > .registration-check").innerText(), "SELECT COUNT(*) FROM registered_data;");
     assert.match(await registration.locator(".paneOutput").innerText(), /saved rows[\s\S]*Registration interpretation/);
     assert.notEqual(await registration.getByRole("button", { name: "Register CSV and check rows" })
-      .evaluate((node) => getComputedStyle(node).backgroundColor), "rgb(0, 109, 104)");
+      .evaluate((node) => getComputedStyle(node).backgroundColor), "rgb(0, 110, 100)");
     assert.match(await page.locator(".snippet").nth(2).locator("..").innerText(), /Local requirements/);
     assert.equal(await page.locator(".snippet").nth(2).locator(".paneOutput .interpretation").count(), 0);
     await page.setViewportSize({ width: 1280, height: 800 });
-    assert.equal(await python.locator(".atlas-example-secondary").getAttribute("role"), "group");
+    const bar = python.locator(".atlas-bar");
+    assert.equal(await bar.getAttribute("role"), "group");
+    assert.deepEqual(await bar.locator("button:visible").evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("aria-label"))),
+      ["Reset example", "Copy code", "Run Python example: Python sample", "Example information",
+        "Hide code", "Hide results", "Full screen"]);
+    const rows = await bar.locator(":scope > b, button:visible").evaluateAll((nodes) =>
+      new Set(nodes.map((node) => Math.round(node.getBoundingClientRect().top + node.offsetHeight / 2))).size);
+    assert.equal(rows, 1, "desktop toolbar stays on one line");
+    assert.equal(await page.locator(".snippet .codehead, .snippet a[download]:not(.exampleSources a)").count(), 0);
     assert.equal(await python.getByRole("button", { name: "Example information" }).isVisible(), true);
     await page.close();
   } finally {

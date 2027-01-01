@@ -116,7 +116,11 @@ function assertCatalogueNavigation(nav: any, catalog: any, search: Record<string
   const projectLabel = projects?.include_landing_in_list ? "Luxembourg Population" : projects?.name;
   const flowMapsGroup = catalog.chapters.flatMap((chapter: { groups?: { name: string; landing: string; include_landing_in_list?: boolean }[] }) =>
     chapter.groups ?? []).find((group: { landing: string }) => group.landing === "flow_maps");
-  const flowMapsLabel = flowMapsGroup && !flowMapsGroup.include_landing_in_list ? flowMapsGroup.name : "Flow maps & Flowmap City";
+  // A tools_navigation child label overrides the page and group names.
+  const flowMapsChild = catalog.tools_navigation.flatMap((cluster: { children: { id: string; label: string }[] }) => cluster.children)
+    .find((child: { id: string }) => child.id === "flow_maps")?.label;
+  const flowMapsLabel = flowMapsChild ??
+    (flowMapsGroup && !flowMapsGroup.include_landing_in_list ? flowMapsGroup.name : "Flow maps & Flowmap City");
   for (const [id, label] of [["smart_home_iot", smartHomeLabel], ["project_luxembourg_population", projectLabel],
     ["data_disciplines", "Overview"], ["flow_maps", flowMapsLabel]]) {
     const current = /<a [^>]*aria-current="page"[^>]*>([^<]*)<\/a>/.exec(renderAtlasNavigation(nav, id, empty))?.[1];

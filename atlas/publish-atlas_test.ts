@@ -45,7 +45,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       open_graph: { image_path: string }; pinterest: { image_path: string } }) =>
       [topic.open_graph.image_path, topic.pinterest.image_path, topic.png_path, topic.path, topic.portrait?.path]
         .filter((path): path is string => Boolean(path)));
-    for (const path of new Set<string>(imagePaths)) {
+    for (const path of new Set<string>([...imagePaths, "data-science-lu-horizontal.svg"])) {
       if (path.includes("/")) {
         await Deno.mkdir(`${root}/_site/assets/data_atlas/${path.slice(0, path.lastIndexOf("/"))}`, { recursive: true });
       }
@@ -263,6 +263,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }).output();
     const result = await publish();
     if (!result.success) throw new Error(decoder.decode(result.stderr));
+    await Deno.stat(`${root}/_site/data-atlas/data-science-lu-horizontal.svg`)
+      .catch(() => { throw new Error("The structured-data publisher logo must have a crawlable /data-atlas/ copy"); });
     const interactionExists = (path: string) => Deno.stat(`${root}/_site/assets/data_atlas/interactions/${path}`)
       .then(() => true, () => false);
     for (const path of ["README.md", "index.mjs", "placements.csv", "placements.json", "runtime",

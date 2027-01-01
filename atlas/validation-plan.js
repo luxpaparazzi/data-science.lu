@@ -34,7 +34,7 @@ export const BROWSER_GROUPS = [
   { name: "execution", description: "Live SQLite, DuckDB, Python and Git execution (slow: downloads engines)",
     pattern: /SQLite|SQL executes|\bGit\b|Python examples|DuckDB/i },
   { name: "examples", description: "Example boxes, editors, deep links, chapter endings and explorers",
-    pattern: /editable examples|split editor|split controls|risk-group|example deep links|Resources filter|introductions|schema 52|chapter endings|project stages|direct panel links|notebook|explorers|plot gallery/i },
+    pattern: /editable examples|split editor|split controls|risk-group|example deep links|example checks|Resources filter|introductions|schema 52|chapter endings|project stages|direct panel links|notebook|explorers|plot gallery/i },
   { name: "navigation", description: "Atlas sidebar, menus, Tools, topic navigation and orientation",
     pattern: /sidebar|main menu|Tools|parent links|Atlas topics|topic context|pinned heading|navigation button|direct topic|topic starts|legacy Atlas reader|formula recap/i },
 ];

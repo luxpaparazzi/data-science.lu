@@ -22,11 +22,6 @@
 #content .projectLegend a { color: inherit; }
 #content .projectLegend a:focus-visible { outline: 2px solid #075c53; outline-offset: 3px; }
 #content .topic-explanation.project-introduction { padding-inline: 0; }
-#content .sampleEditor .splitControls, #content .sampleEditor .splitControls .codehead { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; background: #edf5f6; color: #14374e; padding: .4rem; border: 0; }
-#content .sampleEditor .splitControls .codehead { flex: auto; padding: 0; }
-#content .sampleEditor .codehead b { flex: 1 1 11rem; overflow-wrap: anywhere; }
-#content .sampleEditor .splitControls :is(button, select) { background: white; border: 1px solid #9db8c1; border-radius: 4px; padding: .32rem .55rem; color: #14374e; font-size: .84rem; cursor: pointer; }
-#content .sampleEditor .splitControls button:hover { background: #daeeee; }
 #content .sampleEditor [hidden] { display: none !important; }
 #content .exampleSources { display: flex; flex-wrap: wrap; gap: .6em; font-size: .88rem; margin: .5rem 0; }
 #content .snippet { background: #f6fafb; }

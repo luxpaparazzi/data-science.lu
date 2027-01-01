@@ -18,9 +18,11 @@ authorization.
 Review the supplied instructions and changes, not just the pictures. Compare
 the catalogue and supplied files with the previous version: new, changed and
 removed topics, paths, topic IDs, links, examples, data, demo files, metadata
-and artwork. Check installation integrity, including the offline catalogue,
-with python -B assets\data_atlas\quality-checks\verify-delivery.py. This is
-the only permitted supplier-side quality check; do not pass an archive. Other
+and artwork. Run the permitted supplier-side checks from a clean extraction with
+npm run test:supplier (atlas\run-supplier-checks.mjs: delivery --strict against
+assets\data_atlas.zip, metadata_release against the supplied baseline, review,
+render contract, examples, connected, navigation, Python and standalone
+checks). AGENTS.md lists them; do not run other supplier checks. Other
 checks depend on what changed.
 
 If the supplied version introduces a new requirement or changes an existing

@@ -1,6 +1,12 @@
 // Shared split control for a pair of existing panes. Never clone or reload a frame.
 (()=>{
 const installed=new WeakSet();
+const ICONS={
+ code:'M3 4h18v16H3z M10 4v16 M6 8v8',
+ output:'M3 4h18v16H3z M14 4v16 M18 8v8',
+ fullscreen:'M4 10V4h6 M14 4h6v6 M4 14v6h6 M14 20h6v-6',
+ exit:'M10 4v6H4 M14 4v6h6 M4 14h6v6 M20 14h-6v6'
+};
 function attach(body,left,right,host){
  if(!body||installed.has(body)||!left||!right)return;
  installed.add(body);
@@ -34,24 +40,36 @@ function attach(body,left,right,host){
  grip.onlostpointercapture=grip.onpointercancel=grip.onpointerup=()=>{drag=false};
  grip.ondblclick=()=>resize(50);
  grip.onkeydown=e=>{const step={ArrowLeft:-3,ArrowUp:-3,ArrowRight:3,ArrowDown:3,Home:-100,End:100}[e.key];if(step){e.stopPropagation();e.preventDefault();resize(ratio+step)}};
- function button(label,act){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=act;bar.append(b);return b}
+ // Icon view controls follow assets/Atlas-Buttons.html; the accessible name doubles as the tooltip.
+ bar.setAttribute('role','group');bar.setAttribute('aria-label','Example controls');
+ const views=document.createElement('span');views.className='views';bar.append(views);
+ function button(action,label,act,pressed){
+  const b=document.createElement('button');b.type='button';b.dataset.action=action;b.setAttribute('aria-label',label);
+  if(pressed)b.setAttribute('aria-pressed','true');
+  b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+ICONS[action]+'"/>'+(pressed?'<path class="paneOff" d="M4 21 20 3"/>':'')+'</svg>';
+  b.onclick=act;views.append(b);return b;
+ }
  function toggle(pane){
   if(shell.dataset.only)delete shell.dataset.only;
   else shell.dataset.only=pane==='code'?'result':'code';
-  code.textContent=shell.dataset.only==='result'?'Show code':'Hide code';
-  result.textContent=shell.dataset.only==='code'?'Show results':'Hide results';
-  if(shell.dataset.only==='code')code.textContent='Show both';
-  if(shell.dataset.only==='result')result.textContent='Show both';
+  const only=shell.dataset.only;
+  code.setAttribute('aria-label',only==='code'?'Show both':only==='result'?'Show code':'Hide code');
+  result.setAttribute('aria-label',only==='result'?'Show both':only==='code'?'Show results':'Hide results');
+  code.setAttribute('aria-pressed',String(only!=='result'));result.setAttribute('aria-pressed',String(only!=='code'));
   window.dispatchEvent(new Event('resize'));
  }
- const code=button('Hide code',()=>toggle('code')),result=button('Hide results',()=>toggle('result'));
- const full=button('Full screen',async()=>{
+ const code=button('code','Hide code',()=>toggle('code'),true),result=button('output','Hide results',()=>toggle('result'),true);
+ function setFull(on){
+  full.setAttribute('aria-label',on?'Exit full screen':'Full screen');
+  full.querySelector('path').setAttribute('d',ICONS[on?'exit':'fullscreen']);
+ }
+ const full=button('fullscreen','Full screen',async()=>{
   if(shell.hasAttribute('data-full')){if(root.fullscreenElement===shell)await document.exitFullscreen();end();return}
-  shell.dataset.full='';full.textContent='Exit full screen';
+  shell.dataset.full='';setFull(true);
   try{await shell.requestFullscreen()}catch{if(shell.showPopover){shell.popover='manual';shell.showPopover()}}
   full.focus({preventScroll:true});
  });
- function end(){if(shell.matches(':popover-open'))shell.hidePopover();shell.removeAttribute('popover');delete shell.dataset.full;full.textContent='Full screen';full.focus({preventScroll:true})}
+ function end(){if(shell.matches(':popover-open'))shell.hidePopover();shell.removeAttribute('popover');delete shell.dataset.full;setFull(false);full.focus({preventScroll:true})}
  shell.addEventListener('fullscreenchange',()=>{if(!root.fullscreenElement&&shell.hasAttribute('data-full'))end()});
  shell.addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.hasAttribute('data-full')){e.stopPropagation();if(root.fullscreenElement===shell)document.exitFullscreen().catch(end);else end()}});
 }

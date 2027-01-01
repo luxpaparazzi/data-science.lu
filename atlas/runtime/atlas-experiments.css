@@ -23,4 +23,8 @@
 .clinicData :is(th, td) { padding: .32rem .15rem; border-bottom: 1px solid #c8dfe3; text-align: center; }
 .clinicData th { background: #e5f2f3; color: #144453; }
 .clinicData .selected :is(td, th) { background: #c9ebdf; font-weight: 700; color: #054f42; border-bottom: 2px solid #08746a; }
+.exerciseOption { border: 1px solid #c8dfe3; border-radius: .42rem; background: #fff; margin: .65rem 0; overflow-wrap: anywhere; }
+.exerciseOption > summary { cursor: pointer; padding: .65rem .8rem; font-weight: 650; color: #0b5759; background: #edf6f6; }
+.exerciseOption > summary:focus-visible { outline: 3px solid #19578b; outline-offset: -3px; }
+.exerciseOption > p { margin: .65rem; }
 @media print { .atlas-experiment { display: none; } }

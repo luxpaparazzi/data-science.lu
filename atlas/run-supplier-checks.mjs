@@ -12,10 +12,14 @@ const wrapper = path.join(repository, "atlas", "run-supplier-check.py");
 const checks = [
   // The supplied ZIP sits beside the extracted package as assets/data_atlas.zip.
   ["verify-delivery --strict", python, ["-B", wrapper, "verify-delivery.py", "--strict", "--archive", "../data_atlas.zip"]],
+  ["metadata_release", python, ["-B", wrapper, "metadata_release.py", "--previous", "release-history/Atlas_v324_metadata_baseline.zip", "--review", "release-history/v326.csv"]],
   ["build-review --check", python, ["-B", wrapper, "build-review.py", "--check"]],
   ["verify-render-contract", python, ["-B", wrapper, "verify-render-contract.py"]],
   ["verify-examples", python, ["-B", wrapper, "verify-examples.py"]],
   ["verify-connected --browser", python, ["-B", wrapper, "verify-connected.py", "--browser"]],
+  ["verify-navigation --browser", python, ["-B", wrapper, "verify-navigation.py", "--browser"]],
+  // The project's Pyodide npm package is the 0.27.7 distribution with the sqlite3 wheel.
+  ["verify-python326", python, ["-B", wrapper, "verify-python326.py", path.join(repository, "node_modules", "pyodide")]],
   ["verify-v320", python, ["-B", wrapper, "verify-v320.py"]],
   ["verify-interactions.mjs", "node", ["quality-checks/verify-interactions.mjs"]],
   ["verify-standalone.mjs", "node", ["quality-checks/verify-standalone.mjs"]],

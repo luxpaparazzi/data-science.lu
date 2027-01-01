@@ -5,34 +5,69 @@
       .snippet .codehead { grid-column: 1 / -1; flex-wrap: wrap; justify-content: flex-start;
         border-radius: 9px 9px 0 0; }
       .snippet > .exampleGuide, .snippet > .inputs { grid-column: 1 / -1; }
+      /* Example-box questions read as body text, matching topic explanations. */
+      #content .exampleLead { font-size: 1.06rem; line-height: 1.62; max-width: 60rem; overflow-wrap: break-word; }
       .snippet .codehead b { flex: 1 1 14rem; min-width: 0; margin-right: auto;
-        overflow-wrap: anywhere; font-size: 12px; font-weight: 500; }
-      .snippet .codehead .atlas-download { display: inline-flex; align-items: center; justify-content: center;
-        background: transparent; color: #153952; border: 1px solid #7796a6; border-radius: 5px;
-        font-size: 12px; min-width: 76px; padding: 4px 8px; white-space: normal; overflow-wrap: anywhere; text-decoration: none; }
-      .snippet .codehead .atlas-download:hover, .snippet .codehead .atlas-download:focus-visible {
-        background: #365266; color: white; border-color: white; }
-      .atlas-simulation-label { color: #153952; font-size: 11px; }
+        overflow-wrap: anywhere; font-size: 1rem; font-weight: 600; }
+      .atlas-simulation-label { color: #153952; font-size: .8rem; }
       .snippet .atlas-run-reason { grid-column: 1 / -1; margin: .5rem 1rem; color: #503c22; }
       .atlasBrowserAction { margin: .6rem; }
       .atlasBrowserEmbed iframe { display: block; width: 100%; min-height: max(75vh, 40rem); border: 1px solid #d5e2e8; }
       .atlas-run-hint { position: relative; display: inline-flex; }
-      .snippet .atlas-example-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
-      .atlas-run-tooltip { display: none; position: absolute; z-index: 20; top: 100%; right: 0;
-        width: max-content; max-width: min(20rem, 80vw); padding: .5rem; border-radius: .3rem;
-        background: #15394f; color: white; font-size: .85rem; }
+      .atlas-run-tooltip { display: none; position: absolute; z-index: 25; top: 110%; right: 0;
+        width: max-content; max-width: min(20rem, 80vw); padding: .4rem .6rem; border-radius: .38rem;
+        background: #143d52; color: white; font: 600 .78rem/1.3 system-ui, sans-serif; }
       .atlas-run-hint:focus-within .atlas-run-tooltip,
       .atlas-run-hint:hover .atlas-run-tooltip,
       .atlas-run-hint:has(.atlas-run-info[aria-expanded="true"]) .atlas-run-tooltip,
-      .sampleEditor:has(.atlas-example-action:focus-visible) .atlas-run-hint[data-pending] .atlas-run-tooltip,
-      .sampleEditor:has(.atlas-example-action:hover) .atlas-run-hint[data-pending] .atlas-run-tooltip { display: block; }
+      .atlas-bar:has(.atlas-run-button:focus-visible) .atlas-run-hint[data-pending] .atlas-run-tooltip,
+      .atlas-bar:has(.atlas-run-button:hover) .atlas-run-hint[data-pending] .atlas-run-tooltip { display: block; }
 
-.atlas-view #content .sampleEditor .splitControls .atlas-run-button { background: #006d68; border-color: #006d68; color: white; }
-.atlas-view #content .sampleEditor .splitControls .atlas-run-button:hover { background: #00524e; }
-.atlas-view #content .sampleEditor .splitControls .atlas-example-secondary button { background: transparent; color: #14374e; }
-.atlas-view #content .sampleEditor .splitControls .atlas-example-secondary button:hover { background: #daeeee; }
-.atlas-view #content .sampleEditor .splitControls button:focus-visible,
-.atlas-view #content .sampleEditor .splitControls summary:focus-visible { outline: 3px solid #b87500; outline-offset: 2px; }
+/* Example toolbar standard (assets/Atlas-Buttons.html): label left, controls right, Run the only filled button. */
+#content .snippet .atlas-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+  gap: .31rem; margin: 0; padding: .44rem; color: #143d52; background: #eff6f7;
+  border: 0; border-bottom: thin solid #cddfe3; border-radius: 7px 7px 0 0;
+  font: 600 .875rem/1.4 system-ui, sans-serif; }
+#content .snippet .atlas-bar > b { flex: 1 1 12rem; min-width: 0; margin-right: auto; padding-inline: .5rem;
+  font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
+#content .snippet .atlas-bar .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .31rem; }
+#content .snippet .atlas-bar .actions button { position: relative; display: inline-flex; align-items: center;
+  justify-content: center; gap: .31rem; min-width: 2.2rem; min-height: 2.2rem; margin: 0; padding: .44rem;
+  border: 0; border-radius: .38rem; background: transparent; color: inherit; font: inherit;
+  white-space: nowrap; cursor: pointer; box-shadow: none; }
+#content .snippet .atlas-bar .actions button:hover { background: #dcebed; color: inherit; }
+#content .snippet .atlas-bar .actions [hidden] { display: none; }
+#content .snippet .atlas-bar .actions button:disabled { opacity: .45; cursor: default; background: transparent; }
+#content .snippet .atlas-bar .actions svg { width: 1.19rem; height: 1.19rem; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#content .snippet .atlas-bar .copycode::before { content: none; }
+#content .snippet .atlas-bar .actions .atlas-run-button { padding-inline: .8rem; background: #006e64; color: white; }
+#content .snippet .atlas-bar .actions .atlas-run-button:hover { background: #00554e; color: white; }
+#content .snippet .atlas-bar .actions .atlas-run-button:disabled { opacity: .6; background: #006e64; }
+#content .snippet .atlas-bar .atlas-run-button::before { content: ""; border-block: .34rem solid transparent;
+  border-left: .55rem solid; }
+#content .snippet .atlas-bar .setup::after { content: ""; width: .38rem; height: .38rem; margin: -.2rem .1rem 0;
+  border: solid; border-width: 0 .1rem .1rem 0; transform: rotate(45deg); }
+#content .snippet .atlas-bar .setup[aria-expanded="true"]::after { margin-top: .2rem; transform: rotate(-135deg); }
+#content .snippet .atlas-bar .actions .runDuck:not(.atlas-run-button),
+#content .snippet .atlas-bar .actions .atlas-stop { border: thin solid #9db8c1; background: white; }
+#content .snippet .atlas-bar .actions .atlas-stop { color: #8a2a1d; }
+#content .snippet .atlas-bar .actions .atlas-run-hint[data-pending] .atlas-run-info::after { content: "";
+  position: absolute; top: .4rem; right: .4rem; width: .4rem; height: .4rem; border-radius: 50%; background: #b87500; }
+#content .snippet .atlas-bar .actions button:is(.atlas-reset-example, .copycode)[aria-label]:is(:hover, :focus-visible)::after {
+  content: attr(aria-label); position: absolute; top: 110%; left: 0; z-index: 25; padding: .4rem .6rem;
+  border-radius: .38rem; background: #143d52; color: white; font: 600 .78rem/1.3 system-ui, sans-serif;
+  white-space: nowrap; pointer-events: none; }
+#content .snippet .atlas-bar select { padding: .3rem .5rem; border: thin solid #9db8c1; border-radius: .38rem;
+  background: white; color: inherit; font: inherit; }
+#content .snippet .atlas-bar :is(button, select):focus-visible { outline: .15rem solid #b87500; outline-offset: 1px; }
+#content .snippet .atlas-example-notes { padding: .3rem .8rem; background: #f6fafb; color: #153952;
+  font-size: .8rem; border-bottom: thin solid #cddfe3; }
+/* Setup opens inline above both panes; the shared iframe editor fills the width. */
+#content .snippet .atlas-setup-slot { background: #12354c; border-bottom: thin solid #cddfe3; }
+#content .snippet .atlas-setup-slot[hidden] { display: none; }
+#content .snippet .atlas-setup-slot > pre { margin: 0; max-height: 45vh; overflow: auto; }
+.atlas-setup-popup { display: block; width: 100%; border: 0; background: #12354c; color: #f4f9ff; }
       .atlas-example-output > .interpretation { margin: .75rem 0 0; padding: .65rem .8rem;
         color: #164454; background: #e7f3f1; border: 1px solid #bedbd7; border-radius: .4rem;
         overflow-wrap: anywhere; }
@@ -69,14 +104,6 @@
         .snippet:fullscreen:has(> .exampleGuide):has(> .inputs) {
           grid-template-rows: auto auto auto minmax(0, 1fr) minmax(0, 1fr); }
       }
-      .snippet .atlas-sample-setup { position: relative; margin: 0; font-size: 12px; }
-      .atlas-sample-setup summary { padding: 4px 8px; border: 1px solid #7796a6;
-        border-radius: 5px; color: #153952; font-weight: 400; }
-      .atlas-sample-setup summary:hover, .atlas-sample-setup summary:focus-visible {
-        background: #365266; color: white; }
-      .atlas-setup-popup { position: fixed; z-index: 100; width: min(34rem, calc(100vw - 20px));
-        border: 2px solid #e6c344; border-radius: 5px; box-shadow: 0 5px 16px #0005;
-        background: #12354c; color: #f4f9ff; }
       .atlas-editor-wrapper { position: relative; min-width: 0; align-self: start; background: #272822; }
       /* Implementation styles also target pre, so the editable overlay needs higher specificity. */
       #content .snippet pre.atlas-editor-highlight,

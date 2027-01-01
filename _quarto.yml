@@ -122,7 +122,7 @@ website:
       - text: "The data atlas"
         menu:
           - href: /data-atlas/data_fundamentals/
-            text: "Introduction to the world of Data"
+            text: "Introduction & History"
           - href: /data-atlas/data_disciplines/
             text: "Data Disciplines"
           - href: /data-atlas/data_science_introduction/

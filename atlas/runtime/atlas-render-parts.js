@@ -782,6 +782,21 @@ function supplements(v){
  });
  return entries.length?'<details class="fold supplement"><summary>Related examples</summary>'+entries.join('')+'</details>':'';
 }
+// Static example checks: chart_data is a labelled data table, model_check a closed disclosure linking its target topic.
+function exampleChecks(v){
+ const parts=[];
+ if(v.chart_data){
+  const d=v.chart_data;
+  const head='<tr>'+d.columns.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr>';
+  const rows=d.rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+  parts.push('<table class="clinicData"><caption>'+esc(d.title)+'</caption><thead>'+head+'</thead><tbody>'+rows+'</tbody></table>');
+ }
+ if(v.model_check){
+  const m=v.model_check;
+  parts.push('<details class="exerciseOption"><summary>'+esc(m.title)+'</summary><p>'+esc(m.body)+' '+targetLink(m.target)+'</p></details>');
+ }
+ return parts.length?'<div class="exampleChecks">'+parts.join('')+'</div>':'';
+}
 function renderTopic(v,i){
  let className='',html;
  const {examplesById,exampleIndices}=exampleIndex(v);
@@ -804,7 +819,7 @@ function renderTopic(v,i){
    }else explanationHtml=explanation(worked,Boolean(repeatedSummary));
    // Supplier legacy binding (interactions/legacy/bindings.json): clinic.mjs mounts into this empty element.
    const legacyClinic=v.clinic_actions?'<div class="exampleChecks" data-atlas-legacy="clinic.mjs"></div>':'';
-   const body=figure+explanationHtml+exampleContext+legacyClinic;
+   const body=figure+explanationHtml+exampleContext+legacyClinic+exampleChecks(v);
    return '<details class="fold workedExample" '+groupMarker+'><summary>'+workedSummary(group,v)+'</summary>'+body+'</details>';
   },
  }:null;

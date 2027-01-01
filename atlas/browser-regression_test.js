@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { realpathSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { extname, resolve } from "node:path";
 import { after, before, test as nodeTest } from "node:test";
 import initSqlJs from "sql.js";
@@ -1279,6 +1279,96 @@ test("risk-group selection updates code, saved results, copy and reset", async (
   });
 });
 
+test("example toolbar follows the split controls standard in normal, Setup and full screen modes", async () => {
+  const catalog = await readCatalogue();
+  const match = atlasPages(catalog).flatMap((topic) => (topic.examples || []).map((example) => ({ topic, example })))
+    .find(({ example }) => example.language === "Python" && example.browser_runnable === true &&
+      example.setup?.trim() && example.example_anchor);
+  assert.ok(match, "No browser-runnable Python example with Setup in the catalogue");
+  const { topic, example } = match;
+  for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["tablet", { width: 820, height: 1180 }], ["phone", { width: 390, height: 844 }]]) {
+    await withPage("chromium", viewport, async (page) => {
+      await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin });
+      await open(page, `/data-atlas/${topic.id}/#${example.example_anchor}`);
+      const consent = page.locator("#termsfeed-com---nb");
+      if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+      const snippet = page.locator(`#${example.example_anchor}`);
+      await snippet.waitFor({ state: "attached" });
+      const ancestors = snippet.locator("xpath=ancestor::details");
+      for (let i = (await ancestors.count()) - 1; i >= 0; i--) {
+        const disclosure = ancestors.nth(i);
+        if (!await disclosure.evaluate((element) => element.open)) await disclosure.locator(":scope > summary").click();
+      }
+      const bar = snippet.locator(":scope > .atlas-bar");
+      await bar.waitFor({ state: "visible" });
+      assert.equal(await snippet.locator(".atlas-bar").count(), 1, "one toolbar per example");
+      const names = await bar.locator("button:visible").evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute("aria-label") || node.textContent.trim()));
+      assert.deepEqual(names.slice(0, 3), ["Setup", "Reset example", "Copy setup and code"], label);
+      assert.match(names[3], /^Run Python example:/);
+      assert.deepEqual(names.slice(4), ["Example information", "Hide code", "Hide results", "Full screen"], label);
+      assert.equal(await bar.locator(".atlas-run-button").innerText(), "Run");
+      assert.equal(await snippet.locator("a[download], .atlas-download").count(), 0, "no code downloads");
+      assert.equal(await bar.locator(".atlas-reset-example").isDisabled(), true);
+      const layout = await bar.evaluate((element) => {
+        // Centres within a few pixels share a row; a wrapped label stays centred beside the controls.
+        const centres = [...element.querySelectorAll(":scope > b, button")].filter((node) => node.offsetParent)
+          .map((node) => { const box = node.getBoundingClientRect(); return box.top + box.height / 2; });
+        const rows = centres.sort((a, b) => a - b).reduce((found, centre) =>
+          found.length && centre - found.at(-1) < 4 ? found : [...found, centre], []);
+        return { overflow: element.scrollWidth - element.clientWidth, rows: rows.length, centres };
+      });
+      assert.ok(layout.overflow <= 1, `${label}: toolbar overflows by ${layout.overflow}px`);
+      if (label === "desktop") assert.equal(layout.rows, 1, `desktop toolbar stays on one line: ${JSON.stringify(layout)}`);
+      await snippet.scrollIntoViewIfNeeded();
+      await snippet.screenshot({ path: `.atlas-dev/toolbar-screenshots/${label}-normal.png` });
+
+      const setup = bar.getByRole("button", { name: "Setup", exact: true });
+      await setup.click();
+      assert.equal(await setup.getAttribute("aria-expanded"), "true");
+      const slot = snippet.locator(":scope > .atlas-setup-slot");
+      const setupEditor = slot.frameLocator("iframe").locator("textarea");
+      await setupEditor.waitFor({ state: "visible" });
+      assert.equal(await setupEditor.inputValue(), example.setup);
+      const [slotBox, bodyBox] = [await slot.boundingBox(), await snippet.locator(".splitBody").boundingBox()];
+      assert.ok(slotBox.y + slotBox.height <= bodyBox.y + 1, "Setup opens above both panes");
+      assert.ok(Math.abs(slotBox.width - bodyBox.width) <= 2, "Setup spans both panes");
+      await snippet.screenshot({ path: `.atlas-dev/toolbar-screenshots/${label}-setup.png` });
+
+      await bar.locator(".copycode").click();
+      await snippet.getByRole("button", { name: "Copied" }).waitFor();
+      const copied = (await page.evaluate(() => navigator.clipboard.readText())).replaceAll("\r\n", "\n");
+      const editor = snippet.locator("textarea.atlas-code-editor");
+      assert.equal(copied, `${example.setup}\n\n${await editor.inputValue()}`, "Copy includes Setup and code exactly once");
+
+      await editor.fill("print('edited')");
+      assert.equal(await bar.locator(".atlas-reset-example").isDisabled(), false);
+      await bar.locator(".atlas-reset-example").click();
+      assert.equal(await bar.locator(".atlas-reset-example").isDisabled(), true);
+      assert.equal(await setup.getAttribute("aria-expanded"), "false");
+      assert.ok(await slot.isHidden());
+
+      const code = bar.locator('[data-action="code"]');
+      await code.click();
+      assert.equal(await code.getAttribute("aria-label"), "Show code");
+      assert.equal(await code.getAttribute("aria-pressed"), "false");
+      assert.ok(await snippet.locator(".paneCode").isHidden());
+      await code.click();
+      assert.equal(await code.getAttribute("aria-label"), "Hide code");
+
+      const full = bar.locator('[data-action="fullscreen"]');
+      const icon = await full.locator("path").getAttribute("d");
+      await full.click();
+      assert.equal(await full.getAttribute("aria-label"), "Exit full screen");
+      assert.notEqual(await full.locator("path").getAttribute("d"), icon);
+      await page.screenshot({ path: `.atlas-dev/toolbar-screenshots/${label}-fullscreen.png` });
+      await page.keyboard.press("Escape");
+      await page.waitForFunction((element) => !element.hasAttribute("data-full"), await snippet.elementHandle());
+      assert.equal(await full.getAttribute("aria-label"), "Full screen");
+    });
+  }
+});
+
 test("editable examples distinguish syntax before and after editing", async () => {
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     await open(page, "/data-atlas/bi_stack/#code-lu-bi-stack-3");
@@ -1439,6 +1529,18 @@ for (const [label, viewport] of [
         const box = page.locator(`[data-atlas-topic="${calcOwner}"] #code-calc-1`)
           .locator("xpath=ancestor::*[contains(@class,'projectExampleBox')]");
         assert.ok(await box.locator(":scope > .exampleLead").count());
+        // Box questions and code titles must stay as legible as the topic's reading text.
+        const sizes = await box.evaluate((element) => {
+          const size = (node) => node && parseFloat(getComputedStyle(node).fontSize);
+          return {
+            root: size(document.documentElement),
+            lead: size(element.querySelector(":scope > .exampleLead")),
+            title: size(element.querySelector(".snippet .atlas-bar > b, .snippet .codehead b")),
+          };
+        });
+        // Owner feedback: both read too small below body size, so neither may shrink under the root size.
+        assert.ok(sizes.lead > sizes.root, `Example-box question is too small: ${JSON.stringify(sizes)}`);
+        assert.ok(sizes.title >= sizes.root, `Example code title is too small: ${JSON.stringify(sizes)}`);
       };
       await open(page, `/data-atlas/${calcOwner}/#code-calc-1`);
       await verify();
@@ -1517,6 +1619,38 @@ for (const [label, viewport] of [
       }
     });
   });
+
+  test(`example checks render chart data tables and model checks on ${label}`, async () => {
+    await withPage("chromium", viewport, async (page) => {
+      const topics = atlasPages(await readCatalogue()).filter((topic) => topic.chart_data || topic.model_check);
+      assert.ok(topics.length > 0, "The catalogue must supply chart_data or model_check records");
+      for (const topic of topics) {
+        await open(page, `/data-atlas/${topic.id}/`);
+        const checks = page.locator(`[data-atlas-topic="${topic.id}"] details.workedExample .exampleChecks`).first();
+        await checks.locator("xpath=ancestor::details[contains(@class,'workedExample')]").evaluate((element) => { element.open = true; });
+        if (topic.chart_data) {
+          const table = checks.locator("table.clinicData");
+          assert.equal((await table.locator("caption").innerText()).trim(), topic.chart_data.title, topic.id);
+          assert.deepEqual((await table.locator("thead th").allInnerTexts()).map((text) => text.trim()),
+            topic.chart_data.columns.map(String), topic.id);
+          assert.deepEqual(await table.locator("tbody tr").evaluateAll((rows) =>
+            rows.map((row) => [...row.cells].map((cell) => cell.textContent.trim()))),
+          topic.chart_data.rows.map((row) => row.map(String)), topic.id);
+          const overflow = await table.evaluate((element) => element.scrollWidth - element.parentElement.clientWidth);
+          assert.ok(overflow <= 1, `${topic.id} data table overflows by ${overflow}px`);
+        }
+        if (topic.model_check) {
+          const disclosure = checks.locator("details.exerciseOption");
+          assert.equal(await disclosure.evaluate((element) => element.open), false, topic.id);
+          assert.equal((await disclosure.locator("summary").innerText()).trim(), topic.model_check.title, topic.id);
+          await disclosure.locator("summary").click();
+          assert.match(await disclosure.locator("p").innerText(), new RegExp(topic.model_check.body.slice(0, 40).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+          const href = await disclosure.locator("p a").getAttribute("href");
+          assert.match(href ?? "", new RegExp(`/data-atlas/${topic.model_check.target}/`), topic.id);
+        }
+      }
+    });
+  });
 }
 
 for (const [label, viewport] of [
@@ -1573,7 +1707,7 @@ for (const [label, viewport] of [
       assert.match(await snippet.innerText(), /10\.0%[\s\S]*12\.0%/);
       assert.equal(await snippet.locator("xpath=ancestor::details[contains(@class,'exampleCode')]").evaluate((element) => element.open), true);
       const run = snippet.getByRole("button", { name: /^Run Python example:/ });
-      assert.equal(await run.evaluate((element) => getComputedStyle(element).backgroundColor), "rgb(0, 109, 104)");
+      assert.equal(await run.evaluate((element) => getComputedStyle(element).backgroundColor), "rgb(0, 110, 100)");
 
       const target = "probability_distribution_functions";
       const previous = catalog.reading_order[catalog.reading_order.indexOf(target) - 1];
@@ -1733,6 +1867,96 @@ for (const name of ["chromium", "firefox"]) {
       await page.waitForURL("**/data-atlas/python-overview/**");
       await graphic(page, "python-overview", "original", "/tools-graphs/python-overview.svg");
     });
+  });
+
+  test(`${name}: continuous scrolling across Atlas topics stays fluent`, async (t) => {
+    for (const [start, viewport, cpuSlowdown] of [
+      ["bi_overview", { width: 1600, height: 900 }, 1],
+      ["mqtt", { width: 1224, height: 872 }, 1],
+      ["mqtt", { width: 390, height: 844 }, 4],
+    ]) {
+      await withPage(name, viewport, async (page) => {
+        // Programmatic scrollTop writes on #content cancel smooth wheel animations and touch momentum on devices.
+        await page.addInitScript(() => {
+          const descriptor = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop");
+          window.__atlasScrollWrites = [];
+          Object.defineProperty(Element.prototype, "scrollTop", {
+            configurable: true,
+            get() { return descriptor.get.call(this); },
+            set(value) {
+              if (this.id === "content") window.__atlasScrollWrites.push(new Error().stack.split("\n")[2]?.trim());
+              descriptor.set.call(this, value);
+            },
+          });
+        });
+        // A mid-range phone runs scripts several times slower than the test machine.
+        if (cpuSlowdown > 1 && name === "chromium") {
+          await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: cpuSlowdown });
+        }
+        await open(page, `/data-atlas/${start}/`);
+        const consent = page.locator("#termsfeed-com---nb");
+        if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+        await page.waitForLoadState("networkidle");
+        await page.evaluate(() => {
+          const pane = document.querySelector("#content");
+          const samples = [];
+          window.__atlasScrollProbe = { samples, stop: false };
+          let anchor = null;
+          let anchorOffset = 0;
+          // Visible movement of the section under the toolbar, immune to compensated scrollTop corrections.
+          const frame = (time) => {
+            const paneTop = pane.getBoundingClientRect().top;
+            const moved = anchor?.isConnected ? anchorOffset - (anchor.getBoundingClientRect().top - paneTop) : 0;
+            anchor = [...pane.querySelectorAll(":scope > section[data-atlas-topic]")]
+              .find((section) => section.getBoundingClientRect().bottom > paneTop + 1) || null;
+            anchorOffset = anchor ? anchor.getBoundingClientRect().top - paneTop : 0;
+            samples.push({ time, moved, topic: location.pathname });
+            if (!window.__atlasScrollProbe.stop) requestAnimationFrame(frame);
+          };
+          requestAnimationFrame(frame);
+        });
+        const box = await page.locator("#content").boundingBox();
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        const phases = [];
+        // Upwards first so unloaded previous topics are prepended mid-scroll, then a fast downward pass.
+        for (const [direction, delta, pause] of [[-1, 240, 40], [1, 600, 20]]) {
+          const phaseStart = await page.evaluate(() => {
+            window.__atlasScrollWrites.length = 0;
+            return window.__atlasScrollProbe.samples.length;
+          });
+          for (let step = 0; step < 60; step++) {
+            await page.mouse.wheel(0, direction * delta);
+            await page.waitForTimeout(pause);
+          }
+          await page.waitForTimeout(600);
+          phases.push({ direction, start: phaseStart, ...await page.evaluate(() => ({
+            end: window.__atlasScrollProbe.samples.length, writes: [...window.__atlasScrollWrites],
+          })) });
+        }
+        const samples = await page.evaluate(() => {
+          window.__atlasScrollProbe.stop = true;
+          return window.__atlasScrollProbe.samples;
+        });
+        for (const { direction, start: first, end, writes } of phases) {
+          const slice = samples.slice(first, end);
+          const gaps = slice.slice(1).map((sample, i) => sample.time - slice[i].time);
+          const reversals = slice.filter(({ moved }) => moved * direction < -2)
+            .map(({ moved, topic }) => ({ moved: Math.round(moved), topic }));
+          const topics = new Set(slice.map((sample) => sample.topic));
+          const long = gaps.filter((gap) => gap > 100);
+          const report = `${name} ${start} ${viewport.width}x${viewport.height} cpu/${cpuSlowdown} ${direction > 0 ? "down" : "up"}: ${topics.size} topics, ` +
+            `${slice.length} frames, max frame ${Math.round(Math.max(...gaps))}ms, ${long.length} frames >100ms ` +
+            `(${long.map(Math.round).join(", ")}), reversals ${JSON.stringify(reversals.slice(0, 5))}, ` +
+            `${writes.length} programmatic scrollTop writes ${JSON.stringify([...new Set(writes)])}`;
+          t.diagnostic(report);
+          await mkdir(".atlas-dev", { recursive: true });
+          await appendFile(".atlas-dev/scroll-fluency.log", `${new Date().toISOString()} ${report}\n`);
+          assert.ok(topics.size >= 2, `Scrolling must cross a topic boundary: ${report}`);
+          assert.equal(reversals.length, 0, `Content moved against the scroll direction: ${report}`);
+          assert.ok(Math.max(...gaps) < 250, `Scrolling froze: ${report}`);
+        }
+      });
+    }
   });
 
   test(`${name}: topic starts stay aligned while neighbouring topics load`, async () => {

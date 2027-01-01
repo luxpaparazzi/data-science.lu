@@ -315,9 +315,13 @@ if (!profile || !creator) throw new Error("Missing Atlas Fediverse attribution")
 const publisherId = `${site}/#publisher`;
 const websiteId = `${site}/#website`;
 const personId = `${site}/about.html#person`;
+// /assets/ is disallowed in robots.txt, so structured data references a crawlable copy of the logo.
+const publisherLogoPath = "/data-atlas/data-science-lu-horizontal.svg";
+await Deno.mkdir("_site/data-atlas", { recursive: true });
+await Deno.copyFile("_site/assets/data_atlas/data-science-lu-horizontal.svg", `_site${publisherLogoPath}`);
 const publisher = {
   "@type": "Organization", "@id": publisherId, name: "Data-Science.lu", url: `${site}/`,
-  logo: { "@type": "ImageObject", url: `${site}/assets/data_atlas/data-science-lu-horizontal.svg`, width: 1272, height: 270 },
+  logo: { "@type": "ImageObject", url: `${site}${publisherLogoPath}`, width: 1272, height: 270 },
   sameAs: [profile], slogan: "The data world, visually explained.",
 };
 const website = {

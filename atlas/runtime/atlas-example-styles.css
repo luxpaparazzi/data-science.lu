@@ -1,4 +1,15 @@
-      .snippet { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible;
+
+
+
+
+
+
+
+
+
+
+
+.snippet { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible;
         border: 1px solid #d5e2e8; }
       .snippet.atlasSplit { display: block; }
       .snippet.atlasSplit .atlas-example-output { max-height: none; height: auto; }
